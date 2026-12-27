@@ -1,0 +1,673 @@
+{
+  "version": "v14.1-lightweight-cleanup-20261227",
+  "pages": {
+    "1_PWR": "电池输入与双向防反接/保护 (Q1+Q3, R10=1M, S-8261ABRMD/FS8205A, RSENSE, ESD4V5D3BA, 2A/6V PTC) + 双源切换(SS34 / TI CSD25402Q3A, R9=2.2k) + SGM62112-3.3 (Auto PFM/PWM R8->GND)",
+    "2_MCU": "XIAO-S3 主控(2x1x7P H5.7 后焊排母+10x通孔顶针) / MAX17260(0x36, TDK NTCG163JF103FT1S 10k 1% B3435, MAX_TH/MAX_REG) / TMP102(0x49@XIAO_3V3) / 4xI2C(GND/3V3/SDA/SCL) / JTAG+USB ESD(TPD2E2U06)"
+  },
+  "explicit_nc": [
+    "U3.4",
+    "U5.3",
+    "U2.2",
+    "U2.3",
+    "U2.4",
+    "U2.5"
+  ],
+  "components": {
+    "C1": {
+      "page": "2_MCU",
+      "mpn": "CL05B104KO5NNNC",
+      "lcsc": "C1525",
+      "pins": {
+        "1": "VBAT_CELL",
+        "2": "GND"
+      }
+    },
+    "C10": {
+      "page": "1_PWR",
+      "mpn": "CL21A226MAQNNNE",
+      "lcsc": "C45783",
+      "pins": {
+        "1": "EXT_3V3",
+        "2": "GND"
+      }
+    },
+    "C11": {
+      "page": "1_PWR",
+      "mpn": "CL05B104KO5NNNC",
+      "lcsc": "C1525",
+      "pins": {
+        "1": "VSYS",
+        "2": "GND"
+      }
+    },
+    "C12": {
+      "page": "1_PWR",
+      "mpn": "CL05B104KO5NNNC",
+      "lcsc": "C1525",
+      "pins": {
+        "1": "EXT_3V3",
+        "2": "GND"
+      }
+    },
+    "C13": {
+      "page": "2_MCU",
+      "mpn": "CL05B104KO5NNNC",
+      "lcsc": "C1525",
+      "pins": {
+        "1": "ANA_3V3",
+        "2": "GND"
+      }
+    },
+    "C2": {
+      "page": "2_MCU",
+      "mpn": "GRM21BR61H106KE43L",
+      "lcsc": "C440198",
+      "pins": {
+        "1": "XIAO_3V3",
+        "2": "GND"
+      }
+    },
+    "C3": {
+      "page": "1_PWR",
+      "mpn": "CL05B104KO5NNNC",
+      "lcsc": "C1525",
+      "pins": {
+        "1": "DW_VDD",
+        "2": "BAT_NEG"
+      }
+    },
+    "C4": {
+      "page": "1_PWR",
+      "mpn": "GRM21BR61H106KE43L",
+      "lcsc": "C440198",
+      "pins": {
+        "1": "VBAT_FUSED",
+        "2": "GND"
+      }
+    },
+    "C5": {
+      "page": "1_PWR",
+      "mpn": "CL05B104KO5NNNC",
+      "lcsc": "C1525",
+      "pins": {
+        "1": "VBAT_FUSED",
+        "2": "GND"
+      }
+    },
+    "C6": {
+      "page": "2_MCU",
+      "mpn": "CL05B104KO5NNNC",
+      "lcsc": "C1525",
+      "pins": {
+        "1": "XIAO_3V3",
+        "2": "GND"
+      }
+    },
+    "C7": {
+      "page": "2_MCU",
+      "mpn": "GRM21BR61H106KE43L",
+      "lcsc": "C440198",
+      "pins": {
+        "1": "EXT_3V3",
+        "2": "GND"
+      }
+    },
+    "C8": {
+      "page": "1_PWR",
+      "mpn": "GRM21BR61H106KE43L",
+      "lcsc": "C440198",
+      "pins": {
+        "1": "VSYS",
+        "2": "GND"
+      }
+    },
+    "C9": {
+      "page": "1_PWR",
+      "mpn": "CL21A226MAQNNNE",
+      "lcsc": "C45783",
+      "pins": {
+        "1": "EXT_3V3",
+        "2": "GND"
+      }
+    },
+    "C_REG": {
+      "page": "2_MCU",
+      "mpn": "GRM188R71C474KA88D",
+      "lcsc": "C86019",
+      "pins": {
+        "1": "GND",
+        "2": "MAX_REG"
+      }
+    },
+    "D1": {
+      "page": "1_PWR",
+      "mpn": "ESD4V5D3BA",
+      "lcsc": "C20600734",
+      "pins": {
+        "1": "VBAT_RAW",
+        "2": "GND"
+      }
+    },
+    "D2": {
+      "page": "1_PWR",
+      "mpn": "SS34",
+      "lcsc": "C8678",
+      "pins": {
+        "1": "VSYS",
+        "2": "5V"
+      }
+    },
+    "D3": {
+      "page": "2_MCU",
+      "mpn": "TPD2E2U06QDBZRQ1",
+      "lcsc": "C488151",
+      "pins": {
+        "1": "USB_DP",
+        "2": "USB_DN",
+        "3": "GND"
+      }
+    },
+    "F1": {
+      "page": "1_PWR",
+      "mpn": "SMD1206P200TF",
+      "lcsc": "C20988",
+      "pins": {
+        "1": "VBAT_RAW",
+        "2": "VBAT_FUSED"
+      }
+    },
+    "FB1": {
+      "page": "2_MCU",
+      "mpn": "BLM18PG600SN1D",
+      "lcsc": "C85834",
+      "pins": {
+        "1": "EXT_3V3",
+        "2": "ANA_3V3"
+      }
+    },
+    "J_ANALOG": {
+      "page": "2_MCU",
+      "mpn": "PZ254V-11-06P",
+      "lcsc": "C492405",
+      "pins": {
+        "1": "ANA_3V3",
+        "2": "GND",
+        "3": "D0",
+        "4": "D1",
+        "5": "D2",
+        "6": "D3"
+      }
+    },
+    "J_BAT": {
+      "page": "1_PWR",
+      "mpn": "PH-2P卧贴编带",
+      "lcsc": "C968533",
+      "pins": {
+        "1": "BAT_POS_RAW",
+        "2": "BAT_NEG",
+        "3": "GND",
+        "4": "GND"
+      }
+    },
+    "J_DEBUG_A": {
+      "page": "2_MCU",
+      "mpn": "PZ254V-11-06P",
+      "lcsc": "C492405",
+      "pins": {
+        "1": "GND",
+        "2": "DBG_TCK",
+        "3": "DBG_TDO",
+        "4": "DBG_TDI",
+        "5": "DBG_TMS",
+        "6": "DBG_EN"
+      }
+    },
+    "J_DEBUG_B": {
+      "page": "2_MCU",
+      "mpn": "PZ254V-11-06P",
+      "lcsc": "C492405",
+      "pins": {
+        "1": "USB_DP",
+        "2": "USB_DN",
+        "3": "VBAT_FUSED",
+        "4": "D6_TX",
+        "5": "D7_RX",
+        "6": "GND"
+      }
+    },
+    "J_I2C1": {
+      "page": "2_MCU",
+      "mpn": "PZ254V-11-04P",
+      "lcsc": "C2691448",
+      "pins": {
+        "1": "GND",
+        "2": "EXT_3V3",
+        "3": "D4_SDA",
+        "4": "D5_SCL"
+      }
+    },
+    "J_I2C2": {
+      "page": "2_MCU",
+      "mpn": "PZ254V-11-04P",
+      "lcsc": "C2691448",
+      "pins": {
+        "1": "GND",
+        "2": "EXT_3V3",
+        "3": "D4_SDA",
+        "4": "D5_SCL"
+      }
+    },
+    "J_I2C3": {
+      "page": "2_MCU",
+      "mpn": "PZ254V-11-04P",
+      "lcsc": "C2691448",
+      "pins": {
+        "1": "GND",
+        "2": "EXT_3V3",
+        "3": "D4_SDA",
+        "4": "D5_SCL"
+      }
+    },
+    "J_I2C4": {
+      "page": "2_MCU",
+      "mpn": "PZ254V-11-04P",
+      "lcsc": "C2691448",
+      "pins": {
+        "1": "GND",
+        "2": "EXT_3V3",
+        "3": "D4_SDA",
+        "4": "D5_SCL"
+      }
+    },
+    "J_POWER": {
+      "page": "2_MCU",
+      "mpn": "PZ254V-11-04P",
+      "lcsc": "C2691448",
+      "pins": {
+        "1": "5V",
+        "2": "EXT_3V3",
+        "3": "GND",
+        "4": "GND"
+      }
+    },
+    "J_SPI": {
+      "page": "2_MCU",
+      "mpn": "PZ254V-11-06P",
+      "lcsc": "C492405",
+      "pins": {
+        "1": "GND",
+        "2": "EXT_3V3",
+        "3": "D8_SCK",
+        "4": "D9_MISO",
+        "5": "D10_MOSI",
+        "6": "D3"
+      }
+    },
+    "J_UART": {
+      "page": "2_MCU",
+      "mpn": "PZ254V-11-04P",
+      "lcsc": "C2691448",
+      "pins": {
+        "1": "GND",
+        "2": "EXT_3V3",
+        "3": "D6_TX",
+        "4": "D7_RX"
+      }
+    },
+    "J_XIAO_L": {
+      "page": "2_MCU",
+      "mpn": "PM2.54-1x7PZZ-H5.7",
+      "lcsc": "C55218877",
+      "pins": {
+        "1": "D0",
+        "2": "D1",
+        "3": "D2",
+        "4": "D3",
+        "5": "D4_SDA",
+        "6": "D5_SCL",
+        "7": "D6_TX"
+      }
+    },
+    "J_XIAO_R": {
+      "page": "2_MCU",
+      "mpn": "PM2.54-1x7PZZ-H5.7",
+      "lcsc": "C55218877",
+      "pins": {
+        "1": "5V",
+        "2": "GND",
+        "3": "XIAO_3V3",
+        "4": "D10_MOSI",
+        "5": "D9_MISO",
+        "6": "D8_SCK",
+        "7": "D7_RX"
+      }
+    },
+    "L1": {
+      "page": "1_PWR",
+      "mpn": "MWSA0402S-2R2MT",
+      "lcsc": "C408335",
+      "pins": {
+        "1": "BB_SW1",
+        "2": "BB_SW2"
+      }
+    },
+    "NTC1": {
+      "page": "2_MCU",
+      "mpn": "NTCG163JF103FT1S",
+      "lcsc": "C406719",
+      "pins": {
+        "1": "MAX_TH",
+        "2": "GND"
+      }
+    },
+    "Q1": {
+      "page": "1_PWR",
+      "mpn": "CSD25402Q3A",
+      "lcsc": "C111356",
+      "pins": {
+        "1": "BAT_POS_RAW",
+        "2": "BAT_POS_RAW",
+        "3": "BAT_POS_RAW",
+        "4": "Q1_GATE",
+        "5": "VBAT_CELL",
+        "6": "VBAT_CELL",
+        "7": "VBAT_CELL",
+        "8": "VBAT_CELL",
+        "9": "VBAT_CELL"
+      }
+    },
+    "Q2": {
+      "page": "1_PWR",
+      "mpn": "CSD25402Q3A",
+      "lcsc": "C111356",
+      "pins": {
+        "1": "VBAT_FUSED",
+        "2": "VBAT_FUSED",
+        "3": "VBAT_FUSED",
+        "4": "5V",
+        "5": "VSYS",
+        "6": "VSYS",
+        "7": "VSYS",
+        "8": "VSYS",
+        "9": "VSYS"
+      }
+    },
+    "Q3": {
+      "page": "1_PWR",
+      "mpn": "AO3400A",
+      "lcsc": "C20917",
+      "pins": {
+        "1": "BAT_POS_RAW",
+        "2": "BAT_NEG",
+        "3": "Q3_DRAIN"
+      }
+    },
+    "R1": {
+      "page": "2_MCU",
+      "mpn": "0402WGF2201TCE",
+      "lcsc": "C25879",
+      "pins": {
+        "1": "XIAO_3V3",
+        "2": "D4_SDA"
+      }
+    },
+    "R10": {
+      "page": "1_PWR",
+      "mpn": "0402WGF1004TCE",
+      "lcsc": "C26083",
+      "pins": {
+        "1": "BAT_POS_RAW",
+        "2": "BAT_NEG"
+      }
+    },
+    "R11": {
+      "page": "1_PWR",
+      "mpn": "0402WGF1002TCE",
+      "lcsc": "C25744",
+      "pins": {
+        "1": "Q1_GATE",
+        "2": "Q3_DRAIN"
+      }
+    },
+    "R2": {
+      "page": "2_MCU",
+      "mpn": "0402WGF2201TCE",
+      "lcsc": "C25879",
+      "pins": {
+        "1": "XIAO_3V3",
+        "2": "D5_SCL"
+      }
+    },
+    "R3": {
+      "page": "1_PWR",
+      "mpn": "0402WGF4700TCE",
+      "lcsc": "C25117",
+      "pins": {
+        "1": "VBAT_CELL",
+        "2": "DW_VDD"
+      }
+    },
+    "R4": {
+      "page": "1_PWR",
+      "mpn": "0603WAF2001T5E",
+      "lcsc": "C22975",
+      "pins": {
+        "1": "DW_CSI",
+        "2": "GND"
+      }
+    },
+    "R5": {
+      "page": "1_PWR",
+      "mpn": "0402WGF1003TCE",
+      "lcsc": "C25741",
+      "pins": {
+        "1": "Q1_GATE",
+        "2": "VBAT_CELL"
+      }
+    },
+    "R6": {
+      "page": "1_PWR",
+      "mpn": "0402WGF1002TCE",
+      "lcsc": "C25744",
+      "pins": {
+        "1": "XIAO_3V3",
+        "2": "EXT_3V3_EN"
+      }
+    },
+    "R7": {
+      "page": "1_PWR",
+      "mpn": "0402WGF1003TCE",
+      "lcsc": "C25741",
+      "pins": {
+        "1": "EXT_3V3_EN",
+        "2": "GND"
+      }
+    },
+    "R8": {
+      "page": "1_PWR",
+      "mpn": "0402WGF1002TCE",
+      "lcsc": "C25744",
+      "pins": {
+        "1": "GND",
+        "2": "BB_MODE"
+      }
+    },
+    "R9": {
+      "page": "1_PWR",
+      "mpn": "0402WGF2201TCE",
+      "lcsc": "C25879",
+      "pins": {
+        "1": "5V",
+        "2": "GND"
+      }
+    },
+    "RSENSE": {
+      "page": "1_PWR",
+      "mpn": "MS061WF100MT5E",
+      "lcsc": "C270826",
+      "pins": {
+        "1": "VBAT_CELL",
+        "2": "VBAT_RAW"
+      }
+    },
+    "TP_BAT": {
+      "page": "2_MCU",
+      "mpn": "YZ160415119P-01",
+      "lcsc": "C22368211",
+      "pins": {
+        "1": "VBAT_FUSED"
+      }
+    },
+    "TP_DM": {
+      "page": "2_MCU",
+      "mpn": "YZ160415119P-01",
+      "lcsc": "C22368211",
+      "pins": {
+        "1": "USB_DN"
+      }
+    },
+    "TP_DP": {
+      "page": "2_MCU",
+      "mpn": "YZ160415119P-01",
+      "lcsc": "C22368211",
+      "pins": {
+        "1": "USB_DP"
+      }
+    },
+    "TP_EN": {
+      "page": "2_MCU",
+      "mpn": "YZ160415119P-01",
+      "lcsc": "C22368211",
+      "pins": {
+        "1": "DBG_EN"
+      }
+    },
+    "TP_GND1": {
+      "page": "2_MCU",
+      "mpn": "YZ160415119P-01",
+      "lcsc": "C22368211",
+      "pins": {
+        "1": "GND"
+      }
+    },
+    "TP_GND2": {
+      "page": "2_MCU",
+      "mpn": "YZ160415119P-01",
+      "lcsc": "C22368211",
+      "pins": {
+        "1": "GND"
+      }
+    },
+    "TP_TCK": {
+      "page": "2_MCU",
+      "mpn": "YZ160415119P-01",
+      "lcsc": "C22368211",
+      "pins": {
+        "1": "DBG_TCK"
+      }
+    },
+    "TP_TDI": {
+      "page": "2_MCU",
+      "mpn": "YZ160415119P-01",
+      "lcsc": "C22368211",
+      "pins": {
+        "1": "DBG_TDI"
+      }
+    },
+    "TP_TDO": {
+      "page": "2_MCU",
+      "mpn": "YZ160415119P-01",
+      "lcsc": "C22368211",
+      "pins": {
+        "1": "DBG_TDO"
+      }
+    },
+    "TP_TMS": {
+      "page": "2_MCU",
+      "mpn": "YZ160415119P-01",
+      "lcsc": "C22368211",
+      "pins": {
+        "1": "DBG_TMS"
+      }
+    },
+    "U2": {
+      "page": "2_MCU",
+      "mpn": "MAX17260SETD+",
+      "lcsc": "C350946",
+      "pins": {
+        "1": "MAX_TH",
+        "2": null,
+        "3": null,
+        "4": null,
+        "5": null,
+        "6": "VBAT_CELL",
+        "7": "VBAT_CELL",
+        "8": "GND",
+        "9": "GND",
+        "10": "VBAT_RAW",
+        "11": "MAX_REG",
+        "12": "GND",
+        "13": "D4_SDA",
+        "14": "D5_SCL",
+        "15": "GND"
+      }
+    },
+    "U3": {
+      "page": "1_PWR",
+      "mpn": "S-8261ABRMD-G3RT2U",
+      "lcsc": "C7355386",
+      "pins": {
+        "1": "DW_OD",
+        "2": "DW_CSI",
+        "3": "DW_OC",
+        "4": null,
+        "5": "DW_VDD",
+        "6": "BAT_NEG"
+      }
+    },
+    "U4": {
+      "page": "1_PWR",
+      "mpn": "FS8205A",
+      "lcsc": "C2830320",
+      "pins": {
+        "1": "BAT_NEG",
+        "2": "PROT_CD",
+        "3": "GND",
+        "4": "DW_OC",
+        "5": "PROT_CD",
+        "6": "DW_OD"
+      }
+    },
+    "U5": {
+      "page": "2_MCU",
+      "mpn": "TMP102AIDRLR",
+      "lcsc": "C99269",
+      "pins": {
+        "1": "D5_SCL",
+        "2": "GND",
+        "3": null,
+        "4": "XIAO_3V3",
+        "5": "XIAO_3V3",
+        "6": "D4_SDA"
+      }
+    },
+    "U6": {
+      "page": "1_PWR",
+      "mpn": "SGM62112-3.3YTD10G/TR",
+      "lcsc": "C5152032",
+      "pins": {
+        "1": "EXT_3V3",
+        "2": "BB_SW2",
+        "3": "GND",
+        "4": "BB_SW1",
+        "5": "VSYS",
+        "6": "EXT_3V3_EN",
+        "7": "BB_MODE",
+        "8": "VSYS",
+        "9": "GND",
+        "10": "EXT_3V3",
+        "11": "GND"
+      }
+    }
+  }
+}

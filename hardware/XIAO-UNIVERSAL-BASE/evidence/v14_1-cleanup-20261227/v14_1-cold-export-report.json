@@ -1,0 +1,865 @@
+{
+  "projectUuid": "dc31047f232c4c347e6cc344030eed8fee9750dd5cc28e559601758d8eff0cc5",
+  "projectName": "XIAO 通用扩展底板 v14",
+  "boardName": "XIAO-BASE-V14-BOARD",
+  "schResults": [
+    {
+      "uuid": "20d6ffaab99fe4d5",
+      "erc": [],
+      "totalPrimitives": 55,
+      "realCompCount": 29
+    },
+    {
+      "uuid": "de9c3c9860f8f0c5",
+      "erc": [],
+      "totalPrimitives": 73,
+      "realCompCount": 35
+    }
+  ],
+  "repourErr": null,
+  "stackup": {
+    "layers": [
+      {
+        "layerId": 3,
+        "layerName": "Top Silkscreen Layer",
+        "layerType": "TOP_SILK",
+        "kind": "other",
+        "material": null,
+        "thickness": 0,
+        "permittivity": 0,
+        "lossTangent": 0,
+        "isKeepIsland": true,
+        "zIndex": 1
+      },
+      {
+        "layerId": 7,
+        "layerName": "Top Paste Mask Layer",
+        "layerType": "TOP_PASTE_MASK",
+        "kind": "other",
+        "material": null,
+        "thickness": 0,
+        "permittivity": 0,
+        "lossTangent": 0,
+        "isKeepIsland": true,
+        "zIndex": 2
+      },
+      {
+        "layerId": 5,
+        "layerName": "Top Solder Mask Layer",
+        "layerType": "TOP_SOLDER_MASK",
+        "kind": "other",
+        "material": "",
+        "thickness": 0.394,
+        "permittivity": 3.3,
+        "lossTangent": 0.02,
+        "isKeepIsland": true,
+        "zIndex": 3
+      },
+      {
+        "layerId": 1,
+        "layerName": "Top Layer",
+        "layerType": "TOP",
+        "kind": "copper",
+        "material": null,
+        "thickness": 1.3779999999999997,
+        "permittivity": 0,
+        "lossTangent": 0,
+        "isKeepIsland": true,
+        "zIndex": 1000
+      },
+      {
+        "layerId": 361,
+        "layerName": "Dielectric1",
+        "layerType": "SUBSTRATE",
+        "kind": "dielectric",
+        "material": "PP",
+        "thickness": 8.283,
+        "permittivity": 4.4,
+        "lossTangent": 0.02,
+        "isKeepIsland": true,
+        "zIndex": 1001
+      },
+      {
+        "layerId": 15,
+        "layerName": "GND_L2",
+        "layerType": "SIGNAL",
+        "kind": "copper",
+        "material": null,
+        "thickness": 0.6889999999999998,
+        "permittivity": 0,
+        "lossTangent": 0,
+        "isKeepIsland": true,
+        "zIndex": 1002
+      },
+      {
+        "layerId": 362,
+        "layerName": "Dielectric2",
+        "layerType": "SUBSTRATE",
+        "kind": "dielectric",
+        "material": "FR4",
+        "thickness": 41.929,
+        "permittivity": 4.5,
+        "lossTangent": 0.02,
+        "isKeepIsland": true,
+        "zIndex": 1003
+      },
+      {
+        "layerId": 16,
+        "layerName": "PWR_L3",
+        "layerType": "SIGNAL",
+        "kind": "copper",
+        "material": null,
+        "thickness": 0.6889999999999998,
+        "permittivity": 0,
+        "lossTangent": 0,
+        "isKeepIsland": true,
+        "zIndex": 1004
+      },
+      {
+        "layerId": 363,
+        "layerName": "Dielectric3",
+        "layerType": "SUBSTRATE",
+        "kind": "dielectric",
+        "material": "PP",
+        "thickness": 8.283,
+        "permittivity": 4.4,
+        "lossTangent": 0.02,
+        "isKeepIsland": true,
+        "zIndex": 1005
+      },
+      {
+        "layerId": 2,
+        "layerName": "Bottom Layer",
+        "layerType": "BOTTOM",
+        "kind": "copper",
+        "material": null,
+        "thickness": 1.3779999999999997,
+        "permittivity": 0,
+        "lossTangent": 0,
+        "isKeepIsland": true,
+        "zIndex": 9000
+      },
+      {
+        "layerId": 6,
+        "layerName": "Bottom Solder Mask Layer",
+        "layerType": "BOT_SOLDER_MASK",
+        "kind": "other",
+        "material": "",
+        "thickness": 0.394,
+        "permittivity": 3.3,
+        "lossTangent": 0.02,
+        "isKeepIsland": true,
+        "zIndex": 10000
+      },
+      {
+        "layerId": 8,
+        "layerName": "Bottom Paste Mask Layer",
+        "layerType": "BOT_PASTE_MASK",
+        "kind": "other",
+        "material": null,
+        "thickness": 0,
+        "permittivity": 0,
+        "lossTangent": 0,
+        "isKeepIsland": true,
+        "zIndex": 10001
+      },
+      {
+        "layerId": 4,
+        "layerName": "Bottom Silkscreen Layer",
+        "layerType": "BOT_SILK",
+        "kind": "other",
+        "material": null,
+        "thickness": 0,
+        "permittivity": 0,
+        "lossTangent": 0,
+        "isKeepIsland": true,
+        "zIndex": 10002
+      }
+    ],
+    "totalThickness": 63.417,
+    "unit": "mil"
+  },
+  "curRuleName": "自定义配置2",
+  "curRuleCfg": {
+    "config": {
+      "Spacing": {
+        "Safe Spacing": {
+          "copperThickness1oz": {
+            "editName": "copperThickness1oz",
+            "unit": "mm",
+            "isSetDefault": true,
+            "column": [
+              "Track",
+              "SMD Pad",
+              "TH Pad",
+              "SMD Test Point",
+              "TH Test Point",
+              "Via",
+              "Fill Region/Teardrop",
+              "Copper/Plane Zone",
+              "Slot Region",
+              "Line",
+              "Text/Image",
+              "Board Outline"
+            ],
+            "row": [
+              "Track",
+              "SMD Pad",
+              "TH Pad",
+              "SMD Test Point",
+              "TH Test Point",
+              "Via",
+              "Fill Region/Teardrop",
+              "Copper/Plane Zone",
+              "Slot Region",
+              "Line",
+              "Text/Image",
+              "Board Outline",
+              "Hole"
+            ],
+            "status": 0,
+            "tables": {
+              "1": {
+                "status": 1,
+                "content": [
+                  [
+                    0.14999969999999999
+                  ],
+                  [
+                    0.127,
+                    0.127
+                  ],
+                  [
+                    0.14999969999999999,
+                    0.14999969999999999,
+                    0.14999969999999999
+                  ],
+                  [
+                    0.14999969999999999,
+                    0.14999969999999999,
+                    0.14999969999999999,
+                    0.14999969999999999
+                  ],
+                  [
+                    0.14999969999999999,
+                    0.14999969999999999,
+                    0.14999969999999999,
+                    0.14999969999999999,
+                    0.14999969999999999
+                  ],
+                  [
+                    0.14999969999999999,
+                    0.14999969999999999,
+                    0.14999969999999999,
+                    0.14999969999999999,
+                    0.14999969999999999,
+                    0.14999969999999999
+                  ],
+                  [
+                    0.14999969999999999,
+                    0.14999969999999999,
+                    0.14999969999999999,
+                    0.14999969999999999,
+                    0.14999969999999999,
+                    0.14999969999999999,
+                    0.14999969999999999
+                  ],
+                  [
+                    0.19999959999999997,
+                    0.19999959999999997,
+                    0.19999959999999997,
+                    0.19999959999999997,
+                    0.19999959999999997,
+                    0.19999959999999997,
+                    0.19999959999999997,
+                    0.19999959999999997
+                  ],
+                  [
+                    0.254,
+                    0.254,
+                    0.254,
+                    0.254,
+                    0.254,
+                    0.254,
+                    0.254,
+                    0.254,
+                    0.254
+                  ],
+                  [
+                    0.14999969999999999,
+                    0.14999969999999999,
+                    0.14999969999999999,
+                    0.14999969999999999,
+                    0.14999969999999999,
+                    0.14999969999999999,
+                    0.14999969999999999,
+                    0.19999959999999997,
+                    0.254,
+                    0.14999969999999999
+                  ],
+                  [
+                    0.14999969999999999,
+                    0.14999969999999999,
+                    0.14999969999999999,
+                    0.14999969999999999,
+                    0.14999969999999999,
+                    0.14999969999999999,
+                    0.14999969999999999,
+                    0.19999959999999997,
+                    0.254,
+                    0.14999969999999999,
+                    0.14999969999999999
+                  ],
+                  [
+                    0.29999939999999997,
+                    0.29999939999999997,
+                    0.29999939999999997,
+                    0.29999939999999997,
+                    0.29999939999999997,
+                    0.29999939999999997,
+                    0.29999939999999997,
+                    0.29999939999999997,
+                    0.29999939999999997,
+                    0.29999939999999997,
+                    0.29999939999999997
+                  ],
+                  [
+                    0.254,
+                    0.254,
+                    0.254,
+                    0.254,
+                    0.254,
+                    0.254,
+                    0.254,
+                    0.254,
+                    0.254,
+                    0.254,
+                    0.254,
+                    0.254
+                  ]
+                ]
+              }
+            }
+          },
+          "copperThickness2oz": {
+            "editName": "copperThickness2oz",
+            "unit": "mm",
+            "isSetDefault": false,
+            "column": [
+              "Track",
+              "SMD Pad",
+              "TH Pad",
+              "SMD Test Point",
+              "TH Test Point",
+              "Via",
+              "Fill Region/Teardrop",
+              "Copper/Plane Zone",
+              "Slot Region",
+              "Line",
+              "Text/Image",
+              "Board Outline"
+            ],
+            "row": [
+              "Track",
+              "SMD Pad",
+              "TH Pad",
+              "SMD Test Point",
+              "TH Test Point",
+              "Via",
+              "Fill Region/Teardrop",
+              "Copper/Plane Zone",
+              "Slot Region",
+              "Line",
+              "Text/Image",
+              "Board Outline",
+              "Hole"
+            ],
+            "status": 0,
+            "tables": {
+              "1": {
+                "status": 1,
+                "content": [
+                  [
+                    0.14999969999999999
+                  ],
+                  [
+                    0.127,
+                    0.127
+                  ],
+                  [
+                    0.14999969999999999,
+                    0.14999969999999999,
+                    0.14999969999999999
+                  ],
+                  [
+                    0.14999969999999999,
+                    0.14999969999999999,
+                    0.14999969999999999,
+                    0.14999969999999999
+                  ],
+                  [
+                    0.14999969999999999,
+                    0.14999969999999999,
+                    0.14999969999999999,
+                    0.14999969999999999,
+                    0.14999969999999999
+                  ],
+                  [
+                    0.14999969999999999,
+                    0.14999969999999999,
+                    0.14999969999999999,
+                    0.14999969999999999,
+                    0.14999969999999999,
+                    0.14999969999999999
+                  ],
+                  [
+                    0.14999969999999999,
+                    0.14999969999999999,
+                    0.14999969999999999,
+                    0.14999969999999999,
+                    0.14999969999999999,
+                    0.14999969999999999,
+                    0.14999969999999999
+                  ],
+                  [
+                    0.19999959999999997,
+                    0.19999959999999997,
+                    0.19999959999999997,
+                    0.19999959999999997,
+                    0.19999959999999997,
+                    0.19999959999999997,
+                    0.19999959999999997,
+                    0.19999959999999997
+                  ],
+                  [
+                    0.254,
+                    0.254,
+                    0.254,
+                    0.254,
+                    0.254,
+                    0.254,
+                    0.254,
+                    0.254,
+                    0.254
+                  ],
+                  [
+                    0.14999969999999999,
+                    0.14999969999999999,
+                    0.14999969999999999,
+                    0.14999969999999999,
+                    0.14999969999999999,
+                    0.14999969999999999,
+                    0.14999969999999999,
+                    0.19999959999999997,
+                    0.254,
+                    0.14999969999999999
+                  ],
+                  [
+                    0.14999969999999999,
+                    0.14999969999999999,
+                    0.14999969999999999,
+                    0.14999969999999999,
+                    0.14999969999999999,
+                    0.14999969999999999,
+                    0.14999969999999999,
+                    0.19999959999999997,
+                    0.254,
+                    0.14999969999999999,
+                    0.14999969999999999
+                  ],
+                  [
+                    0.29999939999999997,
+                    0.29999939999999997,
+                    0.29999939999999997,
+                    0.29999939999999997,
+                    0.29999939999999997,
+                    0.29999939999999997,
+                    0.29999939999999997,
+                    0.29999939999999997,
+                    0.29999939999999997,
+                    0.29999939999999997,
+                    0.29999939999999997
+                  ],
+                  [
+                    0.254,
+                    0.254,
+                    0.254,
+                    0.254,
+                    0.254,
+                    0.254,
+                    0.254,
+                    0.254,
+                    0.254,
+                    0.254,
+                    0.254,
+                    0.254
+                  ]
+                ]
+              }
+            }
+          }
+        },
+        "Other Spacing": {
+          "otherClearance": {
+            "editName": "otherClearance",
+            "unit": "mm",
+            "isSetDefault": true,
+            "form": {
+              "device2device": 0,
+              "thru2Smd": 0,
+              "hole2Hole": 0.254
+            }
+          }
+        },
+        "Creepage Distance": {
+          "creepage": {
+            "editName": "creepage",
+            "unit": "mm",
+            "isSetDefault": true,
+            "form": {
+              "creepageDistance": 0,
+              "ignoreLayer": true
+            }
+          }
+        }
+      },
+      "Physics": {
+        "Track": {
+          "copperThickness1oz": {
+            "editName": "copperThickness1oz",
+            "unit": "mm",
+            "isSetDefault": true,
+            "form": {
+              "status": 1,
+              "data": {
+                "1": {
+                  "minValue": 0.127,
+                  "defaultValue": 0.254,
+                  "maxValue": 2.54
+                }
+              }
+            }
+          },
+          "copperThickness2oz": {
+            "editName": "copperThickness2oz",
+            "unit": "mm",
+            "isSetDefault": false,
+            "form": {
+              "status": 1,
+              "data": {
+                "1": {
+                  "minValue": 0.20299933999999997,
+                  "defaultValue": 0.254,
+                  "maxValue": 2.54
+                }
+              }
+            }
+          }
+        },
+        "Net Length Range": {
+          "netLength": {
+            "editName": "netLength",
+            "unit": "mm",
+            "isSetDefault": true,
+            "form": {
+              "netLengthMin": 0,
+              "netLengthMax": 0
+            }
+          }
+        },
+        "Net Length Tolerance": {
+          "netLengthTolerance": {
+            "editName": "netLengthTolerance",
+            "unit": "mm",
+            "isSetDefault": true,
+            "form": {
+              "netLengthTolerance": 25.4
+            }
+          }
+        },
+        "Differential Pair": {
+          "differentialPair": {
+            "editName": "differentialPair",
+            "unit": "mm",
+            "isSetDefault": true,
+            "form": {
+              "strokeWidthTables": {
+                "status": 1,
+                "data": {
+                  "1": {
+                    "minValue": 0.127,
+                    "defaultValue": 0.254,
+                    "maxValue": 2.54
+                  }
+                }
+              },
+              "diffPairSpacingTables": {
+                "status": 1,
+                "data": {
+                  "1": {
+                    "minValue": 0.15239999999999998,
+                    "defaultValue": 0.15239999999999998,
+                    "maxValue": null
+                  }
+                }
+              },
+              "toleranceUnit": "mm",
+              "differentailPairLenTolerMax": 0.254
+            }
+          }
+        },
+        "Blind/Buried Via": {
+          "blindVia": {
+            "editName": "blindVia",
+            "isSetDefault": true,
+            "table": []
+          }
+        },
+        "Via Size": {
+          "viaSize": {
+            "editName": "viaSize",
+            "unit": "mm",
+            "isSetDefault": true,
+            "form": {
+              "viaOuterdiameterMin": 0.49999899999999997,
+              "viaOuterdiameterMax": 10.00000032,
+              "viaOuterdiameterDefault": 0.61000132,
+              "viaInnerdiameterMin": 0.29999939999999997,
+              "viaInnerdiameterMax": 6.2999975599999996,
+              "viaInnerdiameterDefault": 0.30499812
+            }
+          }
+        },
+        "Height": {
+          "height": {
+            "editName": "height",
+            "unit": "mm",
+            "isSetDefault": true,
+            "form": {
+              "maxHeight": 0
+            }
+          }
+        }
+      },
+      "Plane": {
+        "Plane Zone": {
+          "innerPlane": {
+            "editName": "innerPlane",
+            "unit": "mm",
+            "isSetDefault": true,
+            "form": {
+              "status": 1,
+              "data": {
+                "1": {
+                  "connectMode": 0,
+                  "lineClearance": 0.254,
+                  "lineWidth": 0.254,
+                  "lineAngle": 90
+                }
+              }
+            }
+          }
+        },
+        "Copper Zone": {
+          "copperRegion": {
+            "editName": "copperRegion",
+            "unit": "mm",
+            "isSetDefault": true,
+            "form": {
+              "singleLayerPadModel": {
+                "status": 1,
+                "data": {
+                  "1": {
+                    "connectMode": 0,
+                    "lineClearance": 0.254,
+                    "lineWidth": 0.254,
+                    "lineAngle": 90
+                  }
+                }
+              },
+              "multiLayerPadModel": {
+                "status": 1,
+                "data": {
+                  "1": {
+                    "connectMode": 0,
+                    "lineClearance": 0.254,
+                    "lineWidth": 0.254,
+                    "lineAngle": 90
+                  }
+                }
+              },
+              "trackConnectModel": {
+                "status": 1,
+                "data": {
+                  "1": {
+                    "trackConnectMode": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "Expansion": {
+        "Solder Mask Expansion": {
+          "solderMaskExpansion": {
+            "editName": "solderMaskExpansion",
+            "unit": "mm",
+            "isSetDefault": true,
+            "form": {
+              "padToplayerExpansion": 0.03500119999999999,
+              "padBottomlayerExpansion": 0.03500119999999999,
+              "viaToplayerExpansion": -25.4,
+              "viaBottomlayerExpansion": -25.4,
+              "testPointToplayerExpansion": 0.03500119999999999,
+              "testPointBottomlayerExpansion": 0.03500119999999999
+            }
+          }
+        },
+        "Paste Mask Expansion": {
+          "pasteMaskExpansion": {
+            "editName": "pasteMaskExpansion",
+            "unit": "mm",
+            "isSetDefault": true,
+            "form": {
+              "padToplayerExpansion": 0,
+              "padBottomlayerExpansion": 0,
+              "testPointToplayerExpansion": -25.4,
+              "testPointBottomlayerExpansion": -25.4
+            }
+          }
+        }
+      },
+      "Copper Analysis": {
+        "Acute Angle": [],
+        "Hole Falls on Pad": [],
+        "Bare Track Ends": [],
+        "Pad Hole Ring": [],
+        "Track Neckdown": [],
+        "Short Circuit Prompt": [],
+        "Minimum Copper Width": []
+      },
+      "Drill Hole Analysis": {
+        "No Connected Vias": [],
+        "Hole Size": [],
+        "NPTH to Copper": []
+      },
+      "Silkscreen Analysis": {
+        "Silkscreen to Pad": [],
+        "Silkscreen to Hole": [],
+        "Silkscreen Line Width": []
+      },
+      "Solder Mask Analysis": {
+        "Solder Mask Bridge": [],
+        "SMask Opening Copper": [],
+        "Pad Negative Opening": []
+      }
+    },
+    "name": "自定义配置2"
+  },
+  "counts": {
+    "comps": 64,
+    "pads": 218,
+    "lines": 790,
+    "vias": 177,
+    "pours": 6,
+    "texts": 75
+  },
+  "missing3d": [],
+  "ratlineTotal": 0,
+  "drcStrict": [],
+  "drcTotal": 0,
+  "drcViolations": [],
+  "saveOk": true,
+  "exports": {
+    "gerber": {
+      "ok": true,
+      "size": 260231,
+      "name": "XIAO_UNIVERSAL_BASE",
+      "path": "H:/DSH-Projects/xiao_esp32-底座/hardware/XIAO-UNIVERSAL-BASE/evidence/v14_1-cleanup-20261227/exports/gerber.zip"
+    },
+    "bomCsv": {
+      "ok": true,
+      "size": 5512,
+      "name": "XIAO_UNIVERSAL_BASE_BOM.csv",
+      "path": "H:/DSH-Projects/xiao_esp32-底座/hardware/XIAO-UNIVERSAL-BASE/evidence/v14_1-cleanup-20261227/exports/XIAO_UNIVERSAL_BASE_BOM.csv"
+    },
+    "bomXlsx": {
+      "ok": true,
+      "size": 9346,
+      "name": "XIAO_UNIVERSAL_BASE_BOM.xlsx",
+      "path": "H:/DSH-Projects/xiao_esp32-底座/hardware/XIAO-UNIVERSAL-BASE/evidence/v14_1-cleanup-20261227/exports/XIAO_UNIVERSAL_BASE_BOM.xlsx"
+    },
+    "cplCsv": {
+      "ok": true,
+      "size": 28204,
+      "name": "XIAO_UNIVERSAL_BASE_CPL",
+      "path": "H:/DSH-Projects/xiao_esp32-底座/hardware/XIAO-UNIVERSAL-BASE/evidence/v14_1-cleanup-20261227/exports/XIAO_UNIVERSAL_BASE_CPL.csv"
+    },
+    "cplXlsx": {
+      "ok": true,
+      "size": 13162,
+      "name": "XIAO_UNIVERSAL_BASE_CPL",
+      "path": "H:/DSH-Projects/xiao_esp32-底座/hardware/XIAO-UNIVERSAL-BASE/evidence/v14_1-cleanup-20261227/exports/XIAO_UNIVERSAL_BASE_CPL.xlsx"
+    },
+    "netlist": {
+      "ok": true,
+      "size": 146686,
+      "name": "XIAO_UNIVERSAL_BASE_NETLIST.enet",
+      "path": "H:/DSH-Projects/xiao_esp32-底座/hardware/XIAO-UNIVERSAL-BASE/evidence/v14_1-cleanup-20261227/exports/XIAO_UNIVERSAL_BASE_NETLIST.enet"
+    },
+    "pcbPdf": {
+      "ok": true,
+      "size": 1429887,
+      "name": "XIAO_UNIVERSAL_BASE_PCB.pdf",
+      "path": "H:/DSH-Projects/xiao_esp32-底座/hardware/XIAO-UNIVERSAL-BASE/evidence/v14_1-cleanup-20261227/exports/XIAO_UNIVERSAL_BASE_PCB.pdf"
+    },
+    "step3d": {
+      "ok": true,
+      "size": 31370395,
+      "name": "XIAO_BASE_V14_1_3D",
+      "path": "H:/DSH-Projects/xiao_esp32-底座/hardware/XIAO-UNIVERSAL-BASE/evidence/v14_1-cleanup-20261227/exports/XIAO_BASE_V14_1_3D.step"
+    },
+    "epro2": {
+      "ok": true,
+      "size": 639496,
+      "name": "XIAO_UNIVERSAL_BASE_V14_1.epro2",
+      "path": "H:/DSH-Projects/xiao_esp32-底座/hardware/XIAO-UNIVERSAL-BASE/evidence/v14_1-cleanup-20261227/exports/XIAO_UNIVERSAL_BASE_V14_1.epro2"
+    },
+    "canvas2dPng": {
+      "ok": true,
+      "size": 390296,
+      "path": "H:/DSH-Projects/xiao_esp32-底座/hardware/XIAO-UNIVERSAL-BASE/evidence/v14_1-cleanup-20261227/renders/v14_1_pcb_2d_canvas.png"
+    },
+    "topPng": {
+      "ok": true,
+      "size": 310841,
+      "path": "H:/DSH-Projects/xiao_esp32-底座/hardware/XIAO-UNIVERSAL-BASE/evidence/v14_1-cleanup-20261227/renders/v14_1_pcb_top.png"
+    },
+    "botPng": {
+      "ok": true,
+      "size": 277838,
+      "path": "H:/DSH-Projects/xiao_esp32-底座/hardware/XIAO-UNIVERSAL-BASE/evidence/v14_1-cleanup-20261227/renders/v14_1_pcb_bot.png"
+    },
+    "preview2dPng": {
+      "ok": true,
+      "size": 801175,
+      "path": "H:/DSH-Projects/xiao_esp32-底座/hardware/XIAO-UNIVERSAL-BASE/evidence/v14_1-cleanup-20261227/renders/v14_1_pcb_2d_preview.png"
+    },
+    "preview3dOrthoPng": {
+      "ok": true,
+      "size": 2162074,
+      "path": "H:/DSH-Projects/xiao_esp32-底座/hardware/XIAO-UNIVERSAL-BASE/evidence/v14_1-cleanup-20261227/renders/v14_1_pcb_3d_top_ortho.png"
+    },
+    "preview3dIsoPng": {
+      "ok": true,
+      "size": 1942176,
+      "path": "H:/DSH-Projects/xiao_esp32-底座/hardware/XIAO-UNIVERSAL-BASE/evidence/v14_1-cleanup-20261227/renders/v14_1_pcb_3d_top_iso.png"
+    },
+    "preview3dBotPng": {
+      "ok": true,
+      "size": 1225639,
+      "path": "H:/DSH-Projects/xiao_esp32-底座/hardware/XIAO-UNIVERSAL-BASE/evidence/v14_1-cleanup-20261227/renders/v14_1_pcb_3d_bottom.png"
+    }
+  }
+}

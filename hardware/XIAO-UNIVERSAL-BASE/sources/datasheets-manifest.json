@@ -1,0 +1,357 @@
+{
+ "capturedAt": "2026-12-27",
+ "revision": "v14.1",
+ "note": "XIAO-BASE-V14.1 active BOM datasheet manifest: 24 locally archived, magic-header (%PDF-) & SHA-256 verified manufacturer PDFs covering 100% (30/30) unique active BOM MPNs (30/30 BOM rows; 64/64 components — zero external-only exceptions).",
+ "files": [
+  {
+   "path": "hardware/XIAO-UNIVERSAL-BASE/sources/connectors/PZ254V-11-XX_2.54mm-Pin-Header_XFCN_RevA1_2024-06-11.pdf",
+   "source_page_url": [
+    "https://item.szlcsc.com/datasheet/PZ254V-11-06P/502961.html",
+    "https://item.szlcsc.com/datasheet/PZ254V-11-04P/2801085.html"
+   ],
+   "source_pdf_urls": [
+    "https://atta.szlcsc.com/upload/public/pdf/source/20260728/FCDE680580DD89D896389311C7AED201.pdf"
+   ],
+   "mpns": [
+    "PZ254V-11-06P",
+    "PZ254V-11-04P"
+   ],
+   "sha256": "d4cb67e0fd15267bd26f8e782f79b44bc2c8e05fd2ac63c5a88712860c9aacd0",
+   "bytes": 138867
+  },
+  {
+   "path": "hardware/XIAO-UNIVERSAL-BASE/sources/connectors/PH2.0-A_2.00mm-SMD-Connector_BOOMELE_RevA_2016-05-01.pdf",
+   "source_page_url": [
+    "https://item.szlcsc.com/datasheet/PH-2P%25E5%258D%25A7%25E8%25B4%25B4%25E7%25BC%2596%25E5%25B8%25A6/1055923.html"
+   ],
+   "source_pdf_urls": [
+    "https://atta.szlcsc.com/upload/public/pdf/source/20201223/C965905_4FA05188138D36AE503AA10EC4D17365.pdf"
+   ],
+   "mpns": [
+    "PH-2P卧贴编带"
+   ],
+   "sha256": "83e78bcd652e4c36758f631e6ac7617471e98d6785aa43faa9861128e2f9305f",
+   "bytes": 1688199
+  },
+  {
+   "path": "hardware/XIAO-UNIVERSAL-BASE/sources/connectors/PM2.54-1x7PZZ-H5.7_SHOUHAN_2020-03-10.pdf",
+   "source_page_url": [
+    "https://item.szlcsc.com/datasheet/PM2.54-1x7PZZ-H5.7/59062344.html"
+   ],
+   "source_pdf_urls": [
+    "https://atta.szlcsc.com/upload/public/pdf/source/20260709/3BCCA16B0FFAB2756098D8206278A35A.pdf"
+   ],
+   "mpns": [
+    "PM2.54-1x7PZZ-H5.7"
+   ],
+   "sha256": "6ad425db9fb7fe4a1656c5ecb08a75f6fc127794b9d574ea793e31778ee4b15d",
+   "bytes": 1207175,
+   "scope_note": "Page 1 is the authoritative PM2.54-1x7PZZ-H5.7 mechanical/thermal drawing (Max. Processing Temp 200 °C for 30-60s); pages 2-7 are vendor-appended generic cover/PH-series pages in the original LCSC upload."
+  },
+  {
+   "path": "hardware/XIAO-UNIVERSAL-BASE/sources/connectors/YZ160415119P-01_Xinyangze_VerA0_2023-09-02.pdf",
+   "source_page_url": [
+    "https://item.szlcsc.com/datasheet/YZ160415119P-01/23843838.html"
+   ],
+   "source_pdf_urls": [
+    "https://atta.szlcsc.com/upload/public/pdf/source/20240327/4F4BD7A3DC550D375D0C68665BFE8C00.pdf"
+   ],
+   "mpns": [
+    "YZ160415119P-01"
+   ],
+   "sha256": "359c16bca0fd3032ed71480bb9a2f38a3b8d814ebbf9cf3b76359ebb3e68a10f",
+   "bytes": 353475
+  },
+  {
+   "path": "hardware/XIAO-UNIVERSAL-BASE/sources/passives/CL05B104KO5NNNC_Samsung-MLCC-Catalog_2015-11.pdf",
+   "source_page_url": [
+    "https://item.szlcsc.com/datasheet/CL05B104KO5NNNC/1877.html"
+   ],
+   "source_pdf_urls": [
+    "https://atta.szlcsc.com/upload/public/pdf/source/20160218/1457707763339.pdf"
+   ],
+   "mpns": [
+    "CL05B104KO5NNNC"
+   ],
+   "sha256": "96baebe4bd0ce363e87be28b5b003f511f1502e084a6fc4f02333ded56c808f6",
+   "bytes": 7856403
+  },
+  {
+   "path": "hardware/XIAO-UNIVERSAL-BASE/sources/passives/CL21A226MAQNNNE_Samsung_C45783.pdf",
+   "source_page_url": [
+    "https://item.szlcsc.com/datasheet/CL21A226MAQNNNE/52840.html"
+   ],
+   "source_pdf_urls": [
+    "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C45783"
+   ],
+   "mpns": [
+    "CL21A226MAQNNNE"
+   ],
+   "sha256": "96baebe4bd0ce363e87be28b5b003f511f1502e084a6fc4f02333ded56c808f6",
+   "bytes": 7856403
+  },
+  {
+   "path": "hardware/XIAO-UNIVERSAL-BASE/sources/passives/GRM21BR61H106KE43L_Murata_2021-11-01.pdf",
+   "source_page_url": [
+    "https://item.szlcsc.com/datasheet/GRM21BR61H106KE43L/439567.html"
+   ],
+   "source_pdf_urls": [
+    "https://atta.szlcsc.com/upload/public/pdf/source/20230811/95AAE0C9AF55EDC31B7A4D8B733F534E.pdf"
+   ],
+   "mpns": [
+    "GRM21BR61H106KE43L"
+   ],
+   "sha256": "ff8de8901544f5f40e46e0b801bb28caac254650efdf906e3a49aa4d4b8d3d09",
+   "bytes": 1920099
+  },
+  {
+   "path": "hardware/XIAO-UNIVERSAL-BASE/sources/passives/GRM188R71C474KA88D_Murata-Catalog-C02E_2017-11-27.pdf",
+   "source_page_url": [
+    "https://item.szlcsc.com/datasheet/GRM188R71C474KA88D/87195.html"
+   ],
+   "source_pdf_urls": [
+    "https://atta.szlcsc.com/upload/public/pdf/source/20200305/C490387_23319AE8C154DEB24C505E6C82A8106A.pdf"
+   ],
+   "mpns": [
+    "GRM188R71C474KA88D"
+   ],
+   "sha256": "9a8a89cd730ba1b1b678b51bad5ab28083f45ed6a8d1ee61fcf7180834feebb5",
+   "bytes": 10764016
+  },
+  {
+   "path": "hardware/XIAO-UNIVERSAL-BASE/sources/passives/BLM18PG600SN1D_Murata_C85834.pdf",
+   "source_page_url": [
+    "https://item.szlcsc.com/datasheet/BLM18PG600SN1D/86703.html"
+   ],
+   "source_pdf_urls": [
+    "https://datasheet.lcsc.com/datasheet/pdf/2d503a4b167da9bb5d0eb4a3fa711314.pdf?productCode=C85834"
+   ],
+   "mpns": [
+    "BLM18PG600SN1D"
+   ],
+   "sha256": "f2b3b23d6ae4da86504c9a7e7893101bb1edb7bca93ec37ce86eff580ff8c099",
+   "bytes": 234104
+  },
+  {
+   "path": "hardware/XIAO-UNIVERSAL-BASE/sources/passives/Uniroyal_Thick-Film-Chip-Resistors_V3_2019-02-12.pdf",
+   "source_page_url": [
+    "https://item.szlcsc.com/datasheet/0402WGF2201TCE/26622.html",
+    "https://item.szlcsc.com/datasheet/0402WGF4700TCE/25860.html",
+    "https://item.szlcsc.com/datasheet/0603WAF2001T5E/23702.html",
+    "https://item.szlcsc.com/datasheet/0402WGF1003TCE/26484.html",
+    "https://item.szlcsc.com/datasheet/0402WGF1004TCE/26992.html"
+   ],
+   "source_pdf_urls": [
+    "https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf"
+   ],
+   "mpns": [
+    "0402WGF2201TCE",
+    "0402WGF4700TCE",
+    "0603WAF2001T5E",
+    "0402WGF1003TCE",
+    "0402WGF1002TCE",
+    "0402WGF1004TCE"
+   ],
+   "sha256": "11cd644d5d8a34a6d12775afb80bf58d8fc11f0c3b700dbd0f7a59942ceaa5ef",
+   "bytes": 467557
+  },
+  {
+   "path": "hardware/XIAO-UNIVERSAL-BASE/sources/passives/MS061WF100MT5E_Uniroyal_MS-Series_JLC-01-016_2017-07-03.pdf",
+   "source_page_url": [
+    "https://item.szlcsc.com/datasheet/MS061WF100MT5E/260206.html"
+   ],
+   "source_pdf_urls": [
+    "https://xonstorage.z8.web.core.windows.net/pdf/uniroyal_ms061wf100mt5e_apr22_xonlink.pdf"
+   ],
+   "mpns": [
+    "MS061WF100MT5E"
+   ],
+   "sha256": "b26faf5d5d7579565ad6bb42cccd1de4d17469be9fd29b89de60f2cca2f47135",
+   "bytes": 515979
+  },
+  {
+   "path": "hardware/XIAO-UNIVERSAL-BASE/sources/battery/SMD1206P150TF16_RUILON_SP-PTC-006_A6_2026-03-09.pdf",
+   "source_page_url": [
+    "https://item.szlcsc.com/datasheet/SMD1206P200TF/21849.html"
+   ],
+   "source_pdf_urls": [
+    "https://atta.szlcsc.com/upload/public/pdf/source/20260728/FE623FE9246CC3DC2A05D8F8C739747F.pdf"
+   ],
+   "mpns": [
+    "SMD1206P200TF"
+   ],
+   "sha256": "7ca85d269ed3d4ccadee820eb3b262c5863f1b5b81d89edc47d1d6db6ed5b592",
+   "bytes": 398988
+  },
+  {
+   "path": "hardware/XIAO-UNIVERSAL-BASE/sources/battery/CSD25402Q3A_TI.pdf",
+   "source_page_url": [
+    "https://www.ti.com/product/CSD25402Q3A"
+   ],
+   "source_pdf_urls": [
+    "https://www.ti.com/lit/ds/symlink/csd25402q3a.pdf"
+   ],
+   "mpns": [
+    "CSD25402Q3A"
+   ],
+   "sha256": "c012fd83328e7fae2186d13a13d9fe184ba7f00ec98f1061dca7118c39abdcd2",
+   "bytes": 748811
+  },
+  {
+   "path": "hardware/XIAO-UNIVERSAL-BASE/sources/battery/S-8261A_ABLIC.pdf",
+   "source_page_url": [
+    "https://www.ablic.com/en/semicon/products/power-management-ic/lithium-ion-battery-protection-ic/s-8261a/"
+   ],
+   "source_pdf_urls": [
+    "https://www.ablic.com/en/doc/datasheet/battery_protection/S8261_E.pdf"
+   ],
+   "mpns": [
+    "S-8261ABRMD-G3RT2U"
+   ],
+   "sha256": "aaab807806185439993fb85c414603d64ec8fccc956a196c7b98131904049194",
+   "bytes": 600870
+  },
+  {
+   "path": "hardware/XIAO-UNIVERSAL-BASE/sources/battery/FS8205A_TECHPUBLIC_LCSC2981993_scan.pdf",
+   "source_page_url": [
+    "https://item.szlcsc.com/datasheet/FS8205A/2981993.html",
+    "https://item.szlcsc.com/2981993.html"
+   ],
+   "source_pdf_urls": [
+    "https://atta.szlcsc.com/upload/public/pdf/source/20210810/F53B6D4E8755A1F8E11BAF814CE98E6A.pdf"
+   ],
+   "mpns": [
+    "FS8205A"
+   ],
+   "sha256": "e4795f69f664a75065594f766b93ca0a30e5ed4da513f96b9dc4752c1f0f5d0b",
+   "bytes": 1838616
+  },
+  {
+   "path": "hardware/XIAO-UNIVERSAL-BASE/sources/transistors/AO3400A_AOS.pdf",
+   "source_page_url": [
+    "https://www.aosmd.com/products/mosfets/n-channel/AO3400A"
+   ],
+   "source_pdf_urls": [
+    "https://www.aosmd.com/res/datasheets/AO3400A.pdf"
+   ],
+   "mpns": [
+    "AO3400A"
+   ],
+   "sha256": "9c60d0b6c1ddc7609a4b788a91181468d8ffe6c3e9ba425c3d8ffc5ba88c5033",
+   "bytes": 317848
+  },
+  {
+   "path": "hardware/XIAO-UNIVERSAL-BASE/sources/protection/ESD4V5D3BA_YANGJIE.pdf",
+   "source_page_url": [
+    "https://www.21yangjie.com/en/products/info/12824.html"
+   ],
+   "source_pdf_urls": [
+    "https://www.21yangjie.com/en/bocupload/GUIGE/ESD4V5D3BA.pdf"
+   ],
+   "mpns": [
+    "ESD4V5D3BA"
+   ],
+   "sha256": "f8972717485e967bc2a09817cc8677e8d4332a1c1a40c01c8367eb76ae15c900",
+   "bytes": 290269
+  },
+  {
+   "path": "hardware/XIAO-UNIVERSAL-BASE/sources/protection/TPD2E2U06-Q1_TI.pdf",
+   "source_page_url": [
+    "https://www.ti.com/product/TPD2E2U06-Q1"
+   ],
+   "source_pdf_urls": [
+    "https://www.ti.com/lit/ds/symlink/tpd2e2u06-q1.pdf"
+   ],
+   "mpns": [
+    "TPD2E2U06QDBZRQ1"
+   ],
+   "sha256": "dca8b4e0bc48d8fceac96882eb49bd629c3c627ee259196ec19a42a115b1a0c6",
+   "bytes": 1282364
+  },
+  {
+   "path": "hardware/XIAO-UNIVERSAL-BASE/sources/power/SGM62112-3.3_SGMICRO_C5152032.pdf",
+   "source_page_url": [
+    "https://www.lcsc.com/product-detail/C5152032.html"
+   ],
+   "source_pdf_urls": [
+    "https://datasheet.lcsc.com/datasheet/pdf/b153b29704b9646068f76cf7c93d8c95.pdf?productCode=C5152032"
+   ],
+   "mpns": [
+    "SGM62112-3.3YTD10G/TR"
+   ],
+   "sha256": "17c9ff0b1f2e02c36d33b59876f40c4d212e6832879576a541679727f1f9d470",
+   "bytes": 1245370
+  },
+  {
+   "path": "hardware/XIAO-UNIVERSAL-BASE/sources/power/SS34_MDD_C8678.pdf",
+   "source_page_url": [
+    "https://www.lcsc.com/product-detail/C8678.html"
+   ],
+   "source_pdf_urls": [
+    "https://datasheet.lcsc.com/datasheet/pdf/dfa1ff67dea875d0135103ba9ada713a.pdf?productCode=C8678"
+   ],
+   "mpns": [
+    "SS34"
+   ],
+   "sha256": "fb4970875779696914d235bcf954240569302fb325399838f2861d474cbf9760",
+   "bytes": 1300729
+  },
+  {
+   "path": "hardware/XIAO-UNIVERSAL-BASE/sources/analog/MAX17260SETD_ADI_19-100249_Rev2_2024-07.pdf",
+   "source_page_url": [
+    "https://item.szlcsc.com/datasheet/MAX17260SETD%252B/327096.html"
+   ],
+   "source_pdf_urls": [
+    "https://www.analog.com/media/en/technical-documentation/data-sheets/MAX17260.pdf"
+   ],
+   "mpns": [
+    "MAX17260SETD+"
+   ],
+   "sha256": "bb3f45316b8545078b2f7971fa22db9c688fc8cdc72098f3b0319b039a9ccb03",
+   "bytes": 2087273
+  },
+  {
+   "path": "hardware/XIAO-UNIVERSAL-BASE/sources/analog/TMP102_TI.pdf",
+   "source_page_url": [
+    "https://www.ti.com/product/TMP102"
+   ],
+   "source_pdf_urls": [
+    "https://www.ti.com/lit/ds/symlink/tmp102.pdf"
+   ],
+   "mpns": [
+    "TMP102AIDRLR"
+   ],
+   "sha256": "c9da6620ef95f75ce94372f670a84d168e05922dd32cebfaa6517083f15ebfaf",
+   "bytes": 1151760
+  },
+  {
+   "path": "hardware/XIAO-UNIVERSAL-BASE/sources/passives/NTCG163JF103FT1S_TDK_C406719.pdf",
+   "source_page_url": [
+    "https://item.szlcsc.com/datasheet/NTCG163JF103FT1S/413490.html"
+   ],
+   "source_pdf_urls": [
+    "https://atta.szlcsc.com/upload/public/pdf/source/20190723/C406719_56E4CA7886271F3E26D47484E1680181.pdf"
+   ],
+   "mpns": [
+    "NTCG163JF103FT1S"
+   ],
+   "sha256": "08b9cf6d7857813d23725bc564179b98925f617d7cd3a4a9545228584d21003a",
+   "bytes": 30297
+  },
+  {
+   "path": "hardware/XIAO-UNIVERSAL-BASE/sources/passives/MWSA0402S-2R2MT_Sunlord_C408335.pdf",
+   "source_page_url": [
+    "https://item.szlcsc.com/datasheet/MWSA0402S-2R2MT/397737.html"
+   ],
+   "source_pdf_urls": [
+    "https://atta.szlcsc.com/upload/public/pdf/source/20250613/CEE4AE5EC9F7EB97495A767C9ECB8960.pdf"
+   ],
+   "mpns": [
+    "MWSA0402S-2R2MT"
+   ],
+   "sha256": "1ac5f3c6fc8f8cf7fddb002fcad66b71eab003b93b8ad53f59af33b5640ecbf3",
+   "bytes": 6896005
+  }
+ ],
+ "externalVerifiedOnly": []
+}

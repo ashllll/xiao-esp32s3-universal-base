@@ -1,49 +1,33 @@
-# XIAO ESP32 开发手册
+# XIAO ESP32-S3 通用 2.54 mm 排母扩展底座
 
-本项目是一套可直接编译的 PlatformIO + ESP-IDF 工程，也是面向个人嵌入式项目的维护手册。它同时支持 Seeed Studio XIAO ESP32C3、ESP32S3 和 ESP32C6，并固定使用 `platformio/espressif32@7.0.1` 与 ESP-IDF 6.0.1。
+本仓库保存面向 **Seeed XIAO ESP32-S3** 的 2.54 mm 排母通用扩展底座设计工程、制造归档、原厂数据手册与零信任验证证据（旧版实验固件已移出本仓库）。
 
-## 从这里开始
+> **兼容性硬约束**：板载 10 颗底部弹簧顶针仅匹配 **Seeed XIAO ESP32-S3** 官方底面测试焊盘（实测坐标偏差 `≤0.001 mm`），**不兼容 XIAO ESP32-C3 / C6**。
 
-| 目标 | 入口 | 完成标志 |
-|---|---|---|
-| 首次搭建环境 | [快速开始](getting-started.md) | 三个环境至少完成目标板编译，文档严格构建通过 |
-| 选择板卡和引脚 | [型号对比](hardware/boards.md)、[引脚定义](hardware/pinout.md) | 接线表使用 D0–D10 和对应 GPIO，不含冲突 |
-| 区分构建与真机证据 | [真机验证矩阵](hardware/validation.md) | 结论注明证据层级、板卡变体和固件来源状态 |
-| 添加传感器或模块 | [外围设备集成](peripherals/index.md) | 组件、接线、依赖、最小验证和来源记录齐全 |
-| 接入室内空气质量检测 | [ENS160](peripherals/ens160.md)、[SGP41](peripherals/sgp41.md)、[SHT40](peripherals/sht40.md) | 区分气体趋势、算法 index、eCO₂、直接 CO₂ 和温湿度补偿 |
-| 添加本地显示 | [0.96 寸 I²C OLED](peripherals/oled-096-i2c.md) | 先识别 SSD1306/SH1106，再固定驱动和初始化参数 |
-| 采集模拟光信号 | [OPT101 光照传感器](peripherals/opt101.md) | ADC 电压经板级校准；没有光谱标定时不宣称 lux |
-| 接入高精度模拟采集 | [ADS1115 实战](peripherals/ads1115.md) | 可探测设备，并用已知电压完成读数核对 |
-| 编译、烧录和导出固件 | [编译与烧录](firmware/build-flash.md)、[固件发布](firmware/release.md) | 固件、Flash 参数和校验值可追溯 |
-| 排查启动或串口问题 | [调试手册](debugging/index.md) | 能定位到供电、端口、下载模式、配置或外设冲突 |
-| 查官方资料和本机归档 | [资料索引](reference/resources.md) | 结论注明来源、版本/板型和核对日期 |
+## 当前版本：v14.1（64 器件双页 A4 原理图 · 58.0 × 47.5 mm 对称四层 PCB）
 
-## 核心约定
+- **原理图**：双页 A4（`1_PWR` 电源与保护 + `2_MCU` 主控与接口），**64 器件 / 42 条显式命名网络（0 条 `$2N*` 自动网名） / 208 引脚（202 连接 + 6 显式 NC）**；冷重开原生 ERC=`[]`、`check_sch_rules.py` `0 ERROR / 0 WARN`、全图元 **7 类几何重叠全 0**。
+- **对称四层 PCB**：**58.0 × 47.5 mm**、R2.54 圆角、顶部中央 **26.84 mm** USB-C 插拔净空走廊；嘉立创 **`JLC04161H-7628`** 标准 1.6 mm 对称四层叠层（`Top / GND_L2 / PWR_L3 / Bottom`），天线区四层铜面积 `0.000000 mm²`。
+- **零信任冷重开与 Gerber CAM 实测**：
+  - `cli_bridge.py --drc` `passed: true`（`repourOk: 6, ratlineTotal: 0, detailCount: 0`）；
+  - `gerber_gate.py --strict-dfm` `passed: true`：`177/177` 单刀 `0.30/0.60 mm` 全盖油过孔、`72/72` 通孔与顶针 `0` 锡膏、4 颗大散热焊盘 `2×2` 钢网开窗（`50.2%–56.1%`）、`text_on_solder_mask = 0`、64/64 器件 3D STEP 完整；
+  - 四层实际铜间距 `0.1302–0.1500 mm`；细间距最小阻焊桥 `0.1000 mm`（**打样必选绿色阻焊 Green Solder Mask**）。
+- **PCBA 防呆与手册闭环**：`24` 份本地 `%PDF-` 原厂手册 **100% 覆盖 30/30 唯一 BOM 料号（64/64 器件）**；配套导出 **`XIAO_UNIVERSAL_BASE_CPL_SMT_ONLY.{xlsx,csv}`（42 行纯贴片清单）**，预剔除耐温 `200 °C` 的 `J_XIAO_L/R`（`H5.7`）与 `10× TP_*` 后焊顶针；**尚未打样与实板通电验证**。
 
-- 应用代码使用 `include/xiao_pins.h` 中的 `XIAO_D0`–`XIAO_D10`，不散布裸 GPIO 数字。
-- 可复用驱动放在 `components/<device>/`，公共 API 放在组件的 `include/` 目录。
-- 每个真实外设都有独立文档页，至少包含电气、接线、总线、依赖、验证、冲突和来源。
-- 机密信息、串口路径和机器专属配置不提交到仓库。
-- `docs/` 只保留经过复核的操作说明；PDF、CAD、镜像和历史工程留在 `XIAO_ESP32_REFERENCE_ROOT`（默认 `~/ESP32_资料整理`）指向的外部资料库。
+## 关键电气与装配要点
 
-```mermaid
-flowchart LR
-    A[需求与接线] --> B[外围设备组件]
-    B --> C[PlatformIO 构建]
-    C --> D[烧录与验证]
-    D --> E[固件与文档发布]
-```
+- **机械落座与后焊**：2×1×7P `H5.7` 矮排母（`PM2.54-1x7PZZ-H5.7`，塑体最高耐温 `200 °C`，严禁回流焊）+ 10 颗 `YZ160415119P-01` 弹簧顶针须在单面 SMT 回流焊后后焊装配，配合塑胶座在 XIAO PCB 下方（2.5 mm）的标配公排针（落座 8.2–9.3 mm）。
+- **电池保护链**：`Q1 (TI CSD25402Q3A)` + `Q3 (AO3400A)` + `R5 (100 kΩ) / R10 (1 MΩ) / R11 (10 kΩ)` 构成双向零倒灌防反接（过放锁定静态耗电 `~25.2 µA`，1 个月内补电；插电前必核第三方 PH2.0 红黑极性与 `1+ 2-` 丝印）；低边 `U3 (S-8261ABRMD-G3RT2U)` + `U4 (FS8205A)` + `D1 (ESD4V5D3BA 4.5 V TVS，仅限 1S ≤4.35 V 电芯)` + `F1 (SMD1206P200TF 2.0 A / 6 VDC PTC)`。
+- **双源切换与传感接口**：`D2 (SS34)` + **`Q2 (TI CSD25402Q3A)`** + `R9 (2.2 kΩ)` → `VSYS`（满载限 `VBAT ≥ 3.0 V`）→ **`U6 (SGM62112-3.3, R8→GND Auto PFM/PWM, 待机 35 µA)`** 输出独立 `EXT_3V3`（电池模式 `≤0.80 A`，高温按 `F1` 降额；USB 模式 `≤1.20 A`）；`U2 (MAX17260SETD+, 0x36)` 配 **`NTC1 (TDK NTCG163JF103FT1S, 10 kΩ ±1% B3435)`**；**`U5 (TMP102AIDRLR)` 接 `XIAO_3V3` 地址 `0x49`**（释放 `0x48` 供外接 `ADS1115`）；`J_I2C1–4` 线序为 `GND/3V3/SDA/SCL`（勿直插反序 Grove 线）；`J_DEBUG_B` USB D+/D− 配 `D3 (TPD2E2U06QDBZRQ1)`。
 
-## 当前基线
+## 文件入口
 
-| 项目 | 值 |
+| 内容 | 位置 |
 |---|---|
-| PlatformIO Core | 6.1.19 |
-| Espressif32 Platform | 7.0.1（固定版本） |
-| ESP-IDF | 6.0.1（由 PlatformIO 平台集成） |
-| 文档 | MkDocs 1.6.1 + Material 9.7.7 |
-| 本机 | Apple Silicon / `darwin_arm64` |
-| 最近核对 | 2026-07-18 |
-
-!!! info "模板与项目的边界"
-    这里提供板级基线和通用流程。真实项目仍应在外设页中写明具体模块批次、供电、地址、采样率、协议版本和实测板卡；不能把“能编译”当成“硬件已验证”。
+| v14.1 完整交付包 | `hardware/XIAO_UNIVERSAL_BASE_V14_1.zip`、`hardware/XIAO_UNIVERSAL_BASE_V14_1.epro2` |
+| v14.1 可编辑工程（`.eprj3`） | `hardware/XIAO-UNIVERSAL-BASE/project/` |
+| v14.1 制造文件（含 `CPL_SMT_ONLY` 42 行纯贴片表） | `hardware/XIAO-UNIVERSAL-BASE/manufacturing/` |
+| v14.1 设计输入与逐脚网表契约 | `hardware/XIAO-UNIVERSAL-BASE/design/` |
+| 设计规范、硬约束与验证证据 | `hardware/XIAO-UNIVERSAL-BASE/docs/` |
+| 24 份原厂数据手册与 SHA256 清单 | `hardware/XIAO-UNIVERSAL-BASE/sources/` |
+| 完整变更日志 | [CHANGELOG.md](https://github.com/ashllll/xiao-esp32s3-universal-base/blob/main/CHANGELOG.md) |

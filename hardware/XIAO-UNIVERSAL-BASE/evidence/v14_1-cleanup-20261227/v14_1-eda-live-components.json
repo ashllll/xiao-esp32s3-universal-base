@@ -1,0 +1,2589 @@
+{
+  "sch": [
+    {
+      "des": "C3",
+      "name": "100nF",
+      "manufacturer": "SAMSUNG(三星)",
+      "mpn": "CL05B104KO5NNNC",
+      "supplier": "LCSC",
+      "supplierPart": "C1525",
+      "value": "100nF",
+      "package": "0402",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC Part Name": "100nF ±10% 16V",
+        "Supplier Footprint": "0402",
+        "JLCPCB Part Class": "Basic Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/CL05B104KO5NNNC/1877.html",
+        "Value": "100nF",
+        "Tolerance": "±10%",
+        "Voltage Rating": "16V",
+        "Temperature Coefficient": "X7R",
+        "Design Notes": "U3 S-8261ABRMD VDD bypass to BAT_NEG (100nF)"
+      },
+      "pinCount": 2
+    },
+    {
+      "des": "C5",
+      "name": "100nF",
+      "manufacturer": "SAMSUNG(三星)",
+      "mpn": "CL05B104KO5NNNC",
+      "supplier": "LCSC",
+      "supplierPart": "C1525",
+      "value": "100nF",
+      "package": "0402",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC Part Name": "100nF ±10% 16V",
+        "Supplier Footprint": "0402",
+        "JLCPCB Part Class": "Basic Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/CL05B104KO5NNNC/1877.html",
+        "Value": "100nF",
+        "Tolerance": "±10%",
+        "Voltage Rating": "16V",
+        "Temperature Coefficient": "X7R",
+        "Description": "容值:100nF;精度:±10%;额定电压:16V;温度系数:X7R;"
+      },
+      "pinCount": 2
+    },
+    {
+      "des": "C11",
+      "name": "={Value}",
+      "manufacturer": "SAMSUNG(三星)",
+      "mpn": "CL05B104KO5NNNC",
+      "supplier": "LCSC",
+      "supplierPart": "C1525",
+      "value": "100nF",
+      "package": "0402",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC Part Name": "100nF ±10% 16V",
+        "Supplier Footprint": "0402",
+        "JLCPCB Part Class": "Basic Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/CL05B104KO5NNNC/1877.html",
+        "Value": "100nF",
+        "Tolerance": "±10%",
+        "Voltage Rating": "16V",
+        "Temperature Coefficient": "X7R",
+        "Description": "容值:100nF;精度:±10%;额定电压:16V;温度系数:X7R;"
+      },
+      "pinCount": 2
+    },
+    {
+      "des": "C12",
+      "name": "={Value}",
+      "manufacturer": "SAMSUNG(三星)",
+      "mpn": "CL05B104KO5NNNC",
+      "supplier": "LCSC",
+      "supplierPart": "C1525",
+      "value": "100nF",
+      "package": "0402",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC Part Name": "100nF ±10% 16V",
+        "Supplier Footprint": "0402",
+        "JLCPCB Part Class": "Basic Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/CL05B104KO5NNNC/1877.html",
+        "Value": "100nF",
+        "Tolerance": "±10%",
+        "Voltage Rating": "16V",
+        "Temperature Coefficient": "X7R",
+        "Description": "容值:100nF;精度:±10%;额定电压:16V;温度系数:X7R;"
+      },
+      "pinCount": 2
+    },
+    {
+      "des": "R5",
+      "name": "100kΩ",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "mpn": "0402WGF1003TCE",
+      "supplier": "LCSC",
+      "supplierPart": "C25741",
+      "value": "100kΩ",
+      "package": "0402",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC Part Name": "厚膜电阻 100kΩ ±1%",
+        "Supplier Footprint": "0402",
+        "JLCPCB Part Class": "Basic Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/0402WGF1003TCE/26484.html",
+        "Type": "厚膜电阻",
+        "Value": "100kΩ",
+        "Tolerance": "±1%",
+        "Power(Watts)": "62.5mW",
+        "Voltage-Supply(Max)": "50V",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Operating Temperature": "-55℃~+155℃",
+        "Design Notes": "Q1 CSD25402Q3A gate-source pull-up resistor (100k)"
+      },
+      "pinCount": 2
+    },
+    {
+      "des": "R7",
+      "name": "={Value}",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "mpn": "0402WGF1003TCE",
+      "supplier": "LCSC",
+      "supplierPart": "C25741",
+      "value": "100kΩ",
+      "package": "0402",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC Part Name": "厚膜电阻 100kΩ ±1%",
+        "Supplier Footprint": "0402",
+        "JLCPCB Part Class": "Basic Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/0402WGF1003TCE/26484.html",
+        "Type": "厚膜电阻",
+        "Value": "100kΩ",
+        "Tolerance": "±1%",
+        "Power(Watts)": "62.5mW",
+        "Voltage-Supply(Max)": "50V",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Operating Temperature": "-55℃~+155℃",
+        "Description": "电阻类型:厚膜电阻;阻值:100kΩ;精度:±1%;功率:62.5mW;工作电压:50V;温度系数:±100ppm/℃;"
+      },
+      "pinCount": 2
+    },
+    {
+      "des": "J_BAT",
+      "name": "PH-2P卧贴编带",
+      "manufacturer": "BOOMELE(博穆精密)",
+      "mpn": "PH-2P卧贴编带",
+      "supplier": "LCSC",
+      "supplierPart": "C968533",
+      "value": "PH2.0_2P_HORIZONTAL_SMD",
+      "package": "SMD,P=2mm,卧贴",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC Part Name": "1x2P 间距:2mm 卧贴 系列:PH",
+        "Supplier Footprint": "SMD,P=2mm,卧贴",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/PH-2P%25E5%258D%25A7%25E8%25B4%25B4%25E7%25BC%2596%25E5%25B8%25A6/1055923.html",
+        "Pins Structure": "1x2P",
+        "Pitch": "2mm",
+        "Mounting Type": "卧贴",
+        "Reference Series": "PH",
+        "Number of Pins": "2P",
+        "Number of Rows": "1",
+        "Number of PINs Per Row": "2",
+        "Row Spacing": "-",
+        "Current Rating": "2A",
+        "Contact Material": "黄铜",
+        "Contact Plating": "锡",
+        "Operating Temperature": "-25℃~+85℃",
+        "Voltage Rating": "250V",
+        "Plastic Material": "PA",
+        "Flame Retardant Rating": "UL94V-0",
+        "Supplementary Features": "-",
+        "Color": "米黄色",
+        "Z-Height of the Board": "-",
+        "X-Length of Bottom Edge on Board (Spacing Line)": "-",
+        "Y-Width of Bottom Edge on Board": "6mm",
+        "Value": "PH2.0_2P_HORIZONTAL_SMD",
+        "Design Notes": "Horizontal SMD PH2.0; pin1=BAT_POS_RAW, pin2=BAT_NEG"
+      },
+      "pinCount": 4
+    },
+    {
+      "des": "R3",
+      "name": "470Ω",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "mpn": "0402WGF4700TCE",
+      "supplier": "LCSC",
+      "supplierPart": "C25117",
+      "value": "470Ω",
+      "package": "0402",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC Part Name": "厚膜电阻 470Ω ±1%",
+        "Supplier Footprint": "0402",
+        "JLCPCB Part Class": "Basic Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/0402WGF4700TCE/25860.html",
+        "Type": "厚膜电阻",
+        "Value": "470Ω",
+        "Tolerance": "±1%",
+        "Power(Watts)": "62.5mW",
+        "Voltage-Supply(Max)": "50V",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Operating Temperature": "-55℃~+155℃",
+        "Description": "电阻类型:厚膜电阻;阻值:470Ω;精度:±1%;功率:62.5mW;工作电压:50V;温度系数:±100ppm/℃;"
+      },
+      "pinCount": 2
+    },
+    {
+      "des": "R4",
+      "name": "2kΩ",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "mpn": "0603WAF2001T5E",
+      "supplier": "LCSC",
+      "supplierPart": "C22975",
+      "value": "2kΩ",
+      "package": "0603",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC Part Name": "厚膜电阻 2kΩ ±1%",
+        "Supplier Footprint": "0603",
+        "JLCPCB Part Class": "Basic Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/0603WAF2001T5E/23702.html",
+        "Type": "厚膜电阻",
+        "Value": "2kΩ",
+        "Tolerance": "±1%",
+        "Power(Watts)": "100mW",
+        "Voltage-Supply(Max)": "75V",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Operating Temperature": "-55℃~+155℃",
+        "Description": "电阻类型:厚膜电阻;阻值:2kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;"
+      },
+      "pinCount": 2
+    },
+    {
+      "des": "Q1",
+      "name": "CSD25402Q3A",
+      "manufacturer": "TI(德州仪器)",
+      "mpn": "CSD25402Q3A",
+      "supplier": "LCSC",
+      "supplierPart": "C111356",
+      "value": "",
+      "package": "VSONP-8(3.3x3.3)",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC Part Name": "1个P沟道 耐压:20V 电流:72A",
+        "Supplier Footprint": "VSONP-8(3.3x3.3)",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://www.ti.com/cn/lit/ds/symlink/csd25402q3a.pdf",
+        "Number": "1个P沟道",
+        "Drain to Source Voltage": "20V",
+        "Current - Continuous Drain(Id)": "72A",
+        "RDS(on)": "74mΩ@1.8V",
+        "Pd - Power Dissipation": "2.8W",
+        "Gate Threshold Voltage (Vgs(th))": "1.15V",
+        "Gate Charge(Qg)": "7.5nC@4.5V",
+        "Input Capacitance(Ciss)": "1.79nF",
+        "Reverse Transfer Capacitance (Crss@Vds)": "51pF",
+        "Operating Temperature": "-55℃~+150℃",
+        "Configuration": "-",
+        "Type": "P沟道",
+        "Output Capacitance(Coss)": "992pF",
+        "Vgs": "±12V",
+        "Description": "数量:1个P沟道;漏源电压(Vdss):20V;连续漏极电流(Id):72A;导通电阻(RDS(on)):74mΩ@1.8V;耗散功率(Pd):2.8W;阈值电压(Vgs(th)):1.15V;"
+      },
+      "pinCount": 9
+    },
+    {
+      "des": "Q2",
+      "name": "={Manufacturer Part}",
+      "manufacturer": "TI(德州仪器)",
+      "mpn": "CSD25402Q3A",
+      "supplier": "LCSC",
+      "supplierPart": "C111356",
+      "value": "",
+      "package": "VSONP-8(3.3x3.3)",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC Part Name": "1个P沟道 耐压:20V 电流:72A",
+        "Supplier Footprint": "VSONP-8(3.3x3.3)",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://www.ti.com/cn/lit/ds/symlink/csd25402q3a.pdf",
+        "Number": "1个P沟道",
+        "Drain to Source Voltage": "20V",
+        "Current - Continuous Drain(Id)": "72A",
+        "RDS(on)": "74mΩ@1.8V",
+        "Pd - Power Dissipation": "2.8W",
+        "Gate Threshold Voltage (Vgs(th))": "1.15V",
+        "Gate Charge(Qg)": "7.5nC@4.5V",
+        "Input Capacitance(Ciss)": "1.79nF",
+        "Reverse Transfer Capacitance (Crss@Vds)": "51pF",
+        "Operating Temperature": "-55℃~+150℃",
+        "Configuration": "-",
+        "Type": "P沟道",
+        "Output Capacitance(Coss)": "992pF",
+        "Vgs": "±12V",
+        "Description": "数量:1个P沟道;漏源电压(Vdss):20V;连续漏极电流(Id):72A;导通电阻(RDS(on)):74mΩ@1.8V;耗散功率(Pd):2.8W;阈值电压(Vgs(th)):1.15V;"
+      },
+      "pinCount": 9
+    },
+    {
+      "des": "C4",
+      "name": "10uF",
+      "manufacturer": "muRata(村田)",
+      "mpn": "GRM21BR61H106KE43L",
+      "supplier": "LCSC",
+      "supplierPart": "C440198",
+      "value": "10uF",
+      "package": "0805",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC Part Name": "10uF ±10% 50V",
+        "Supplier Footprint": "0805",
+        "JLCPCB Part Class": "Basic Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/GRM21BR61H106KE43L/439567.html",
+        "Value": "10uF",
+        "Tolerance": "±10%",
+        "Voltage Rating": "50V",
+        "Temperature Coefficient": "X5R",
+        "Description": "容值:10uF;精度:±10%;额定电压:50V;温度系数:X5R;"
+      },
+      "pinCount": 2
+    },
+    {
+      "des": "C8",
+      "name": "={Value}",
+      "manufacturer": "muRata(村田)",
+      "mpn": "GRM21BR61H106KE43L",
+      "supplier": "LCSC",
+      "supplierPart": "C440198",
+      "value": "10uF",
+      "package": "0805",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC Part Name": "10uF ±10% 50V",
+        "Supplier Footprint": "0805",
+        "JLCPCB Part Class": "Basic Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/GRM21BR61H106KE43L/439567.html",
+        "Value": "10uF",
+        "Tolerance": "±10%",
+        "Voltage Rating": "50V",
+        "Temperature Coefficient": "X5R",
+        "Description": "容值:10uF;精度:±10%;额定电压:50V;温度系数:X5R;"
+      },
+      "pinCount": 2
+    },
+    {
+      "des": "U4",
+      "name": "={Manufacturer Part}",
+      "manufacturer": "TECH PUBLIC(台舟)",
+      "mpn": "FS8205A",
+      "supplier": "LCSC",
+      "supplierPart": "C2830320",
+      "value": "",
+      "package": "SOT-23-6",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC Part Name": "耐压:20V 电流:9A",
+        "Supplier Footprint": "SOT-23-6",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/FS8205A/2981993.html",
+        "Number": "2个N沟道",
+        "Drain to Source Voltage": "20V",
+        "Current - Continuous Drain(Id)": "6A",
+        "RDS(on)": "31.5mΩ@2.5V",
+        "Pd - Power Dissipation": "1.5W",
+        "Gate Threshold Voltage (Vgs(th))": "1.2V",
+        "Gate Charge(Qg)": "5.7nC@4.5V",
+        "Input Capacitance(Ciss)": "466pF",
+        "Reverse Transfer Capacitance (Crss@Vds)": "58pF",
+        "Operating Temperature": "-55℃~+150℃",
+        "Configuration": "共漏",
+        "Type": "N沟道",
+        "Output Capacitance(Coss)": "65pF",
+        "Vgs": "±10V",
+        "Description": "数量:2个N沟道;漏源电压(Vdss):20V;连续漏极电流(Id):6A;导通电阻(RDS(on)):31.5mΩ@2.5V;耗散功率(Pd):1.5W;阈值电压(Vgs(th)):1.2V;"
+      },
+      "pinCount": 6
+    },
+    {
+      "des": "RSENSE",
+      "name": "={Value}",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "mpn": "MS061WF100MT5E",
+      "supplier": "LCSC",
+      "supplierPart": "C270826",
+      "value": "10mΩ",
+      "package": "1206",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC Part Name": "10mΩ ±1% 1W 合金电阻",
+        "Supplier Footprint": "1206",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/MS061WF100MT5E/260206.html",
+        "Type": "采样电阻",
+        "Value": "10mΩ",
+        "Tolerance": "±1%",
+        "Power(Watts)": "1W",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Mounting Type": "贴片",
+        "Description": "电阻类型:采样电阻;阻值:10mΩ;精度:±1%;功率:1W;温度系数:±100ppm/℃;安装方式:贴片;"
+      },
+      "pinCount": 2
+    },
+    {
+      "des": "D2",
+      "name": "={Manufacturer Part}",
+      "manufacturer": "MDD(辰达半导体)",
+      "mpn": "SS34",
+      "supplier": "LCSC",
+      "supplierPart": "C8678",
+      "value": "",
+      "package": "SMA(DO-214AC)",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC Part Name": "电压:40V 电流:3A",
+        "Supplier Footprint": "SMA(DO-214AC)",
+        "JLCPCB Part Class": "Basic Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/SS34/9178.html",
+        "Diode Configuration": "独立式",
+        "Voltage - Forward(Vf@If)": "550mV@3A",
+        "Voltage - DC Reverse(Vr)": "40V",
+        "Current - Rectified": "3A",
+        "Reverse Leakage Current (Ir)": "500uA@40V",
+        "Operating Junction Temperature Range": "-55℃~+125℃",
+        "Non-Repetitive Peak Forward Surge Current": "80A",
+        "Power Dissipation": "-",
+        "Description": "二极管配置:独立式;正向压降(Vf):550mV@3A;直流反向耐压(Vr):40V;整流电流:3A;"
+      },
+      "pinCount": 2
+    },
+    {
+      "des": "U6",
+      "name": "={Manufacturer Part}",
+      "manufacturer": "SGMICRO(圣邦微)",
+      "mpn": "SGM62112-3.3YTD10G/TR",
+      "supplier": "LCSC",
+      "supplierPart": "C5152032",
+      "value": "",
+      "package": "TDFN-10L(3x3)",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC Part Name": "升降压型 1.8V~5.5V",
+        "Supplier Footprint": "TDFN-10L(3x3)",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/SGM62112-3.3YTD10G%252FTR/5778760.html",
+        "Function": "升降压型",
+        "Voltage - Supply": "1.8V~5.5V",
+        "Output Voltage": "3.3V",
+        "Output Current": "1.2A；800mA",
+        "Frequency - Switching": "1.4MHz",
+        "Operating Temperature": "-40℃~+85℃",
+        "Synchronous Rectifier": "是",
+        "Number of Outputs": "1",
+        "Topology": "降压-升压式",
+        "Quiescent Current": "35uA",
+        "Switch tube (built-in/external)": "内置",
+        "Output Type": "固定",
+        "Features": "轻载高效模式；频率同步；逐波限流；负载断开",
+        "Description": "功能类型:升降压型;工作电压:1.8V~5.5V;输出电压:3.3V;输出电流:1.2A；800mA;输出类型:固定;"
+      },
+      "pinCount": 11
+    },
+    {
+      "des": "L1",
+      "name": "={Manufacturer Part}",
+      "manufacturer": "Sunlord(顺络)",
+      "mpn": "MWSA0402S-2R2MT",
+      "supplier": "LCSC",
+      "supplierPart": "C408335",
+      "value": "",
+      "package": "SMD,4.4x4.2mm",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC Part Name": "2.2uH ±20% 5A",
+        "Supplier Footprint": "SMD,4.4x4.2mm",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/MWSA0402S-2R2MT/397737.html",
+        "Description": "特性：铁合金材料,高饱和电流,低DCR。闭合磁路设计,漏磁干扰小。无卤,符合RoHS标准。Metal material for large current and low DCR。Closed magnetic circuit design reduces leakage flux。Halogen free, RoHS compliant。应用：TV、显卡、内存。笔记本电脑、平板电脑"
+      },
+      "pinCount": 2
+    },
+    {
+      "des": "C9",
+      "name": "={Value}",
+      "manufacturer": "SAMSUNG(三星)",
+      "mpn": "CL21A226MAQNNNE",
+      "supplier": "LCSC",
+      "supplierPart": "C45783",
+      "value": "22uF",
+      "package": "0805",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC Part Name": "22uF ±20% 25V",
+        "Supplier Footprint": "0805",
+        "JLCPCB Part Class": "Basic Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/CL21A226MAQNNNE/46786.html",
+        "Value": "22uF",
+        "Tolerance": "±20%",
+        "Voltage Rating": "25V",
+        "Temperature Coefficient": "X5R",
+        "Description": "容值:22uF;精度:±20%;额定电压:25V;温度系数:X5R;"
+      },
+      "pinCount": 2
+    },
+    {
+      "des": "C10",
+      "name": "={Value}",
+      "manufacturer": "SAMSUNG(三星)",
+      "mpn": "CL21A226MAQNNNE",
+      "supplier": "LCSC",
+      "supplierPart": "C45783",
+      "value": "22uF",
+      "package": "0805",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC Part Name": "22uF ±20% 25V",
+        "Supplier Footprint": "0805",
+        "JLCPCB Part Class": "Basic Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/CL21A226MAQNNNE/46786.html",
+        "Value": "22uF",
+        "Tolerance": "±20%",
+        "Voltage Rating": "25V",
+        "Temperature Coefficient": "X5R",
+        "Description": "容值:22uF;精度:±20%;额定电压:25V;温度系数:X5R;"
+      },
+      "pinCount": 2
+    },
+    {
+      "des": "R8",
+      "name": "={Value}",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "mpn": "0402WGF1002TCE",
+      "supplier": "LCSC",
+      "supplierPart": "C25744",
+      "value": "10kΩ",
+      "package": "0402",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC Part Name": "厚膜电阻 10kΩ ±1%",
+        "Supplier Footprint": "0402",
+        "JLCPCB Part Class": "Basic Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/0402WGF1002TCE/26487.html",
+        "Type": "厚膜电阻",
+        "Value": "10kΩ",
+        "Tolerance": "±1%",
+        "Power(Watts)": "62.5mW",
+        "Voltage-Supply(Max)": "50V",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Operating Temperature": "-55℃~+155℃",
+        "Description": "电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:62.5mW;工作电压:50V;温度系数:±100ppm/℃;"
+      },
+      "pinCount": 2
+    },
+    {
+      "des": "R6",
+      "name": "={Value}",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "mpn": "0402WGF1002TCE",
+      "supplier": "LCSC",
+      "supplierPart": "C25744",
+      "value": "10kΩ",
+      "package": "0402",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC Part Name": "厚膜电阻 10kΩ ±1%",
+        "Supplier Footprint": "0402",
+        "JLCPCB Part Class": "Basic Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/0402WGF1002TCE/26487.html",
+        "Type": "厚膜电阻",
+        "Value": "10kΩ",
+        "Tolerance": "±1%",
+        "Power(Watts)": "62.5mW",
+        "Voltage-Supply(Max)": "50V",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Operating Temperature": "-55℃~+155℃",
+        "Description": "电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:62.5mW;工作电压:50V;温度系数:±100ppm/℃;"
+      },
+      "pinCount": 2
+    },
+    {
+      "des": "R11",
+      "name": "={Value}",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "mpn": "0402WGF1002TCE",
+      "supplier": "LCSC",
+      "supplierPart": "C25744",
+      "value": "10kΩ",
+      "package": "0402",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC Part Name": "厚膜电阻 10kΩ ±1%",
+        "Supplier Footprint": "0402",
+        "JLCPCB Part Class": "Basic Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/0402WGF1002TCE/26487.html",
+        "Type": "厚膜电阻",
+        "Value": "10kΩ",
+        "Tolerance": "±1%",
+        "Power(Watts)": "62.5mW",
+        "Voltage-Supply(Max)": "50V",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Operating Temperature": "-55℃~+155℃",
+        "Description": "电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:62.5mW;工作电压:50V;温度系数:±100ppm/℃;"
+      },
+      "pinCount": 2
+    },
+    {
+      "des": "Q3",
+      "name": "={Manufacturer Part}",
+      "manufacturer": "AOS",
+      "mpn": "AO3400A",
+      "supplier": "LCSC",
+      "supplierPart": "C20917",
+      "value": "",
+      "package": "SOT-23",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC Part Name": "N沟道 耐压:30V",
+        "Supplier Footprint": "SOT-23",
+        "JLCPCB Part Class": "Basic Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/AO3400A/21629.html",
+        "Number": "1个N沟道",
+        "Drain to Source Voltage": "30V",
+        "Current - Continuous Drain(Id)": "5.7A",
+        "RDS(on)": "48mΩ@2.5V",
+        "Pd - Power Dissipation": "1.4W",
+        "Gate Threshold Voltage (Vgs(th))": "1.45V",
+        "Gate Charge(Qg)": "7nC@10V",
+        "Input Capacitance(Ciss)": "630pF",
+        "Reverse Transfer Capacitance (Crss@Vds)": "50pF",
+        "Operating Temperature": "-55℃~+150℃",
+        "Configuration": "-",
+        "Type": "N沟道",
+        "Output Capacitance(Coss)": "75pF",
+        "Vgs": "±12V",
+        "Description": "数量:1个N沟道;漏源电压(Vdss):30V;连续漏极电流(Id):5.7A;导通电阻(RDS(on)):48mΩ@2.5V;耗散功率(Pd):1.4W;阈值电压(Vgs(th)):1.45V;"
+      },
+      "pinCount": 3
+    },
+    {
+      "des": "D1",
+      "name": "={Manufacturer Part}",
+      "manufacturer": "YANGJIE(扬杰)",
+      "mpn": "ESD4V5D3BA",
+      "supplier": "LCSC",
+      "supplierPart": "C20600734",
+      "value": "",
+      "package": "SOD-323(SC-90)",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC Part Name": "ESD4V5D3BA",
+        "Supplier Footprint": "SOD-323(SC-90)",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/ESD4V5D3BA/21941462.html",
+        "Polarity": "双向",
+        "Reverse Stand-Off Voltage (Vrwm)": "4.5V",
+        "Clamping Voltage": "12V",
+        "Peak Pulse Current (Ipp)": "160A@8/20us",
+        "Peak Pulse Power Dissipation (Ppp)": "1.92kW@8/20us",
+        "Voltage - Breakdown": "4.6V",
+        "Reverse Leakage Current (Ir)": "1uA",
+        "Number of Channels": "单路",
+        "level of protection": "IEC 61000-4-4；IEC 61000-4-5；IEC 61000-4-2",
+        "Type": "TVS",
+        "Junction Capacitance": "280pF",
+        "Description": "极性:双向;反向工作电压(Vrwm):4.5V;钳位电压:12V;峰值脉冲电流(Ipp):160A@8/20us;峰值脉冲功率(Ppp):1.92kW@8/20us;击穿电压(VBR):4.6V;"
+      },
+      "pinCount": 2
+    },
+    {
+      "des": "F1",
+      "name": "={Manufacturer Part}",
+      "manufacturer": "RUILON(瑞隆源)",
+      "mpn": "SMD1206P200TF",
+      "supplier": "LCSC",
+      "supplierPart": "C20988",
+      "value": "",
+      "package": "1206",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC Part Name": "6V 35A 1206 自恢复",
+        "Supplier Footprint": "1206",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/SMD1206P200TF/21700.html",
+        "Voltage - Max": "6V",
+        "Current - Max": "35A",
+        "Hold Current": "2A",
+        "Trip Current": "3.5A",
+        "Power Dissipation": "800mW",
+        "Resistance - Initial (Ri) (Min)": "15mΩ",
+        "Resistance - Post Trip (R1) (Max)": "80mΩ",
+        "Time to Trip(Max)": "1.5s",
+        "Operating Temperature": "-40℃~+85℃",
+        "Length": "3.6mm",
+        "Width": "1.9mm",
+        "Height": "1mm",
+        "Pitch": "-",
+        "Description": "耐压(Vmax):6V;最大电流(Imax):35A;保持电流(Ihold):2A;跳闸电流(Itrip):3.5A;"
+      },
+      "pinCount": 2
+    },
+    {
+      "des": "U3",
+      "name": "={Manufacturer Part}",
+      "manufacturer": "ABLIC(艾普凌科)",
+      "mpn": "S-8261ABRMD-G3RT2U",
+      "supplier": "LCSC",
+      "supplierPart": "C7355386",
+      "value": "",
+      "package": "SOT-23-6",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC Part Name": "单节电池组电池保护IC",
+        "Supplier Footprint": "SOT-23-6",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/S-8261ABRMD-G3RT2U/8326116.html",
+        "The Chip Type": "保护芯片",
+        "Voltage - Supply": "1.5V~8V",
+        "Charge Current - Max": "-",
+        "Charging Saturation Voltage": "4.3V",
+        "End-Off Voltage": "2.3V",
+        "Type of Battery": "锂电池",
+        "Number of Cells": "1",
+        "Operating Temperature": "-40℃~+85℃",
+        "Battery Temperature Detection": "-",
+        "0V Battery Charge": "-",
+        "Supply Current (Iq)": "3.5uA",
+        "Balance Current": "-",
+        "Interface": "-",
+        "Features": "过流保护；过充保护；过放保护；短路保护",
+        "Description": "工作电压:1.5V~8V;最大充电电流:-;电池类型:锂电池;电池节数:1;"
+      },
+      "pinCount": 6
+    },
+    {
+      "des": "R10",
+      "name": "={Value}",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "mpn": "0402WGF1004TCE",
+      "supplier": "LCSC",
+      "supplierPart": "C26083",
+      "value": "1MΩ",
+      "package": "0402",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC Part Name": "1MΩ ±1% 62.5mW 厚膜电阻",
+        "Supplier Footprint": "0402",
+        "JLCPCB Part Class": "Basic Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/0402WGF1004TCE/26826.html",
+        "Type": "厚膜电阻",
+        "Value": "1MΩ",
+        "Tolerance": "±1%",
+        "Power(Watts)": "62.5mW",
+        "Voltage-Supply(Max)": "50V",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Operating Temperature": "-55℃~+155℃",
+        "Description": "电阻类型:厚膜电阻;阻值:1MΩ;精度:±1%;功率:62.5mW;工作电压:50V;温度系数:±100ppm/℃;"
+      },
+      "pinCount": 2
+    },
+    {
+      "des": "R9",
+      "name": "={Value}",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "mpn": "0402WGF2201TCE",
+      "supplier": "LCSC",
+      "supplierPart": "C25879",
+      "value": "2.2kΩ",
+      "package": "0402",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC Part Name": "厚膜电阻 2.2kΩ ±1%",
+        "Supplier Footprint": "0402",
+        "JLCPCB Part Class": "Basic Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/0402WGF2201TCE/26622.html",
+        "Type": "厚膜电阻",
+        "Value": "2.2kΩ",
+        "Tolerance": "±1%",
+        "Power(Watts)": "62.5mW",
+        "Voltage-Supply(Max)": "50V",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Operating Temperature": "-55℃~+155℃",
+        "Description": "电阻类型:厚膜电阻;阻值:2.2kΩ;精度:±1%;功率:62.5mW;工作电压:50V;温度系数:±100ppm/℃;"
+      },
+      "pinCount": 2
+    },
+    {
+      "des": "C1",
+      "name": "100nF",
+      "manufacturer": "SAMSUNG(三星)",
+      "mpn": "CL05B104KO5NNNC",
+      "supplier": "LCSC",
+      "supplierPart": "C1525",
+      "value": "100nF",
+      "package": "0402",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC Part Name": "100nF ±10% 16V",
+        "Supplier Footprint": "0402",
+        "JLCPCB Part Class": "Basic Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/CL05B104KO5NNNC/1877.html",
+        "Value": "100nF",
+        "Tolerance": "±10%",
+        "Voltage Rating": "16V",
+        "Temperature Coefficient": "X7R",
+        "Design Notes": "U2 MAX17260 BATT bypass (100nF)"
+      },
+      "pinCount": 2
+    },
+    {
+      "des": "C6",
+      "name": "100nF",
+      "manufacturer": "SAMSUNG(三星)",
+      "mpn": "CL05B104KO5NNNC",
+      "supplier": "LCSC",
+      "supplierPart": "C1525",
+      "value": "100nF",
+      "package": "0402",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC Part Name": "100nF ±10% 16V",
+        "Supplier Footprint": "0402",
+        "JLCPCB Part Class": "Basic Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/CL05B104KO5NNNC/1877.html",
+        "Value": "100nF",
+        "Tolerance": "±10%",
+        "Voltage Rating": "16V",
+        "Temperature Coefficient": "X7R",
+        "Description": "容值:100nF;精度:±10%;额定电压:16V;温度系数:X7R;"
+      },
+      "pinCount": 2
+    },
+    {
+      "des": "C13",
+      "name": "={Value}",
+      "manufacturer": "SAMSUNG(三星)",
+      "mpn": "CL05B104KO5NNNC",
+      "supplier": "LCSC",
+      "supplierPart": "C1525",
+      "value": "100nF",
+      "package": "0402",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC Part Name": "100nF ±10% 16V",
+        "Supplier Footprint": "0402",
+        "JLCPCB Part Class": "Basic Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/CL05B104KO5NNNC/1877.html",
+        "Value": "100nF",
+        "Tolerance": "±10%",
+        "Voltage Rating": "16V",
+        "Temperature Coefficient": "X7R",
+        "Description": "容值:100nF;精度:±10%;额定电压:16V;温度系数:X7R;"
+      },
+      "pinCount": 2
+    },
+    {
+      "des": "C2",
+      "name": "10uF",
+      "manufacturer": "muRata(村田)",
+      "mpn": "GRM21BR61H106KE43L",
+      "supplier": "LCSC",
+      "supplierPart": "C440198",
+      "value": "10uF",
+      "package": "0805",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC Part Name": "10uF ±10% 50V",
+        "Supplier Footprint": "0805",
+        "JLCPCB Part Class": "Basic Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/GRM21BR61H106KE43L/439567.html",
+        "Value": "10uF",
+        "Tolerance": "±10%",
+        "Voltage Rating": "50V",
+        "Temperature Coefficient": "X5R",
+        "Design Notes": "3V3 bulk bypass"
+      },
+      "pinCount": 2
+    },
+    {
+      "des": "C7",
+      "name": "10uF",
+      "manufacturer": "muRata(村田)",
+      "mpn": "GRM21BR61H106KE43L",
+      "supplier": "LCSC",
+      "supplierPart": "C440198",
+      "value": "10uF",
+      "package": "0805",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC Part Name": "10uF ±10% 50V",
+        "Supplier Footprint": "0805",
+        "JLCPCB Part Class": "Basic Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/GRM21BR61H106KE43L/439567.html",
+        "Value": "10uF",
+        "Tolerance": "±10%",
+        "Voltage Rating": "50V",
+        "Temperature Coefficient": "X5R",
+        "Description": "容值:10uF;精度:±10%;额定电压:50V;温度系数:X5R;"
+      },
+      "pinCount": 2
+    },
+    {
+      "des": "J_I2C1",
+      "name": "PZ254V-11-04P",
+      "manufacturer": "XFCN(兴飞)",
+      "mpn": "PZ254V-11-04P",
+      "supplier": "LCSC",
+      "supplierPart": "C2691448",
+      "value": "PZ254V-11-04P",
+      "package": "插件,P=2.54mm",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC Part Name": "1x4P 间距:2.54mm 方针 直插",
+        "Supplier Footprint": "插件,P=2.54mm",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/PZ254V-11-04P/2801085.html",
+        "Pin Structure": "1x4P",
+        "Pitch": "2.54mm",
+        "Row Spacing": "-",
+        "Circluar Pins/Square Pins": "方针",
+        "Mounting Type": "直插",
+        "Number of Rows": "单排",
+        "Number of Pins": "4P",
+        "Current Rating": "3A",
+        "Voltage Rating (Max)": "250V",
+        "Length of Mating Pin": "6.1mm",
+        "Insulation Height": "2.5mm",
+        "Length of End Connection Pin": "3mm",
+        "Contact Material": "黄铜",
+        "Contact Plating": "金",
+        "Operating Temperature": "-40℃~+105℃",
+        "Color": "黑色",
+        "Value": "PZ254V-11-04P",
+        "Design Notes": "I2C expansion port (GND,3V3,SDA,SCL)"
+      },
+      "pinCount": 4
+    },
+    {
+      "des": "J_I2C2",
+      "name": "PZ254V-11-04P",
+      "manufacturer": "XFCN(兴飞)",
+      "mpn": "PZ254V-11-04P",
+      "supplier": "LCSC",
+      "supplierPart": "C2691448",
+      "value": "PZ254V-11-04P",
+      "package": "插件,P=2.54mm",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC Part Name": "1x4P 间距:2.54mm 方针 直插",
+        "Supplier Footprint": "插件,P=2.54mm",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/PZ254V-11-04P/2801085.html",
+        "Pin Structure": "1x4P",
+        "Pitch": "2.54mm",
+        "Row Spacing": "-",
+        "Circluar Pins/Square Pins": "方针",
+        "Mounting Type": "直插",
+        "Number of Rows": "单排",
+        "Number of Pins": "4P",
+        "Current Rating": "3A",
+        "Voltage Rating (Max)": "250V",
+        "Length of Mating Pin": "6.1mm",
+        "Insulation Height": "2.5mm",
+        "Length of End Connection Pin": "3mm",
+        "Contact Material": "黄铜",
+        "Contact Plating": "金",
+        "Operating Temperature": "-40℃~+105℃",
+        "Color": "黑色",
+        "Value": "PZ254V-11-04P",
+        "Design Notes": "I2C expansion port (GND,3V3,SDA,SCL)"
+      },
+      "pinCount": 4
+    },
+    {
+      "des": "J_I2C3",
+      "name": "PZ254V-11-04P",
+      "manufacturer": "XFCN(兴飞)",
+      "mpn": "PZ254V-11-04P",
+      "supplier": "LCSC",
+      "supplierPart": "C2691448",
+      "value": "PZ254V-11-04P",
+      "package": "插件,P=2.54mm",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC Part Name": "1x4P 间距:2.54mm 方针 直插",
+        "Supplier Footprint": "插件,P=2.54mm",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/PZ254V-11-04P/2801085.html",
+        "Pin Structure": "1x4P",
+        "Pitch": "2.54mm",
+        "Row Spacing": "-",
+        "Circluar Pins/Square Pins": "方针",
+        "Mounting Type": "直插",
+        "Number of Rows": "单排",
+        "Number of Pins": "4P",
+        "Current Rating": "3A",
+        "Voltage Rating (Max)": "250V",
+        "Length of Mating Pin": "6.1mm",
+        "Insulation Height": "2.5mm",
+        "Length of End Connection Pin": "3mm",
+        "Contact Material": "黄铜",
+        "Contact Plating": "金",
+        "Operating Temperature": "-40℃~+105℃",
+        "Color": "黑色",
+        "Value": "PZ254V-11-04P",
+        "Design Notes": "I2C expansion port (GND,3V3,SDA,SCL)"
+      },
+      "pinCount": 4
+    },
+    {
+      "des": "J_I2C4",
+      "name": "PZ254V-11-04P",
+      "manufacturer": "XFCN(兴飞)",
+      "mpn": "PZ254V-11-04P",
+      "supplier": "LCSC",
+      "supplierPart": "C2691448",
+      "value": "PZ254V-11-04P",
+      "package": "插件,P=2.54mm",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC Part Name": "1x4P 间距:2.54mm 方针 直插",
+        "Supplier Footprint": "插件,P=2.54mm",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/PZ254V-11-04P/2801085.html",
+        "Pin Structure": "1x4P",
+        "Pitch": "2.54mm",
+        "Row Spacing": "-",
+        "Circluar Pins/Square Pins": "方针",
+        "Mounting Type": "直插",
+        "Number of Rows": "单排",
+        "Number of Pins": "4P",
+        "Current Rating": "3A",
+        "Voltage Rating (Max)": "250V",
+        "Length of Mating Pin": "6.1mm",
+        "Insulation Height": "2.5mm",
+        "Length of End Connection Pin": "3mm",
+        "Contact Material": "黄铜",
+        "Contact Plating": "金",
+        "Operating Temperature": "-40℃~+105℃",
+        "Color": "黑色",
+        "Value": "PZ254V-11-04P",
+        "Design Notes": "I2C expansion port (GND,3V3,SDA,SCL)"
+      },
+      "pinCount": 4
+    },
+    {
+      "des": "J_UART",
+      "name": "PZ254V-11-04P",
+      "manufacturer": "XFCN(兴飞)",
+      "mpn": "PZ254V-11-04P",
+      "supplier": "LCSC",
+      "supplierPart": "C2691448",
+      "value": "PZ254V-11-04P",
+      "package": "插件,P=2.54mm",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC Part Name": "1x4P 间距:2.54mm 方针 直插",
+        "Supplier Footprint": "插件,P=2.54mm",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/PZ254V-11-04P/2801085.html",
+        "Pin Structure": "1x4P",
+        "Pitch": "2.54mm",
+        "Row Spacing": "-",
+        "Circluar Pins/Square Pins": "方针",
+        "Mounting Type": "直插",
+        "Number of Rows": "单排",
+        "Number of Pins": "4P",
+        "Current Rating": "3A",
+        "Voltage Rating (Max)": "250V",
+        "Length of Mating Pin": "6.1mm",
+        "Insulation Height": "2.5mm",
+        "Length of End Connection Pin": "3mm",
+        "Contact Material": "黄铜",
+        "Contact Plating": "金",
+        "Operating Temperature": "-40℃~+105℃",
+        "Color": "黑色",
+        "Value": "PZ254V-11-04P",
+        "Design Notes": "UART expansion port (GND,3V3,TX,RX)"
+      },
+      "pinCount": 4
+    },
+    {
+      "des": "J_POWER",
+      "name": "PZ254V-11-04P",
+      "manufacturer": "XFCN(兴飞)",
+      "mpn": "PZ254V-11-04P",
+      "supplier": "LCSC",
+      "supplierPart": "C2691448",
+      "value": "PZ254V-11-04P",
+      "package": "插件,P=2.54mm",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC Part Name": "1x4P 间距:2.54mm 方针 直插",
+        "Supplier Footprint": "插件,P=2.54mm",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/PZ254V-11-04P/2801085.html",
+        "Pin Structure": "1x4P",
+        "Pitch": "2.54mm",
+        "Row Spacing": "-",
+        "Circluar Pins/Square Pins": "方针",
+        "Mounting Type": "直插",
+        "Number of Rows": "单排",
+        "Number of Pins": "4P",
+        "Current Rating": "3A",
+        "Voltage Rating (Max)": "250V",
+        "Length of Mating Pin": "6.1mm",
+        "Insulation Height": "2.5mm",
+        "Length of End Connection Pin": "3mm",
+        "Contact Material": "黄铜",
+        "Contact Plating": "金",
+        "Operating Temperature": "-40℃~+105℃",
+        "Color": "黑色",
+        "Value": "PZ254V-11-04P",
+        "Design Notes": "Power breakout (5V,3V3,GND,GND)"
+      },
+      "pinCount": 4
+    },
+    {
+      "des": "J_SPI",
+      "name": "PZ254V-11-06P",
+      "manufacturer": "XFCN(兴飞)",
+      "mpn": "PZ254V-11-06P",
+      "supplier": "LCSC",
+      "supplierPart": "C492405",
+      "value": "PZ254V-11-06P",
+      "package": "插件,P=2.54mm",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC Part Name": "1x6P 间距:2.54mm 方针 直插",
+        "Supplier Footprint": "插件,P=2.54mm",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/PZ254V-11-06P/502961.html",
+        "Pin Structure": "1x6P",
+        "Pitch": "2.54mm",
+        "Row Spacing": "-",
+        "Circluar Pins/Square Pins": "方针",
+        "Mounting Type": "直插",
+        "Number of Rows": "单排",
+        "Number of Pins": "6P",
+        "Current Rating": "3A",
+        "Voltage Rating (Max)": "250V",
+        "Length of Mating Pin": "6.1mm",
+        "Insulation Height": "2.5mm",
+        "Length of End Connection Pin": "3mm",
+        "Contact Material": "黄铜",
+        "Contact Plating": "金",
+        "Operating Temperature": "-40℃~+105℃",
+        "Color": "黑色",
+        "Value": "PZ254V-11-06P",
+        "Design Notes": "SPI expansion port (GND,3V3,SCK,MISO,MOSI,CS)"
+      },
+      "pinCount": 6
+    },
+    {
+      "des": "J_ANALOG",
+      "name": "PZ254V-11-06P",
+      "manufacturer": "XFCN(兴飞)",
+      "mpn": "PZ254V-11-06P",
+      "supplier": "LCSC",
+      "supplierPart": "C492405",
+      "value": "PZ254V-11-06P",
+      "package": "插件,P=2.54mm",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC Part Name": "1x6P 间距:2.54mm 方针 直插",
+        "Supplier Footprint": "插件,P=2.54mm",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/PZ254V-11-06P/502961.html",
+        "Pin Structure": "1x6P",
+        "Pitch": "2.54mm",
+        "Row Spacing": "-",
+        "Circluar Pins/Square Pins": "方针",
+        "Mounting Type": "直插",
+        "Number of Rows": "单排",
+        "Number of Pins": "6P",
+        "Current Rating": "3A",
+        "Voltage Rating (Max)": "250V",
+        "Length of Mating Pin": "6.1mm",
+        "Insulation Height": "2.5mm",
+        "Length of End Connection Pin": "3mm",
+        "Contact Material": "黄铜",
+        "Contact Plating": "金",
+        "Operating Temperature": "-40℃~+105℃",
+        "Color": "黑色",
+        "Value": "PZ254V-11-06P",
+        "Design Notes": "Analog/GPIO port (3V3,GND,D0,D1,D2,D3)"
+      },
+      "pinCount": 6
+    },
+    {
+      "des": "J_DEBUG_A",
+      "name": "PZ254V-11-06P",
+      "manufacturer": "XFCN(兴飞)",
+      "mpn": "PZ254V-11-06P",
+      "supplier": "LCSC",
+      "supplierPart": "C492405",
+      "value": "PZ254V-11-06P",
+      "package": "插件,P=2.54mm",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC": "C492405",
+        "LCSC Part Name": "1x6P 间距:2.54mm 方针 直插",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/PZ254V-11-06P/502961.html",
+        "Supplier Footprint": "插件,P=2.54mm",
+        "Value": "PZ254V-11-06P",
+        "Pin Structure": "1x6P",
+        "Pitch": "2.54mm",
+        "Number of Rows": "单排",
+        "Number of Pins": "6P",
+        "Mounting Type": "直插",
+        "Current Rating": "3A",
+        "Voltage Rating (Max)": "250V",
+        "Design Notes": "J_DEBUG_A 1x6P 2.54 mm debug/back-pad pin header (GND, DBG_TCK, DBG_TDO, DBG_TDI, DBG_TMS, DBG_EN)."
+      },
+      "pinCount": 6
+    },
+    {
+      "des": "J_DEBUG_B",
+      "name": "PZ254V-11-06P",
+      "manufacturer": "XFCN(兴飞)",
+      "mpn": "PZ254V-11-06P",
+      "supplier": "LCSC",
+      "supplierPart": "C492405",
+      "value": "PZ254V-11-06P",
+      "package": "插件,P=2.54mm",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC": "C492405",
+        "LCSC Part Name": "1x6P 间距:2.54mm 方针 直插",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/PZ254V-11-06P/502961.html",
+        "Supplier Footprint": "插件,P=2.54mm",
+        "Value": "PZ254V-11-06P",
+        "Pin Structure": "1x6P",
+        "Pitch": "2.54mm",
+        "Number of Rows": "单排",
+        "Number of Pins": "6P",
+        "Mounting Type": "直插",
+        "Current Rating": "3A",
+        "Voltage Rating (Max)": "250V",
+        "Design Notes": "J_DEBUG_B 1x6P 2.54 mm debug/back-pad pin header (USB_DP, USB_DN, VBAT_FUSED, D6_TX, D7_RX, GND)."
+      },
+      "pinCount": 6
+    },
+    {
+      "des": "J_XIAO_L",
+      "name": "PM2.54-1x7PZZ-H5.7",
+      "manufacturer": "SHOU HAN(首韩)",
+      "mpn": "PM2.54-1x7PZZ-H5.7",
+      "supplier": "LCSC",
+      "supplierPart": "C55218877",
+      "value": "PM2.54-1x7PZZ-H5.7",
+      "package": "插件,P=2.54mm",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC Part Name": "1x7P 间距:2.54mm 直插",
+        "Supplier Footprint": "插件,P=2.54mm",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/PM2.54-1x7PZZ-H5.7/59062344.html",
+        "Holes Structure": "1x7P",
+        "Pitch": "2.54mm",
+        "Row Spacing": "-",
+        "Circular Hole / Square Hole": "方孔",
+        "Mounting Type": "直插",
+        "Number of Rows": "单排",
+        "Number of Positions": "7P",
+        "Current Rating": "3A",
+        "Voltage Rating (Max)": "1kV",
+        "Holes Direction": "顶部",
+        "Insulation Height": "5.7mm",
+        "Contact Material": "黄铜",
+        "Contact Plating": "金",
+        "Operating Temperature": "-40℃~+105℃",
+        "Supplementary Features": "-",
+        "PIN Length": "3mm",
+        "Value": "PM2.54-1x7PZZ-H5.7"
+      },
+      "pinCount": 7
+    },
+    {
+      "des": "J_XIAO_R",
+      "name": "PM2.54-1x7PZZ-H5.7",
+      "manufacturer": "SHOU HAN(首韩)",
+      "mpn": "PM2.54-1x7PZZ-H5.7",
+      "supplier": "LCSC",
+      "supplierPart": "C55218877",
+      "value": "PM2.54-1x7PZZ-H5.7",
+      "package": "插件,P=2.54mm",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC Part Name": "1x7P 间距:2.54mm 直插",
+        "Supplier Footprint": "插件,P=2.54mm",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/PM2.54-1x7PZZ-H5.7/59062344.html",
+        "Holes Structure": "1x7P",
+        "Pitch": "2.54mm",
+        "Row Spacing": "-",
+        "Circular Hole / Square Hole": "方孔",
+        "Mounting Type": "直插",
+        "Number of Rows": "单排",
+        "Number of Positions": "7P",
+        "Current Rating": "3A",
+        "Voltage Rating (Max)": "1kV",
+        "Holes Direction": "顶部",
+        "Insulation Height": "5.7mm",
+        "Contact Material": "黄铜",
+        "Contact Plating": "金",
+        "Operating Temperature": "-40℃~+105℃",
+        "Supplementary Features": "-",
+        "PIN Length": "3mm",
+        "Value": "PM2.54-1x7PZZ-H5.7"
+      },
+      "pinCount": 7
+    },
+    {
+      "des": "R1",
+      "name": "2.2kΩ",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "mpn": "0402WGF2201TCE",
+      "supplier": "LCSC",
+      "supplierPart": "C25879",
+      "value": "2.2kΩ",
+      "package": "",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "Label": "厚膜电阻 2.2kΩ ±1%",
+        "Type": "厚膜电阻",
+        "Value": "2.2kΩ",
+        "Tolerance": "±1%",
+        "Power(Watts)": "62.5mW",
+        "Voltage-Supply(Max)": "50V",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Operating Temperature": "-55℃~+155℃",
+        "Datasheet": "https://item.szlcsc.com/datasheet/0402WGF2201TCE/26622.html",
+        "LCSC": "C25879"
+      },
+      "pinCount": 2
+    },
+    {
+      "des": "R2",
+      "name": "2.2kΩ",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "mpn": "0402WGF2201TCE",
+      "supplier": "LCSC",
+      "supplierPart": "C25879",
+      "value": "2.2kΩ",
+      "package": "",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "Label": "厚膜电阻 2.2kΩ ±1%",
+        "Type": "厚膜电阻",
+        "Value": "2.2kΩ",
+        "Tolerance": "±1%",
+        "Power(Watts)": "62.5mW",
+        "Voltage-Supply(Max)": "50V",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Operating Temperature": "-55℃~+155℃",
+        "Datasheet": "https://item.szlcsc.com/datasheet/0402WGF2201TCE/26622.html",
+        "LCSC": "C25879"
+      },
+      "pinCount": 2
+    },
+    {
+      "des": "TP_TCK",
+      "name": "YZ160415119P-01",
+      "manufacturer": "Xinyangze(鑫扬泽)",
+      "mpn": "YZ160415119P-01",
+      "supplier": "LCSC",
+      "supplierPart": "C22368211",
+      "value": "YZ160415119P-01",
+      "package": "-",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC": "C22368211",
+        "LCSC Part Name": "插件弹簧顶针",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/YZ160415119P-01/23843838.html",
+        "Supplier Footprint": "-",
+        "Value": "YZ160415119P-01",
+        "Design Notes": "XIAO underside pad 20 MTCK; real LCSC C22368211 through-hole spring pogo pin; working height 8.5 mm."
+      },
+      "pinCount": 1
+    },
+    {
+      "des": "TP_TDO",
+      "name": "YZ160415119P-01",
+      "manufacturer": "Xinyangze(鑫扬泽)",
+      "mpn": "YZ160415119P-01",
+      "supplier": "LCSC",
+      "supplierPart": "C22368211",
+      "value": "YZ160415119P-01",
+      "package": "-",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC": "C22368211",
+        "LCSC Part Name": "插件弹簧顶针",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/YZ160415119P-01/23843838.html",
+        "Supplier Footprint": "-",
+        "Value": "YZ160415119P-01",
+        "Design Notes": "XIAO underside pad 16 MTDO; real LCSC C22368211 through-hole spring pogo pin; working height 8.5 mm."
+      },
+      "pinCount": 1
+    },
+    {
+      "des": "TP_TDI",
+      "name": "YZ160415119P-01",
+      "manufacturer": "Xinyangze(鑫扬泽)",
+      "mpn": "YZ160415119P-01",
+      "supplier": "LCSC",
+      "supplierPart": "C22368211",
+      "value": "YZ160415119P-01",
+      "package": "-",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC": "C22368211",
+        "LCSC Part Name": "插件弹簧顶针",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/YZ160415119P-01/23843838.html",
+        "Supplier Footprint": "-",
+        "Value": "YZ160415119P-01",
+        "Design Notes": "XIAO underside pad 15 MTDI; real LCSC C22368211 through-hole spring pogo pin; working height 8.5 mm."
+      },
+      "pinCount": 1
+    },
+    {
+      "des": "TP_TMS",
+      "name": "YZ160415119P-01",
+      "manufacturer": "Xinyangze(鑫扬泽)",
+      "mpn": "YZ160415119P-01",
+      "supplier": "LCSC",
+      "supplierPart": "C22368211",
+      "value": "YZ160415119P-01",
+      "package": "-",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC": "C22368211",
+        "LCSC Part Name": "插件弹簧顶针",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/YZ160415119P-01/23843838.html",
+        "Supplier Footprint": "-",
+        "Value": "YZ160415119P-01",
+        "Design Notes": "XIAO underside pad 19 MTMS; real LCSC C22368211 through-hole spring pogo pin; working height 8.5 mm."
+      },
+      "pinCount": 1
+    },
+    {
+      "des": "TP_EN",
+      "name": "YZ160415119P-01",
+      "manufacturer": "Xinyangze(鑫扬泽)",
+      "mpn": "YZ160415119P-01",
+      "supplier": "LCSC",
+      "supplierPart": "C22368211",
+      "value": "YZ160415119P-01",
+      "package": "-",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC": "C22368211",
+        "LCSC Part Name": "插件弹簧顶针",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/YZ160415119P-01/23843838.html",
+        "Supplier Footprint": "-",
+        "Value": "YZ160415119P-01",
+        "Design Notes": "XIAO underside pad 17 EN/RST; real LCSC C22368211 through-hole spring pogo pin; working height 8.5 mm."
+      },
+      "pinCount": 1
+    },
+    {
+      "des": "TP_DM",
+      "name": "YZ160415119P-01",
+      "manufacturer": "Xinyangze(鑫扬泽)",
+      "mpn": "YZ160415119P-01",
+      "supplier": "LCSC",
+      "supplierPart": "C22368211",
+      "value": "YZ160415119P-01",
+      "package": "-",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC": "C22368211",
+        "LCSC Part Name": "插件弹簧顶针",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/YZ160415119P-01/23843838.html",
+        "Supplier Footprint": "-",
+        "Value": "YZ160415119P-01",
+        "Design Notes": "XIAO underside pad 21 USB_DN; real LCSC C22368211 through-hole spring pogo pin; working height 8.5 mm."
+      },
+      "pinCount": 1
+    },
+    {
+      "des": "TP_DP",
+      "name": "YZ160415119P-01",
+      "manufacturer": "Xinyangze(鑫扬泽)",
+      "mpn": "YZ160415119P-01",
+      "supplier": "LCSC",
+      "supplierPart": "C22368211",
+      "value": "YZ160415119P-01",
+      "package": "-",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC": "C22368211",
+        "LCSC Part Name": "插件弹簧顶针",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/YZ160415119P-01/23843838.html",
+        "Supplier Footprint": "-",
+        "Value": "YZ160415119P-01",
+        "Design Notes": "XIAO underside pad 22 USB_DP; real LCSC C22368211 through-hole spring pogo pin; working height 8.5 mm."
+      },
+      "pinCount": 1
+    },
+    {
+      "des": "TP_BAT",
+      "name": "YZ160415119P-01",
+      "manufacturer": "Xinyangze(鑫扬泽)",
+      "mpn": "YZ160415119P-01",
+      "supplier": "LCSC",
+      "supplierPart": "C22368211",
+      "value": "YZ160415119P-01",
+      "package": "-",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC": "C22368211",
+        "LCSC Part Name": "插件弹簧顶针",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/YZ160415119P-01/23843838.html",
+        "Supplier Footprint": "-",
+        "Value": "YZ160415119P-01",
+        "Design Notes": "XIAO underside pad 23 VBAT; real LCSC C22368211 through-hole spring pogo pin; working height 8.5 mm."
+      },
+      "pinCount": 1
+    },
+    {
+      "des": "TP_GND1",
+      "name": "YZ160415119P-01",
+      "manufacturer": "Xinyangze(鑫扬泽)",
+      "mpn": "YZ160415119P-01",
+      "supplier": "LCSC",
+      "supplierPart": "C22368211",
+      "value": "YZ160415119P-01",
+      "package": "-",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC": "C22368211",
+        "LCSC Part Name": "插件弹簧顶针",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/YZ160415119P-01/23843838.html",
+        "Supplier Footprint": "-",
+        "Value": "YZ160415119P-01",
+        "Design Notes": "XIAO underside pad 18 GND; real LCSC C22368211 through-hole spring pogo pin; working height 8.5 mm."
+      },
+      "pinCount": 1
+    },
+    {
+      "des": "TP_GND2",
+      "name": "YZ160415119P-01",
+      "manufacturer": "Xinyangze(鑫扬泽)",
+      "mpn": "YZ160415119P-01",
+      "supplier": "LCSC",
+      "supplierPart": "C22368211",
+      "value": "YZ160415119P-01",
+      "package": "-",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC": "C22368211",
+        "LCSC Part Name": "插件弹簧顶针",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/YZ160415119P-01/23843838.html",
+        "Supplier Footprint": "-",
+        "Value": "YZ160415119P-01",
+        "Design Notes": "XIAO underside pad 24 GND; real LCSC C22368211 through-hole spring pogo pin; working height 8.5 mm."
+      },
+      "pinCount": 1
+    },
+    {
+      "des": "U5",
+      "name": "TMP102AIDRLR",
+      "manufacturer": "TI(德州仪器)",
+      "mpn": "TMP102AIDRLR",
+      "supplier": "LCSC",
+      "supplierPart": "C99269",
+      "value": "",
+      "package": "SOT-563",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC Part Name": "具备SMBus和两线串行接口的低功耗数字温度传感器",
+        "Supplier Footprint": "SOT-563",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://www.ti.com/cn/lit/ds/symlink/tmp102.pdf",
+        "Detection Temperature Range": "-40℃~+125℃",
+        "Tolerance": "±0.5℃",
+        "Voltage - Supply": "1.4V~3.6V",
+        "Standby Current": "1uA",
+        "Interface": "I2C",
+        "Temperature Conversion Time": "26ms",
+        "Temperature Resolution": "12bit",
+        "Operating Temperature": "-",
+        "Features": "温度阈值监测；出厂温度校准；可配置温度输出；低功耗待机",
+        "Description": "检测温度:-40℃~+125℃;精度:±0.5℃;接口类型:I2C;"
+      },
+      "pinCount": 6
+    },
+    {
+      "des": "FB1",
+      "name": "={Manufacturer Part}",
+      "manufacturer": "muRata(村田)",
+      "mpn": "BLM18PG600SN1D",
+      "supplier": "LCSC",
+      "supplierPart": "C85834",
+      "value": "",
+      "package": "0603",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC Part Name": "单路 0603磁珠 阻抗60Ω@100MHz",
+        "Supplier Footprint": "0603",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/BLM18PG600SN1D/87010.html",
+        "Impedance @ Frequency": "60Ω@100MHz",
+        "Tolerance": "±25%",
+        "DC Resistance(DCR)": "100mΩ",
+        "Current Rating": "1A",
+        "Number of Circuits": "1",
+        "Operating Temperature": "-55℃~+125℃",
+        "Description": "阻抗@频率:60Ω@100MHz;误差:±25%;直流电阻(DCR):100mΩ;"
+      },
+      "pinCount": 2
+    },
+    {
+      "des": "U2",
+      "name": "={Manufacturer Part}",
+      "manufacturer": "ADI(亚德诺)/MAXIM(美信)",
+      "mpn": "MAX17260SETD+",
+      "supplier": "LCSC",
+      "supplierPart": "C350946",
+      "value": "",
+      "package": "TDFN-14-EP(3x3)",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC Part Name": "1节电池电量计，具备ModelGauge m5 EZ算法和可选的高端电流检测功能",
+        "Supplier Footprint": "TDFN-14-EP(3x3)",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/MAX17260SETD%252B/327096.html",
+        "The Chip Type": "监测芯片",
+        "Voltage - Supply": "2.3V~4.9V",
+        "Charge Current - Max": "-",
+        "Charging Saturation Voltage": "-",
+        "End-Off Voltage": "-",
+        "Type of Battery": "锂电池；磷酸铁锂电池",
+        "Number of Cells": "1",
+        "Operating Temperature": "-40℃~+85℃",
+        "Battery Temperature Detection": "支持",
+        "0V Battery Charge": "-",
+        "Supply Current (Iq)": "5.1uA",
+        "Balance Current": "-",
+        "Interface": "I2C",
+        "Features": "过流保护；过充保护；过放保护",
+        "Description": "工作电压:2.3V~4.9V;最大充电电流:-;电池类型:锂电池；磷酸铁锂电池;电池节数:1;"
+      },
+      "pinCount": 15
+    },
+    {
+      "des": "C_REG",
+      "name": "={Value}",
+      "manufacturer": "muRata(村田)",
+      "mpn": "GRM188R71C474KA88D",
+      "supplier": "LCSC",
+      "supplierPart": "C86019",
+      "value": "470nF",
+      "package": "0603",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC Part Name": "470nF ±10% 16V",
+        "Supplier Footprint": "0603",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/GRM188R71C474KA88D/87195.html",
+        "Value": "470nF",
+        "Tolerance": "±10%",
+        "Voltage Rating": "16V",
+        "Temperature Coefficient": "X7R",
+        "Description": "容值:470nF;精度:±10%;额定电压:16V;温度系数:X7R;"
+      },
+      "pinCount": 2
+    },
+    {
+      "des": "D3",
+      "name": "={Manufacturer Part}",
+      "manufacturer": "TI(德州仪器)",
+      "mpn": "TPD2E2U06QDBZRQ1",
+      "supplier": "LCSC",
+      "supplierPart": "C488151",
+      "value": "",
+      "package": "SOT-23",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC Part Name": "单向 5.5V 5.5A@8/20us",
+        "Supplier Footprint": "SOT-23",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://www.ti.com/cn/lit/ds/symlink/tpd2e2u06-q1.pdf",
+        "Polarity": "双向",
+        "Reverse Stand-Off Voltage (Vrwm)": "5.5V",
+        "Clamping Voltage": "12.4V",
+        "Peak Pulse Current (Ipp)": "5.5A@8/20us",
+        "Peak Pulse Power Dissipation (Ppp)": "75W@8/20us",
+        "Voltage - Breakdown": "6.5V",
+        "Reverse Leakage Current (Ir)": "1nA",
+        "Number of Channels": "双路",
+        "Operating Temperature": "-40℃~+125℃",
+        "level of protection": "IEC 61000-4-2",
+        "Type": "ESD",
+        "Junction Capacitance": "1.5pF",
+        "Description": "极性:双向;反向工作电压(Vrwm):5.5V;钳位电压:12.4V;峰值脉冲电流(Ipp):5.5A@8/20us;峰值脉冲功率(Ppp):75W@8/20us;击穿电压(VBR):6.5V;"
+      },
+      "pinCount": 3
+    },
+    {
+      "des": "NTC1",
+      "name": "={Manufacturer Part}",
+      "manufacturer": "TDK",
+      "mpn": "NTCG163JF103FT1S",
+      "supplier": "LCSC",
+      "supplierPart": "C406719",
+      "value": "",
+      "package": "0603",
+      "otherProperty": {
+        "PCB Layer": "Default",
+        "LCSC Part Name": "10kΩ 3380K 100mW",
+        "Supplier Footprint": "0603",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/NTCG163JF103FT1S/395074.html",
+        "Power(Watts)": "100mW",
+        "Resistance @ 25℃": "10kΩ",
+        "Resistance Tolerance": "±1%",
+        "B Constant Tolerance": "±1%",
+        "B Constant (25℃/50℃)": "3380K",
+        "B Constant (25℃/75℃)": "3422K",
+        "B Constant (25℃/85℃)": "3435K",
+        "B Constant (25℃/100℃)": "3453K",
+        "Steady State Current (Max)": "310uA",
+        "Dissipation Factor": "-",
+        "Thermal Time Constant": "-",
+        "Operating Temperature": "-40℃~+150℃",
+        "Diameter (φD)": "-",
+        "Length": "1.6mm",
+        "Width": "0.8mm",
+        "Height": "-",
+        "Pitch": "-",
+        "Description": "功率:100mW;阻值:10kΩ;电阻精度:±1%;B值精度:±1%;B值(25℃/50℃):3380K;最大稳态电流(25℃):310uA;"
+      },
+      "pinCount": 2
+    }
+  ],
+  "pcb": [
+    {
+      "des": "C3",
+      "x": 40.8,
+      "y": 20.8,
+      "rot": 90,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "36a51122f27c49738f86b3bfa98863e0",
+        "name": "C0402_L1.0-W0.5-H0.5"
+      }
+    },
+    {
+      "des": "J_BAT",
+      "x": 52.6567,
+      "y": 11.4656,
+      "rot": 90,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "310dedce76084b18b5e65fa148a5a8e7",
+        "name": "CONN-SMD_2P-P2.00_BOOMELE_PH-2P"
+      }
+    },
+    {
+      "des": "R5",
+      "x": 43.2,
+      "y": 11.25,
+      "rot": 180,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "98c88bc2b9094f218f3a3e30a7012738",
+        "name": "R0402_L1.0-W0.5-H0.4"
+      }
+    },
+    {
+      "des": "C4",
+      "x": 23.7,
+      "y": 8.8,
+      "rot": -90,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "1ba041120af144c991958decab20d241",
+        "name": "C0805_L2.0-W1.3-H1.3"
+      }
+    },
+    {
+      "des": "C5",
+      "x": 26.1,
+      "y": 8.8,
+      "rot": -90,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "36a51122f27c49738f86b3bfa98863e0",
+        "name": "C0402_L1.0-W0.5-H0.5"
+      }
+    },
+    {
+      "des": "Q1",
+      "x": 45.8,
+      "y": 9.4,
+      "rot": 90,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "3ca62a27ecf447829a39b8428e2a4ea6",
+        "name": "VSON-CLIP-8_L3.1-W3.0-H0.8-P0.65"
+      }
+    },
+    {
+      "des": "R3",
+      "x": 40.2,
+      "y": 18.2,
+      "rot": 0,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "98c88bc2b9094f218f3a3e30a7012738",
+        "name": "R0402_L1.0-W0.5-H0.4"
+      }
+    },
+    {
+      "des": "R4",
+      "x": 44.2,
+      "y": 24.4,
+      "rot": 0,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "fc143cca1e79419f9cd78b61e9279f08",
+        "name": "R0603"
+      }
+    },
+    {
+      "des": "C1",
+      "x": 45.5,
+      "y": 17.3,
+      "rot": 180,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "36a51122f27c49738f86b3bfa98863e0",
+        "name": "C0402_L1.0-W0.5-H0.5"
+      }
+    },
+    {
+      "des": "C2",
+      "x": 40.1,
+      "y": 25.2,
+      "rot": -90.00000000000001,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "1ba041120af144c991958decab20d241",
+        "name": "C0805_L2.0-W1.3-H1.3"
+      }
+    },
+    {
+      "des": "C6",
+      "x": 48.6,
+      "y": 32.2,
+      "rot": 0,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "36a51122f27c49738f86b3bfa98863e0",
+        "name": "C0402_L1.0-W0.5-H0.5"
+      }
+    },
+    {
+      "des": "C7",
+      "x": 7.5,
+      "y": 29.6,
+      "rot": -90,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "1ba041120af144c991958decab20d241",
+        "name": "C0805_L2.0-W1.3-H1.3"
+      }
+    },
+    {
+      "des": "C8",
+      "x": 17.4,
+      "y": 15.2,
+      "rot": 90,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "1ba041120af144c991958decab20d241",
+        "name": "C0805_L2.0-W1.3-H1.3"
+      }
+    },
+    {
+      "des": "C9",
+      "x": 8.5,
+      "y": 15.6,
+      "rot": -90,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "1ba041120af144c991958decab20d241",
+        "name": "C0805_L2.0-W1.3-H1.3"
+      }
+    },
+    {
+      "des": "C10",
+      "x": 8.5,
+      "y": 10.8,
+      "rot": -90,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "1ba041120af144c991958decab20d241",
+        "name": "C0805_L2.0-W1.3-H1.3"
+      }
+    },
+    {
+      "des": "C11",
+      "x": 14.05,
+      "y": 19.6,
+      "rot": 180,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "36a51122f27c49738f86b3bfa98863e0",
+        "name": "C0402_L1.0-W0.5-H0.5"
+      }
+    },
+    {
+      "des": "C12",
+      "x": 10.9,
+      "y": 15.8,
+      "rot": -90,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "36a51122f27c49738f86b3bfa98863e0",
+        "name": "C0402_L1.0-W0.5-H0.5"
+      }
+    },
+    {
+      "des": "C13",
+      "x": 11.1,
+      "y": 7.1,
+      "rot": 0,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "36a51122f27c49738f86b3bfa98863e0",
+        "name": "C0402_L1.0-W0.5-H0.5"
+      }
+    },
+    {
+      "des": "C_REG",
+      "x": 39.6,
+      "y": 15,
+      "rot": 90,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "ac125912035d415993ca9572d50418b1",
+        "name": "C0603_L1.6-W0.8-H0.8"
+      }
+    },
+    {
+      "des": "D2",
+      "x": 12.8,
+      "y": 31.52,
+      "rot": 0,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "5796c5ef5a47479b89eb98540845e97f",
+        "name": "SMA_L4.3-W2.6-LS5.2-RD-1"
+      }
+    },
+    {
+      "des": "FB1",
+      "x": 7.8,
+      "y": 7.1,
+      "rot": 0,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "2bc5ec593d464d6ba9807aec0b5673c2",
+        "name": "L0603_L1.6-W0.8-H0.5_BEAD"
+      }
+    },
+    {
+      "des": "J_ANALOG",
+      "x": 12.3571,
+      "y": 3.81,
+      "rot": 0,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "66a147c6933d4029b68665bbcd1e2924",
+        "name": "HDR-TH_6P-P2.54-M-LI-1X6P"
+      }
+    },
+    {
+      "des": "J_DEBUG_A",
+      "x": 31.4173,
+      "y": 3.81,
+      "rot": 0,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "66a147c6933d4029b68665bbcd1e2924",
+        "name": "HDR-TH_6P-P2.54-M-LI-1X6P"
+      }
+    },
+    {
+      "des": "J_DEBUG_B",
+      "x": 3.9675,
+      "y": 26.4871,
+      "rot": 90,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "66a147c6933d4029b68665bbcd1e2924",
+        "name": "HDR-TH_6P-P2.54-M-LI-1X6P"
+      }
+    },
+    {
+      "des": "J_I2C1",
+      "x": 10.5,
+      "y": 43.2,
+      "rot": 0,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "7a7e28266ec540cb8ed26b1c16b0864d",
+        "name": "HDR-TH_4P-P2.54-V-M_1"
+      }
+    },
+    {
+      "des": "J_I2C2",
+      "x": 10.5,
+      "y": 37.6,
+      "rot": 0,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "7a7e28266ec540cb8ed26b1c16b0864d",
+        "name": "HDR-TH_4P-P2.54-V-M_1"
+      }
+    },
+    {
+      "des": "J_I2C3",
+      "x": 47.5,
+      "y": 43.2,
+      "rot": 0,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "7a7e28266ec540cb8ed26b1c16b0864d",
+        "name": "HDR-TH_4P-P2.54-V-M_1"
+      }
+    },
+    {
+      "des": "J_I2C4",
+      "x": 47.5,
+      "y": 37.6,
+      "rot": 0,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "7a7e28266ec540cb8ed26b1c16b0864d",
+        "name": "HDR-TH_4P-P2.54-V-M_1"
+      }
+    },
+    {
+      "des": "J_POWER",
+      "x": 3.937,
+      "y": 11.8466,
+      "rot": -90,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "7a7e28266ec540cb8ed26b1c16b0864d",
+        "name": "HDR-TH_4P-P2.54-V-M_1"
+      }
+    },
+    {
+      "des": "J_SPI",
+      "x": 54.61,
+      "y": 26.5176,
+      "rot": -90,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "66a147c6933d4029b68665bbcd1e2924",
+        "name": "HDR-TH_6P-P2.54-M-LI-1X6P"
+      }
+    },
+    {
+      "des": "J_UART",
+      "x": 47.9323,
+      "y": 3.81,
+      "rot": 0,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "7a7e28266ec540cb8ed26b1c16b0864d",
+        "name": "HDR-TH_4P-P2.54-V-M_1"
+      }
+    },
+    {
+      "des": "J_XIAO_L",
+      "x": 21.253,
+      "y": 21.123,
+      "rot": -90.00000000000001,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "2e8b07e48c864336b898b32a597cf687",
+        "name": "HDR-TH_7P-P2.54-V-F_MW254R-11-07-54"
+      }
+    },
+    {
+      "des": "J_XIAO_R",
+      "x": 36.493,
+      "y": 21.123,
+      "rot": -90.00000000000001,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "2e8b07e48c864336b898b32a597cf687",
+        "name": "HDR-TH_7P-P2.54-V-F_MW254R-11-07-54"
+      }
+    },
+    {
+      "des": "L1",
+      "x": 14.3,
+      "y": 11.4,
+      "rot": 0,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "e9b3d3f4fa134185b54d517730715f16",
+        "name": "IND-SMD_L4.2-W4.4-H2.0"
+      }
+    },
+    {
+      "des": "R1",
+      "x": 40,
+      "y": 33,
+      "rot": 0,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "98c88bc2b9094f218f3a3e30a7012738",
+        "name": "R0402_L1.0-W0.5-H0.4"
+      }
+    },
+    {
+      "des": "R2",
+      "x": 40,
+      "y": 31,
+      "rot": 0,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "98c88bc2b9094f218f3a3e30a7012738",
+        "name": "R0402_L1.0-W0.5-H0.4"
+      }
+    },
+    {
+      "des": "R6",
+      "x": 14.3,
+      "y": 22.35,
+      "rot": 0,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "98c88bc2b9094f218f3a3e30a7012738",
+        "name": "R0402_L1.0-W0.5-H0.4"
+      }
+    },
+    {
+      "des": "R7",
+      "x": 14.3,
+      "y": 23.8,
+      "rot": 0,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "98c88bc2b9094f218f3a3e30a7012738",
+        "name": "R0402_L1.0-W0.5-H0.4"
+      }
+    },
+    {
+      "des": "R8",
+      "x": 14.3,
+      "y": 21,
+      "rot": 0,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "98c88bc2b9094f218f3a3e30a7012738",
+        "name": "R0402_L1.0-W0.5-H0.4"
+      }
+    },
+    {
+      "des": "RSENSE",
+      "x": 40.7,
+      "y": 9.4,
+      "rot": 180,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "89a1f13db2384da588040e0b3c55bf66",
+        "name": "R1206_L3.2-W1.6-H0.6"
+      }
+    },
+    {
+      "des": "TP_BAT",
+      "x": 24.428,
+      "y": 21.504,
+      "rot": 0,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "061b457c04b644628c3d32488ac3d3cf|0819f05c4eef4c71ace90d822a990e87",
+        "name": "TESTPOINT-TH_YZ160415120P-01"
+      }
+    },
+    {
+      "des": "TP_DM",
+      "x": 27.603,
+      "y": 22.134,
+      "rot": 0,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "061b457c04b644628c3d32488ac3d3cf|0819f05c4eef4c71ace90d822a990e87",
+        "name": "TESTPOINT-TH_YZ160415120P-01"
+      }
+    },
+    {
+      "des": "TP_DP",
+      "x": 30.143,
+      "y": 22.134,
+      "rot": 0,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "061b457c04b644628c3d32488ac3d3cf|0819f05c4eef4c71ace90d822a990e87",
+        "name": "TESTPOINT-TH_YZ160415120P-01"
+      }
+    },
+    {
+      "des": "TP_EN",
+      "x": 27.603,
+      "y": 27.214,
+      "rot": 0,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "061b457c04b644628c3d32488ac3d3cf|0819f05c4eef4c71ace90d822a990e87",
+        "name": "TESTPOINT-TH_YZ160415120P-01"
+      }
+    },
+    {
+      "des": "TP_GND1",
+      "x": 30.143,
+      "y": 27.214,
+      "rot": 0,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "061b457c04b644628c3d32488ac3d3cf|0819f05c4eef4c71ace90d822a990e87",
+        "name": "TESTPOINT-TH_YZ160415120P-01"
+      }
+    },
+    {
+      "des": "TP_GND2",
+      "x": 24.428,
+      "y": 23.409,
+      "rot": 0,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "061b457c04b644628c3d32488ac3d3cf|0819f05c4eef4c71ace90d822a990e87",
+        "name": "TESTPOINT-TH_YZ160415120P-01"
+      }
+    },
+    {
+      "des": "TP_TCK",
+      "x": 30.143,
+      "y": 24.674,
+      "rot": 0,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "061b457c04b644628c3d32488ac3d3cf|0819f05c4eef4c71ace90d822a990e87",
+        "name": "TESTPOINT-TH_YZ160415120P-01"
+      }
+    },
+    {
+      "des": "TP_TDI",
+      "x": 27.603,
+      "y": 29.754,
+      "rot": 0,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "061b457c04b644628c3d32488ac3d3cf|0819f05c4eef4c71ace90d822a990e87",
+        "name": "TESTPOINT-TH_YZ160415120P-01"
+      }
+    },
+    {
+      "des": "TP_TDO",
+      "x": 30.143,
+      "y": 29.754,
+      "rot": 0,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "061b457c04b644628c3d32488ac3d3cf|0819f05c4eef4c71ace90d822a990e87",
+        "name": "TESTPOINT-TH_YZ160415120P-01"
+      }
+    },
+    {
+      "des": "TP_TMS",
+      "x": 27.603,
+      "y": 24.674,
+      "rot": 0,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "061b457c04b644628c3d32488ac3d3cf|0819f05c4eef4c71ace90d822a990e87",
+        "name": "TESTPOINT-TH_YZ160415120P-01"
+      }
+    },
+    {
+      "des": "U2",
+      "x": 43.5,
+      "y": 14.2,
+      "rot": 90,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "3278dc85a6ea4c698dcbbe08c2a3053c",
+        "name": "TDFN-14_L3.0-W3.0-H0.8-P0.40-BL-EP"
+      }
+    },
+    {
+      "des": "U4",
+      "x": 49.5,
+      "y": 19.6,
+      "rot": 0,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "18da8f6c14a34920b3e136b5c401a119",
+        "name": "SOT-23-6_L2.9-W1.6-H1.5-LS2.8-P0.95"
+      }
+    },
+    {
+      "des": "U5",
+      "x": 48.6,
+      "y": 29.6,
+      "rot": 0,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "578cac8966f446d3b2f2063358fadba7",
+        "name": "SC-89-6_L1.6-W1.2-P0.50-LS1.6-BL"
+      }
+    },
+    {
+      "des": "U6",
+      "x": 14.3,
+      "y": 16.6,
+      "rot": 0,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "cfad02e1b19b4ca3911eaf31d6c3c174",
+        "name": "TDFN-10_L3.0-W3.0-P0.50-BL-EP2.3"
+      }
+    },
+    {
+      "des": "D1",
+      "x": 35.1,
+      "y": 9,
+      "rot": -90.00000000000001,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "874e31296281439f9c511df85e7939d8|0819f05c4eef4c71ace90d822a990e87",
+        "name": "SOD-323_L1.9-W1.3-LS2.5-BI"
+      }
+    },
+    {
+      "des": "D3",
+      "x": 8.2,
+      "y": 21.4,
+      "rot": 0,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "c62791f0466c4ae2a892c056b845b0ca|0819f05c4eef4c71ace90d822a990e87",
+        "name": "SOT-23-3P_L2.9-W1.3-H1.0-LS2.4-P0.95"
+      }
+    },
+    {
+      "des": "F1",
+      "x": 29.8,
+      "y": 8.8,
+      "rot": 180,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "f1628daad26847a79b887277a2bc8541|0819f05c4eef4c71ace90d822a990e87",
+        "name": "F1206_L3.2-W1.7-H0.6"
+      }
+    },
+    {
+      "des": "Q3",
+      "x": 48.8,
+      "y": 23.2,
+      "rot": 0,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "c62791f0466c4ae2a892c056b845b0ca|0819f05c4eef4c71ace90d822a990e87",
+        "name": "SOT-23-3P_L2.9-W1.3-H1.0-LS2.4-P0.95"
+      }
+    },
+    {
+      "des": "R11",
+      "x": 46.85,
+      "y": 11.9,
+      "rot": 90,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "98c88bc2b9094f218f3a3e30a7012738|0819f05c4eef4c71ace90d822a990e87",
+        "name": "R0402_L1.0-W0.5-H0.4"
+      }
+    },
+    {
+      "des": "U3",
+      "x": 44.2,
+      "y": 20.8,
+      "rot": 90,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "18da8f6c14a34920b3e136b5c401a119|0819f05c4eef4c71ace90d822a990e87",
+        "name": "SOT-23-6_L2.9-W1.6-H1.5-LS2.8-P0.95"
+      }
+    },
+    {
+      "des": "R9",
+      "x": 17.5,
+      "y": 31.3,
+      "rot": 90,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "98c88bc2b9094f218f3a3e30a7012738|0819f05c4eef4c71ace90d822a990e87",
+        "name": "R0402_L1.0-W0.5-H0.4"
+      }
+    },
+    {
+      "des": "R10",
+      "x": 51.1,
+      "y": 23.2,
+      "rot": 90,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "98c88bc2b9094f218f3a3e30a7012738|0819f05c4eef4c71ace90d822a990e87",
+        "name": "R0402_L1.0-W0.5-H0.4"
+      }
+    },
+    {
+      "des": "NTC1",
+      "x": 47.25,
+      "y": 14.2,
+      "rot": 90,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "fc143cca1e79419f9cd78b61e9279f08|0819f05c4eef4c71ace90d822a990e87",
+        "name": "R0603"
+      }
+    },
+    {
+      "des": "Q2",
+      "x": 16.35,
+      "y": 28.25,
+      "rot": 0,
+      "layer": 1,
+      "fp": null,
+      "model3d": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "3ca62a27ecf447829a39b8428e2a4ea6|0819f05c4eef4c71ace90d822a990e87",
+        "name": "VSON-CLIP-8_L3.1-W3.0-H0.8-P0.65"
+      }
+    }
+  ]
+}

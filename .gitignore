@@ -1,19 +1,11 @@
-# Reasonix 会话元数据（本机）
-.reasonix/
-
-# PlatformIO 构建产物（含按环境生成的 sdkconfig）
-.pio/
-
-# 文档站
+# 文档站与虚拟环境（本地构建缓存）
 .venv/
 site/
 dist/
-
-# ESP-IDF 根目录生成物（防御性忽略；本模板生成于 .pio/ 下）
-sdkconfig
-sdkconfig.old
-
-# 其他
 build/
+
+# 系统与 Python 运行时缓存
 .DS_Store
 __pycache__/
+*.pyc
+.codegraph/

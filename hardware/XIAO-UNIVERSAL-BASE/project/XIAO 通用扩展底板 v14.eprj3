@@ -1,0 +1,105 @@
+{
+  "name": "XIAO 通用扩展底板 v14",
+  "owner_uuid": "555683fe5857409099792ed4cce36797",
+  "creator_uuid": "555683fe5857409099792ed4cce36797",
+  "created_at": "2026-12-19 12:13:43",
+  "updated_at": "2026-12-19 17:32:25",
+  "modifier_uuid": "555683fe5857409099792ed4cce36797",
+  "content": "XIAO ESP32-S3 expansion base v14: 58.0 x 47.5 mm 4-layer board (Top/GND_L2/PWR_L3/Bottom, JLC04161H-7628 stackup) with XIAO ESP32-S3 2x1x7P H5.7 female headers + 10 TH spring pogo pins (zero paste, S3 underside pads), unobstructed 26.8 mm USB-C cable corridor (4x I2C split top-left/top-right), SPI/UART/analog/5V-out-only headers, MAX17260 high-side fuel gauge (7-bit 0x36, true 4-wire Kelvin RSENSE 10mOhm, 10k 1% B3435 NTC1) + TMP102 (7-bit 0x49 on XIAO_3V3, TI DRL0006A land pattern), I2C pull-ups on XIAO_3V3 (zero back-powering & zero 0x48 collision), Q1+Q3 bidirectional RPP, S-8261ABRMD + FS8205A, ESD4V5D3BA 4.5V TVS, 2.0A PTC, SS34 + TI CSD25402Q3A (Q2) + R9=2.2k dual-source power-path, SGM62112-3.3 (Auto PFM/PWM MODE=GND, tight C8 loop), coupled USB_DP/DN pair, and rail-less TPD2E2U06QDBZRQ1 USB ESD.",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "187b75f83f492c71",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "ddc313e122a26b96": {
+        "uuid": "ddc313e122a26b96",
+        "title": "XIAO-BASE-V14-BOARD",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "d6bb6f4574bbbc0c": {
+        "uuid": "d6bb6f4574bbbc0c",
+        "name": "XIAO-BASE-V14-SCH",
+        "board": "ddc313e122a26b96",
+        "source": "",
+        "version": "1798367788030",
+        "updateTime": 1798367788030
+      }
+    },
+    "sheets": {
+      "20d6ffaab99fe4d5": {
+        "uuid": "20d6ffaab99fe4d5",
+        "title": "1_PWR",
+        "schematic_uuid": "d6bb6f4574bbbc0c",
+        "zIndex": 1,
+        "source": "",
+        "version": "1798366883008",
+        "updateTime": 1798366883008
+      },
+      "de9c3c9860f8f0c5": {
+        "uuid": "de9c3c9860f8f0c5",
+        "title": "2_MCU",
+        "schematic_uuid": "d6bb6f4574bbbc0c",
+        "zIndex": 3,
+        "source": "",
+        "version": "1798367788030",
+        "updateTime": 1798367788030
+      }
+    },
+    "pcbs": {
+      "ac0534c5212cbd4a": {
+        "uuid": "ac0534c5212cbd4a",
+        "title": "XIAO-BASE-V14-PCB",
+        "board": "ddc313e122a26b96",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1798368304376",
+        "updateTime": 1798368304376
+      }
+    },
+    "panels": {
+      "2fe6bf9854de7268": {
+        "uuid": "2fe6bf9854de7268",
+        "title": "Panel1",
+        "zIndex": null
+      }
+    },
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "555683fe5857409099792ed4cce36797"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "187b75f83f492c71",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  }
+}

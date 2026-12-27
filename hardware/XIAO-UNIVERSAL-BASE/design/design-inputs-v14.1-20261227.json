@@ -1,0 +1,1300 @@
+{
+ "schema_version": "1.0",
+ "project_id": "6641fd40fb6a142007ea859f74b213ec4563cf627995d62b7f3e4648abfca364",
+ "revision": "v14.1-20261227",
+ "notes": "XIAO ESP32-S3 通用扩展底板 v14.1 轻量收口定稿版（64 器件 / 42 显式命名网络 [0 条 $2N* 自动网名] / 208 脚 / 58.0×47.5 mm 对称四层 JLC04161H-7628 PCB）：器件属性采集自嘉立创 EDA 实时工程数据并与 24 份本地 %PDF- 原厂手册（100% 覆盖 30/30 唯一 BOM 料号 / 64/64 器件）逐页交叉核验。v14.1 完成双页原理图 7 类几何重叠全 0（消除 1_PWR R6/GND 与 2_MCU USB_DP/D3 碰撞）、显式命名 MAX_TH/MAX_REG、归位 PCB 7 处偏移位号丝印（R5/R11/RSENSE/FB1/C_REG/U3/R7）、清零微米端点舍入残桩与 L3 5V 135° 回折、生成 42 颗纯贴片 CPL_SMT_ONLY 清单（预剔除 200°C 耐温 H5.7 排母与后焊顶针），并校准全部手册参数与修订日期；尚未打样与实板通电验证。",
+ "parameters": [
+  {
+   "id": "P-board-outline",
+   "name": "板框、USB-C净空与四层叠层",
+   "category": "layout",
+   "status": "CONFIRMED",
+   "value": "58.0 × 47.5 mm（R2.54 圆角，无 M3 孔）；嘉立创 JLC04161H-7628 对称四层叠层（Top 1.378 mil / PP-7628 8.283 mil / GND_L2 0.689 mil / FR4 41.929 mil / PWR_L3 0.689 mil / PP-7628 8.283 mil / Bottom 1.378 mil，总厚 63.42 mil ≈ 1.61 mm，绿油 Green Solder Mask）；顶部中央 26.84 mm 无遮挡 USB-C 插拔净空走廊（X=[15.58, 42.42], Y=[31.7, 47.5] mm）",
+   "unit": "mm",
+   "source": {
+    "kind": "user_requirement",
+    "title": "XIAO-BASE-V13 板框与布局修改确认",
+    "revision": "v14",
+    "date": "2026-12-27",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/docs/design-specification.md §1"
+   }
+  },
+  {
+   "id": "P-xiao-socket",
+   "name": "XIAO 承接与底部顶针机械配合",
+   "category": "requirement",
+   "status": "CONFIRMED",
+   "value": "仅适配 Seeed XIAO ESP32-S3：2×1×7P H5.7 矮排母（PM2.54-1x7PZZ-H5.7，H=5.70±0.15 mm，塑体最高耐温 200 °C/30–60 s 严禁回流焊，须后焊并已从 CPL_SMT_ONLY 剔除）+ 标配公排针（2.50 mm 塑胶座位于 XIAO PCB 下方，落座 8.2–9.3 mm）+ 10 颗通孔弹簧顶针（YZ160415119P-01，自由高 10.00 mm、推荐工作高 8.50 mm、硬限位 7.60 mm，Ø0.90 mm 通孔无锡膏后焊）；14 脚排母跨距 15.240 mm，10 颗顶针与 XIAO-ESP32-S3-SMD.kicad_mod 实测偏差 ≤0.001 mm",
+   "unit": "mm",
+   "source": {
+    "kind": "datasheet",
+    "title": "PM2.54-1x7PZZ-H5.7 & YZ160415119P-01 & Seeed XIAO-ESP32-S3-SMD",
+    "revision": "v13-mech-verified",
+    "date": "2026-12-25",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/connectors/YZ160415119P-01_Xinyangze_VerA0_2023-09-02.pdf"
+   }
+  },
+  {
+   "id": "P-i2c-pullup",
+   "name": "I²C 上拉电源域与总线预算",
+   "category": "routing",
+   "status": "CONFIRMED",
+   "value": "R1/R2 = 2.2 kΩ（0402WGF2201TCE, C25879）上拉至 XIAO_3V3；v14 将 U5 TMP102 V+（Pin 5）、ADD0（Pin 4）与 C6 同步迁至 XIAO_3V3，消除双轨电位差并把 U5 7 位地址迁至 0x49（释放 0x48 供外接 ADS1115 等默认 0x48 外设无冲突接入）；U2 MAX17260（0x36）与 U5 TMP102（0x49）在 VBAT=2.7–4.2 V 全区间逻辑裕量充足；外接 I²C 模块并联上拉建议 ≤1 组 ≥4.7 kΩ",
+   "unit": "kΩ / pF / ns",
+   "applies_to": [
+    "D4_SDA",
+    "D5_SCL",
+    "XIAO_3V3"
+   ],
+   "source": {
+    "kind": "calculation",
+    "title": "I²C 电源域迁移与总线裕量校核（v13）",
+    "revision": "v14",
+    "date": "2026-12-27",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/docs/design-specification.md §2.3"
+   }
+  },
+  {
+   "id": "P-r9-hot-leakage",
+   "name": "R9 下拉阻值与 SS34 高温漏电防护",
+   "category": "supply",
+   "status": "CONFIRMED",
+   "value": "Q2 采用 TI CSD25402Q3A（VSONP-8, C111356, SLPS454B p.1/p.3: R_DS(on)=7.7/8.9 mΩ @-4.5 V、13.3/15.9 mΩ @-2.5 V、74/300 mΩ @-1.8 V，V_GS(th)=-0.65/-0.90/-1.15 V，2×2 EP 钢网外框 50.2% / 内热盘 61.4%）；配合 R9 = 2.2 kΩ 下拉抑制 D2 (SS34, Rev:2024A5 Fig.2) 高温反向漏电（85 °C 典型 ~160 µA 对应 V(Q2.G)≈0.35 V，首板须在 85 °C 实测复核），在 VBAT≥3.0 V 满载工作区间保持 |V_GS|≥2.5 V 低阻导通并阻断 USB 5 V 反充电池",
+   "unit": "kΩ / V",
+   "applies_to": [
+    "5V",
+    "Q2",
+    "D2",
+    "R9"
+   ],
+   "source": {
+    "kind": "calculation",
+    "title": "MDD SS34 Fig.2 高温反漏与 Q2 栅极压降校核",
+    "revision": "v14",
+    "date": "2026-12-27",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/power/SS34_MDD_C8678.pdf"
+   }
+  },
+  {
+   "id": "P-rpp-drain",
+   "name": "双向防反接静态损耗与高温稳定性（R5/R10/R11）",
+   "category": "supply",
+   "status": "CONFIRMED",
+   "value": "Q1 (CSD25402Q3A) + Q3 (AO3400A) + R5 (100 kΩ) + R10 (1 MΩ) + R11 (10 kΩ) 构成双向零倒灌防反接：过放保护（U3 2.50 V）关断低边 U4 后，电芯静态耗电合计 ~25.2 µA @2.5 V（其中 Q1→R5+R11→Q3 支路占 22.73 µA，R10 占 2.50 µA；1000 mAh 电芯留约 1 个月安全补电窗口，禁长期带过放空电芯存放）；R5 = 100 kΩ 抑制 Q3 高温 I_DSS（≤0.50 V < |V_GS(th)_min|=0.65 V）；Q1–R5 焊盘包络距 0.26–0.36 mm、Q1–R11 0.45 mm，满足嘉立创 SMT 间距规范",
+   "unit": "Ω / µA",
+   "applies_to": [
+    "R5",
+    "R10",
+    "R11",
+    "Q1",
+    "Q3"
+   ],
+   "source": {
+    "kind": "calculation",
+    "title": "AO3400A / CSD25402Q3A 漏电与过放旁路功耗核算",
+    "revision": "v14",
+    "date": "2026-12-27",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/transistors/AO3400A_AOS.pdf"
+   }
+  },
+  {
+   "id": "P-battery-rating",
+   "name": "EXT_3V3 连续输出电流统一额定值",
+   "category": "supply",
+   "status": "CONFIRMED",
+   "value": "综合 SGM62112-3.3（Rev. A.2 p.1：2.5 V < VIN ≤ 3.8 V 升压/过渡区输出上限 800 mA，VIN > 3.8 V 支持 1200 mA）与 F1（RUILON SMD1206P200TF，Vmax=6 VDC，SP-PTC-006 Rev A6 p.5：I_hold = 2.00A@25°C / 1.58A@50°C / 1.42A@60°C / 1.17A@70°C / 0.93A@85°C）连续 EXT_3V3 额定电流：(A) 典型电池电压 VBAT≥3.6 V（XIAO ~0.35 A）：≤0.80 A@25~50 °C（仅当 VBAT≥3.95 V 即 VSYS>3.8 V 时 25 °C 可达 0.95 A）、≤0.70 A@60 °C、≤0.60 A@70 °C、≤0.40 A@85 °C；(B) 低压截止边沿 VBAT=3.0 V（η≈85%）：≤0.80 A@25 °C、≤0.65 A@50 °C、≤0.55 A@60 °C、≤0.45 A@70 °C、≤0.30 A@85 °C；USB 5 V 供电模式（经 D2 不经 F1）：最高 1.20 A（配 ≥1.5 A 适配器，板温 ≤85 °C）",
+   "unit": "A / °C",
+   "applies_to": [
+    "EXT_3V3",
+    "F1",
+    "U6"
+   ],
+   "source": {
+    "kind": "calculation",
+    "title": "F1 PTC 降额曲线与 U6 效率统一核算（全文档统一口径）",
+    "revision": "v14",
+    "date": "2026-12-27",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/battery/SMD1206P150TF16_RUILON_SP-PTC-006_A6_2026-03-09.pdf"
+   }
+  },
+  {
+   "id": "P-kelvin-sense",
+   "name": "MAX17260 真四线开尔文电流采样",
+   "category": "routing",
+   "status": "CONFIRMED",
+   "value": "RSENSE (MS061WF100MT5E 10 mΩ ±1% 1 W) 至 U2 (MAX17260SETD+)：VBAT_RAW (CSPH) 独立焊盘直引，VBAT_CELL (CSN) 纯顶层 L1 0 过孔引出（仅与 µA 级 BATT/C1/R3 共分支，引入误差 <1 µV），D7_RX 纯底层绕行确保 RSENSE 本体正下方顶/底层 0 走线；v14.1 显式命名 MAX_TH 与 MAX_REG 清零 $2N* 自动网名；NTC1 采用 TDK NTCG163JF103FT1S（10 kΩ ±1%, B25/85=3435 K ±1%, C406719）匹配默认温度系数",
+   "unit": "mΩ / A",
+   "applies_to": [
+    "VBAT_CELL",
+    "VBAT_RAW",
+    "RSENSE",
+    "U2"
+   ],
+   "source": {
+    "kind": "datasheet",
+    "title": "ADI MAX17260 Datasheet (Sense Resistor Kelvin Layout)",
+    "revision": "v14",
+    "date": "2026-12-27",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/analog/MAX17260SETD_ADI_19-100249_Rev2_2024-07.pdf"
+   }
+  },
+  {
+   "id": "P-dcdc-loop",
+   "name": "U6 SGM62112-3.3 开关回路与功率走线",
+   "category": "layout",
+   "status": "CONFIRMED",
+   "value": "U6 (SGM62112-3.3YTD10G/TR, Rev A.2) R8 (10 kΩ) 改接 GND 启用 Auto PFM/PWM Power-Save 模式（轻载静态电流由 FPWM ~5–15 mA 降至 I_Q=35 µA typ，电池待机续航提升 >100 倍；若外接超低纹波模拟负载亦可贴片改接 VSYS 切回 FPWM）；5V 与 VSYS 换层均扩容至 2–3 颗并联过孔，C11.2 增设紧邻地过孔，消除 L1 下方 GND 铺铜盲端细指；L2_GND 与 L3_EXT_3V3 均为 100% 单连通完整平面",
+   "unit": "mm",
+   "applies_to": [
+    "U6",
+    "C8",
+    "C11",
+    "L1",
+    "5V",
+    "VBAT_FUSED"
+   ],
+   "source": {
+    "kind": "datasheet",
+    "title": "SGMICRO SGM62112 Layout Guidelines",
+    "revision": "Rev. A.2",
+    "date": "2023-09-01",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/power/SGM62112-3.3_SGMICRO_C5152032.pdf"
+   }
+  },
+  {
+   "id": "P-smt-paste-mask",
+   "name": "SMT 钢网开窗与阻焊防锡吸规则",
+   "category": "manufacturing",
+   "status": "CONFIRMED",
+   "value": "72 处通孔与 Pogo 顶针焊盘顶/底 0 锡膏（GTP=0）并配套导出 42 行纯贴片 CPL_SMT_ONLY；4 颗大散热焊盘均为 2×2 田字窗格钢网开窗（Q1.9 外框 50.2% / 内热盘 61.4%、Q2.9 外框 50.2% / 内热盘 61.4%、U2.15=56.1%、U6.11=56.0%，各 4 窗）；全板 177 颗过孔统一单刀 Ø0.30000 / Ø0.60000 mm 全盖油，via_in_pad=0；USB_DP/DN（w=0.16/gap=0.16 mm，Z_diff≈110 Ω，总长 33.6/28.1 mm，0 跨 L3 分割槽，满足 ESP32-S3 USB 2.0 Full-Speed 12 Mbps）",
+   "unit": "% / mm",
+   "source": {
+    "kind": "factory_profile",
+    "title": "嘉立创 4 层经济工艺与 SMT 钢网规范 + TI CSD25402Q3A/TMP102 封装规范",
+    "revision": "v14",
+    "date": "2026-12-27",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/docs/verification.md §2"
+   }
+  },
+  {
+   "id": "P-silkscreen-debug",
+   "name": "丝印可读性与接口方向标注",
+   "category": "manufacturing",
+   "status": "CONFIRMED",
+   "value": "全板板面丝印与可见位号均满足 h≥0.81 mm / 线宽≥0.152 mm，text-on-solder-mask=0，GBO-on-GBS=0；v14.1 将偏移的 R5、R11、RSENSE、FB1、C_REG、U3、R7 顶层位号全部归位至器件本体旁（消除 R5/R11 误测风险），J_SPI 引脚标外移至 X=56.40 mm 避开装配框，顶/底版本号同步为 XIAO-BASE-V14.1",
+   "unit": "mm",
+   "source": {
+    "kind": "factory_profile",
+    "title": "嘉立创丝印最小字高/线宽规范与 ESP32-S3 JTAG 接口定义",
+    "revision": "v14",
+    "date": "2026-12-27",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/docs/verification.md §2"
+   }
+  },
+  {
+   "id": "P-netlist-freeze",
+   "name": "双页原理图与 PCB 202 脚网表一致性",
+   "category": "requirement",
+   "status": "CONFIRMED",
+   "value": "64 器件（1_PWR=29, 2_MCU=35；42 SMD + 22 后焊 THT）/ 42 显式命名网络（0 条 $2N* 自动网名）/ 202 有效连接 + 6 显式 NC（U2.2–5, U3.4, U5.3）= 208 脚；双页原理图原生 ERC=[]、check_sch_rules 0 ERROR/0 WARN、7 类几何重叠全 0、PCB 冷重开严格 DRC=[]、cli_bridge --drc passed、gerber_gate --strict-dfm passed、SCH↔PCB 208/208 零差异",
+   "unit": "件/网/脚",
+   "source": {
+    "kind": "standard",
+    "title": "XIAO-BASE-V14.1 逐脚网表契约",
+    "revision": "v14.1",
+    "date": "2026-12-27",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/design/v14.1-pin-net-contract.json"
+   }
+  }
+ ],
+ "components": [
+  {
+   "reference": "C1",
+   "role": "MAX17260 BATT 旁路（VBAT_CELL–GND，100 nF）",
+   "mpn": "CL05B104KO5NNNC",
+   "manufacturer": "SAMSUNG(三星)",
+   "package": "0402",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "Samsung MLCC General Product Catalog (CL05B104KO5NNNC)",
+    "revision": "2015-11",
+    "date": "2015-11-01",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/passives/CL05B104KO5NNNC_Samsung-MLCC-Catalog_2015-11.pdf",
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20160218/1457707763339.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=CL05B104KO5NNNC, LCSC=C1525, Sheet=, Package=0402"
+  },
+  {
+   "reference": "C10",
+   "role": "EXT_3V3输出低纹波主滤波电容2(22µF/25V 0805)",
+   "mpn": "CL21A226MAQNNNE",
+   "manufacturer": "SAMSUNG(三星)",
+   "package": "0805",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "Samsung MLCC Product Catalog (CL21A226MAQNNNE)",
+    "revision": "2015-11",
+    "date": "2015-11-01",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/passives/CL21A226MAQNNNE_Samsung_C45783.pdf",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C45783"
+   },
+   "notes": "Live EDA v14.1: MPN=CL21A226MAQNNNE, LCSC=C45783, Sheet=, Package=0805"
+  },
+  {
+   "reference": "C11",
+   "role": "U6 VINA控制电源旁路电容(100nF)",
+   "mpn": "CL05B104KO5NNNC",
+   "manufacturer": "SAMSUNG(三星)",
+   "package": "0402",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "Samsung MLCC General Product Catalog (CL05B104KO5NNNC)",
+    "revision": "2015-11",
+    "date": "2015-11-01",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/passives/CL05B104KO5NNNC_Samsung-MLCC-Catalog_2015-11.pdf",
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20160218/1457707763339.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=CL05B104KO5NNNC, LCSC=C1525, Sheet=, Package=0402"
+  },
+  {
+   "reference": "C12",
+   "role": "EXT_3V3输出高频旁路电容(100nF)",
+   "mpn": "CL05B104KO5NNNC",
+   "manufacturer": "SAMSUNG(三星)",
+   "package": "0402",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "Samsung MLCC General Product Catalog (CL05B104KO5NNNC)",
+    "revision": "2015-11",
+    "date": "2015-11-01",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/passives/CL05B104KO5NNNC_Samsung-MLCC-Catalog_2015-11.pdf",
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20160218/1457707763339.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=CL05B104KO5NNNC, LCSC=C1525, Sheet=, Package=0402"
+  },
+  {
+   "reference": "C13",
+   "role": "ANA_3V3模拟口滤波旁路电容(100nF)",
+   "mpn": "CL05B104KO5NNNC",
+   "manufacturer": "SAMSUNG(三星)",
+   "package": "0402",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "Samsung MLCC General Product Catalog (CL05B104KO5NNNC)",
+    "revision": "2015-11",
+    "date": "2015-11-01",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/passives/CL05B104KO5NNNC_Samsung-MLCC-Catalog_2015-11.pdf",
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20160218/1457707763339.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=CL05B104KO5NNNC, LCSC=C1525, Sheet=, Package=0402"
+  },
+  {
+   "reference": "C2",
+   "role": "XIAO_3V3 旁路 bulk（XIAO_3V3–GND，与底板 EXT_3V3 物理隔离）",
+   "mpn": "GRM21BR61H106KE43L",
+   "manufacturer": "muRata(村田)",
+   "package": "0805",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "Murata GRM21BR61H106KE43L Reference Sheet",
+    "revision": "Rev 2021-11-01",
+    "date": "2021-11-01",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/passives/GRM21BR61H106KE43L_Murata_2021-11-01.pdf",
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20230811/95AAE0C9AF55EDC31B7A4D8B733F534E.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=GRM21BR61H106KE43L, LCSC=C440198, Sheet=, Package=0805"
+  },
+  {
+   "reference": "C3",
+   "role": "DW_VDD 去耦（跨 DW_VDD–BAT_NEG）",
+   "mpn": "CL05B104KO5NNNC",
+   "manufacturer": "SAMSUNG(三星)",
+   "package": "0402",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "Samsung MLCC General Product Catalog (CL05B104KO5NNNC)",
+    "revision": "2015-11",
+    "date": "2015-11-01",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/passives/CL05B104KO5NNNC_Samsung-MLCC-Catalog_2015-11.pdf",
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20160218/1457707763339.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=CL05B104KO5NNNC, LCSC=C1525, Sheet=, Package=0402"
+  },
+  {
+   "reference": "C4",
+   "role": "VBAT_FUSED bulk",
+   "mpn": "GRM21BR61H106KE43L",
+   "manufacturer": "muRata(村田)",
+   "package": "0805",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "Murata GRM21BR61H106KE43L Reference Sheet",
+    "revision": "Rev 2021-11-01",
+    "date": "2021-11-01",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/passives/GRM21BR61H106KE43L_Murata_2021-11-01.pdf",
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20230811/95AAE0C9AF55EDC31B7A4D8B733F534E.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=GRM21BR61H106KE43L, LCSC=C440198, Sheet=, Package=0805"
+  },
+  {
+   "reference": "C5",
+   "role": "VBAT_FUSED 去耦",
+   "mpn": "CL05B104KO5NNNC",
+   "manufacturer": "SAMSUNG(三星)",
+   "package": "0402",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "Samsung MLCC General Product Catalog (CL05B104KO5NNNC)",
+    "revision": "2015-11",
+    "date": "2015-11-01",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/passives/CL05B104KO5NNNC_Samsung-MLCC-Catalog_2015-11.pdf",
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20160218/1457707763339.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=CL05B104KO5NNNC, LCSC=C1525, Sheet=, Package=0402"
+  },
+  {
+   "reference": "C6",
+   "role": "TMP102 去耦",
+   "mpn": "CL05B104KO5NNNC",
+   "manufacturer": "SAMSUNG(三星)",
+   "package": "0402",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "Samsung MLCC General Product Catalog (CL05B104KO5NNNC)",
+    "revision": "2015-11",
+    "date": "2015-11-01",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/passives/CL05B104KO5NNNC_Samsung-MLCC-Catalog_2015-11.pdf",
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20160218/1457707763339.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=CL05B104KO5NNNC, LCSC=C1525, Sheet=, Package=0402"
+  },
+  {
+   "reference": "C7",
+   "role": "EXT_3V3 电源排针旁 bulk（EXT_3V3–GND）",
+   "mpn": "GRM21BR61H106KE43L",
+   "manufacturer": "muRata(村田)",
+   "package": "0805",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "Murata GRM21BR61H106KE43L Reference Sheet",
+    "revision": "Rev 2021-11-01",
+    "date": "2021-11-01",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/passives/GRM21BR61H106KE43L_Murata_2021-11-01.pdf",
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20230811/95AAE0C9AF55EDC31B7A4D8B733F534E.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=GRM21BR61H106KE43L, LCSC=C440198, Sheet=, Package=0805"
+  },
+  {
+   "reference": "C8",
+   "role": "VSYS输入主储能去耦电容(10µF/50V 0805)",
+   "mpn": "GRM21BR61H106KE43L",
+   "manufacturer": "muRata(村田)",
+   "package": "0805",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "Murata GRM21BR61H106KE43L Reference Sheet",
+    "revision": "Rev 2021-11-01",
+    "date": "2021-11-01",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/passives/GRM21BR61H106KE43L_Murata_2021-11-01.pdf",
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20230811/95AAE0C9AF55EDC31B7A4D8B733F534E.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=GRM21BR61H106KE43L, LCSC=C440198, Sheet=, Package=0805"
+  },
+  {
+   "reference": "C9",
+   "role": "EXT_3V3输出低纹波主滤波电容1(22µF/25V 0805)",
+   "mpn": "CL21A226MAQNNNE",
+   "manufacturer": "SAMSUNG(三星)",
+   "package": "0805",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "Samsung MLCC Product Catalog (CL21A226MAQNNNE)",
+    "revision": "2015-11",
+    "date": "2015-11-01",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/passives/CL21A226MAQNNNE_Samsung_C45783.pdf",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C45783"
+   },
+   "notes": "Live EDA v14.1: MPN=CL21A226MAQNNNE, LCSC=C45783, Sheet=, Package=0805"
+  },
+  {
+   "reference": "C_REG",
+   "role": "MAX17260 内部 1.8 V 稳压器 REG 旁路电容（REG–GND，470 nF）",
+   "mpn": "GRM188R71C474KA88D",
+   "manufacturer": "muRata(村田)",
+   "package": "0603",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "Murata Chip Monolithic Ceramic Capacitors Catalog C02E",
+    "revision": "C02E 2017-11-27",
+    "date": "2017-11-27",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/passives/GRM188R71C474KA88D_Murata-Catalog-C02E_2017-11-27.pdf",
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20200305/C490387_23319AE8C154DEB24C505E6C82A8106A.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=GRM188R71C474KA88D, LCSC=C86019, Sheet=, Package=0603"
+  },
+  {
+   "reference": "D1",
+   "role": "4.5V 双向 TVS（VRWM=±4.5V / VBR_min=4.6V / VCL=5.0–5.5V typ, 7.0–7.5V max@1–20A 8/20µs，仅限 1S ≤4.35V 电芯）",
+   "mpn": "ESD4V5D3BA",
+   "manufacturer": "YANGJIE(扬杰)",
+   "package": "SOD-323(SC-90)",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "YANGJIE ESD4V5D3BA Bidirectional 4.5V TVS Diode",
+    "revision": "S-S2790 Rev.1.2",
+    "date": "2022-03-07",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/protection/ESD4V5D3BA_YANGJIE.pdf",
+    "url": "https://www.21yangjie.com/en/bocupload/GUIGE/ESD4V5D3BA.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=ESD4V5D3BA, LCSC=C20600734, Sheet=, Package=SOD-323(SC-90)"
+  },
+  {
+   "reference": "D2",
+   "role": "USB 5V输入防倒灌肖特基二极管",
+   "mpn": "SS34",
+   "manufacturer": "MDD(辰达半导体)",
+   "package": "SMA(DO-214AC)",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "MDD SS34 40V 3A Schottky Barrier Rectifier",
+    "revision": "Rev:2024A5",
+    "date": "2024-01-01",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/power/SS34_MDD_C8678.pdf",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/dfa1ff67dea875d0135103ba9ada713a.pdf?productCode=C8678"
+   },
+   "notes": "Live EDA v14.1: MPN=SS34, LCSC=C8678, Sheet=, Package=SMA(DO-214AC)"
+  },
+  {
+   "reference": "D3",
+   "role": "USB_DP/DN 独立无电源轨 3 脚 ESD（0.65pF typ，±25kV 接触，不挂 EXT_3V3 轨）",
+   "mpn": "TPD2E2U06QDBZRQ1",
+   "manufacturer": "TI(德州仪器)",
+   "package": "SOT-23",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "TI TPD2E2U06-Q1 Dual-Channel High-Speed ESD Protection Diode",
+    "revision": "SLLSEJ9E",
+    "date": "2022-10-01",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/protection/TPD2E2U06-Q1_TI.pdf",
+    "url": "https://www.ti.com/lit/ds/symlink/tpd2e2u06-q1.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=TPD2E2U06QDBZRQ1, LCSC=C488151, Sheet=, Package=SOT-23"
+  },
+  {
+   "reference": "F1",
+   "role": "2.0A/6VDC 自恢复 PTC（Ihold=2.00A@25°C / 1.58A@50°C / 1.42A@60°C / 1.17A@70°C / 0.93A@85°C）",
+   "mpn": "SMD1206P200TF",
+   "manufacturer": "RUILON(瑞隆源)",
+   "package": "1206",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "RUILON SMD1206 Series PTC Resettable Fuse Specification",
+    "revision": "SP-PTC-006 Rev A6",
+    "date": "2026-03-09",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/battery/SMD1206P150TF16_RUILON_SP-PTC-006_A6_2026-03-09.pdf",
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20260728/FE623FE9246CC3DC2A05D8F8C739747F.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=SMD1206P200TF, LCSC=C20988, Sheet=, Package=1206"
+  },
+  {
+   "reference": "FB1",
+   "role": "J_ANALOG模拟低噪电源滤波磁珠(60Ω@100MHz, 1A)",
+   "mpn": "BLM18PG600SN1D",
+   "manufacturer": "muRata(村田)",
+   "package": "0603",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "Murata Chip Ferrite Bead BLM18PG600SN1D Reference Sheet",
+    "revision": "LCSC-C85834",
+    "date": "2021-01-01",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/passives/BLM18PG600SN1D_Murata_C85834.pdf",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/2d503a4b167da9bb5d0eb4a3fa711314.pdf?productCode=C85834"
+   },
+   "notes": "Live EDA v14.1: MPN=BLM18PG600SN1D, LCSC=C85834, Sheet=, Package=0603"
+  },
+  {
+   "reference": "J_ANALOG",
+   "role": "模拟/GPIO 6P 排针",
+   "mpn": "PZ254V-11-06P",
+   "manufacturer": "XFCN(兴飞)",
+   "package": "插件,P=2.54mm",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "XFCN PZ254V-11-XX 2.54mm Pin Header Drawing",
+    "revision": "Rev A1",
+    "date": "2024-06-11",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/connectors/PZ254V-11-XX_2.54mm-Pin-Header_XFCN_RevA1_2024-06-11.pdf",
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20260728/FCDE680580DD89D896389311C7AED201.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=PZ254V-11-06P, LCSC=C492405, Sheet=, Package=插件,P=2.54mm"
+  },
+  {
+   "reference": "J_BAT",
+   "role": "电池输入 PH2.0 2P 卧贴",
+   "mpn": "PH-2P卧贴编带",
+   "manufacturer": "BOOMELE(博穆精密)",
+   "package": "SMD,P=2mm,卧贴",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "BOOMELE PH2.0-A 2.00mm SMD Battery Connector Drawing",
+    "revision": "Rev A",
+    "date": "2016-05-01",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/connectors/PH2.0-A_2.00mm-SMD-Connector_BOOMELE_RevA_2016-05-01.pdf",
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20201223/C965905_4FA05188138D36AE503AA10EC4D17365.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=PH-2P卧贴编带, LCSC=C968533, Sheet=, Package=SMD,P=2mm,卧贴"
+  },
+  {
+   "reference": "J_DEBUG_A",
+   "role": "调试排针 6P（GND/TCK/TDO/TDI/TMS/EN）",
+   "mpn": "PZ254V-11-06P",
+   "manufacturer": "XFCN(兴飞)",
+   "package": "插件,P=2.54mm",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "XFCN PZ254V-11-XX 2.54mm Pin Header Drawing",
+    "revision": "Rev A1",
+    "date": "2024-06-11",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/connectors/PZ254V-11-XX_2.54mm-Pin-Header_XFCN_RevA1_2024-06-11.pdf",
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20260728/FCDE680580DD89D896389311C7AED201.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=PZ254V-11-06P, LCSC=C492405, Sheet=, Package=插件,P=2.54mm"
+  },
+  {
+   "reference": "J_DEBUG_B",
+   "role": "调试/USB 测试排针 6P（DP/DN/VBAT_FUSED/TX/RX/GND）",
+   "mpn": "PZ254V-11-06P",
+   "manufacturer": "XFCN(兴飞)",
+   "package": "插件,P=2.54mm",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "XFCN PZ254V-11-XX 2.54mm Pin Header Drawing",
+    "revision": "Rev A1",
+    "date": "2024-06-11",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/connectors/PZ254V-11-XX_2.54mm-Pin-Header_XFCN_RevA1_2024-06-11.pdf",
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20260728/FCDE680580DD89D896389311C7AED201.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=PZ254V-11-06P, LCSC=C492405, Sheet=, Package=插件,P=2.54mm"
+  },
+  {
+   "reference": "J_I2C1",
+   "role": "I²C 扩展 4P",
+   "mpn": "PZ254V-11-04P",
+   "manufacturer": "XFCN(兴飞)",
+   "package": "插件,P=2.54mm",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "XFCN PZ254V-11-XX 2.54mm Pin Header Drawing",
+    "revision": "Rev A1",
+    "date": "2024-06-11",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/connectors/PZ254V-11-XX_2.54mm-Pin-Header_XFCN_RevA1_2024-06-11.pdf",
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20260728/FCDE680580DD89D896389311C7AED201.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=PZ254V-11-04P, LCSC=C2691448, Sheet=, Package=插件,P=2.54mm"
+  },
+  {
+   "reference": "J_I2C2",
+   "role": "I²C 扩展 4P",
+   "mpn": "PZ254V-11-04P",
+   "manufacturer": "XFCN(兴飞)",
+   "package": "插件,P=2.54mm",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "XFCN PZ254V-11-XX 2.54mm Pin Header Drawing",
+    "revision": "Rev A1",
+    "date": "2024-06-11",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/connectors/PZ254V-11-XX_2.54mm-Pin-Header_XFCN_RevA1_2024-06-11.pdf",
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20260728/FCDE680580DD89D896389311C7AED201.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=PZ254V-11-04P, LCSC=C2691448, Sheet=, Package=插件,P=2.54mm"
+  },
+  {
+   "reference": "J_I2C3",
+   "role": "I²C 扩展 4P",
+   "mpn": "PZ254V-11-04P",
+   "manufacturer": "XFCN(兴飞)",
+   "package": "插件,P=2.54mm",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "XFCN PZ254V-11-XX 2.54mm Pin Header Drawing",
+    "revision": "Rev A1",
+    "date": "2024-06-11",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/connectors/PZ254V-11-XX_2.54mm-Pin-Header_XFCN_RevA1_2024-06-11.pdf",
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20260728/FCDE680580DD89D896389311C7AED201.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=PZ254V-11-04P, LCSC=C2691448, Sheet=, Package=插件,P=2.54mm"
+  },
+  {
+   "reference": "J_I2C4",
+   "role": "I²C 扩展 4P",
+   "mpn": "PZ254V-11-04P",
+   "manufacturer": "XFCN(兴飞)",
+   "package": "插件,P=2.54mm",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "XFCN PZ254V-11-XX 2.54mm Pin Header Drawing",
+    "revision": "Rev A1",
+    "date": "2024-06-11",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/connectors/PZ254V-11-XX_2.54mm-Pin-Header_XFCN_RevA1_2024-06-11.pdf",
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20260728/FCDE680580DD89D896389311C7AED201.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=PZ254V-11-04P, LCSC=C2691448, Sheet=, Package=插件,P=2.54mm"
+  },
+  {
+   "reference": "J_POWER",
+   "role": "电源 4P 排针",
+   "mpn": "PZ254V-11-04P",
+   "manufacturer": "XFCN(兴飞)",
+   "package": "插件,P=2.54mm",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "XFCN PZ254V-11-XX 2.54mm Pin Header Drawing",
+    "revision": "Rev A1",
+    "date": "2024-06-11",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/connectors/PZ254V-11-XX_2.54mm-Pin-Header_XFCN_RevA1_2024-06-11.pdf",
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20260728/FCDE680580DD89D896389311C7AED201.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=PZ254V-11-04P, LCSC=C2691448, Sheet=, Package=插件,P=2.54mm"
+  },
+  {
+   "reference": "J_SPI",
+   "role": "SPI 6P 排针",
+   "mpn": "PZ254V-11-06P",
+   "manufacturer": "XFCN(兴飞)",
+   "package": "插件,P=2.54mm",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "XFCN PZ254V-11-XX 2.54mm Pin Header Drawing",
+    "revision": "Rev A1",
+    "date": "2024-06-11",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/connectors/PZ254V-11-XX_2.54mm-Pin-Header_XFCN_RevA1_2024-06-11.pdf",
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20260728/FCDE680580DD89D896389311C7AED201.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=PZ254V-11-06P, LCSC=C492405, Sheet=, Package=插件,P=2.54mm"
+  },
+  {
+   "reference": "J_UART",
+   "role": "UART 4P 排针",
+   "mpn": "PZ254V-11-04P",
+   "manufacturer": "XFCN(兴飞)",
+   "package": "插件,P=2.54mm",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "XFCN PZ254V-11-XX 2.54mm Pin Header Drawing",
+    "revision": "Rev A1",
+    "date": "2024-06-11",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/connectors/PZ254V-11-XX_2.54mm-Pin-Header_XFCN_RevA1_2024-06-11.pdf",
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20260728/FCDE680580DD89D896389311C7AED201.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=PZ254V-11-04P, LCSC=C2691448, Sheet=, Package=插件,P=2.54mm"
+  },
+  {
+   "reference": "J_XIAO_L",
+   "role": "XIAO 承接排母（机械尺寸 v9 轮已核对：塑高 5.7 mm/针长 3 mm，C55218877）",
+   "mpn": "PM2.54-1x7PZZ-H5.7",
+   "manufacturer": "SHOU HAN(首韩)",
+   "package": "插件,P=2.54mm",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "SHOU HAN PM2.54-1x7PZZ-H5.7 2.54mm Female Header Drawing",
+    "revision": "Rev 2020-03-10",
+    "date": "2020-03-10",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/connectors/PM2.54-1x7PZZ-H5.7_SHOUHAN_2020-03-10.pdf",
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20260709/3BCCA16B0FFAB2756098D8206278A35A.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=PM2.54-1x7PZZ-H5.7, LCSC=C55218877, Sheet=, Package=插件,P=2.54mm"
+  },
+  {
+   "reference": "J_XIAO_R",
+   "role": "XIAO 承接排母（同上）",
+   "mpn": "PM2.54-1x7PZZ-H5.7",
+   "manufacturer": "SHOU HAN(首韩)",
+   "package": "插件,P=2.54mm",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "SHOU HAN PM2.54-1x7PZZ-H5.7 2.54mm Female Header Drawing",
+    "revision": "Rev 2020-03-10",
+    "date": "2020-03-10",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/connectors/PM2.54-1x7PZZ-H5.7_SHOUHAN_2020-03-10.pdf",
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20260709/3BCCA16B0FFAB2756098D8206278A35A.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=PM2.54-1x7PZZ-H5.7, LCSC=C55218877, Sheet=, Package=插件,P=2.54mm"
+  },
+  {
+   "reference": "L1",
+   "role": "SGM62112功率电感(2.2µH屏蔽一体成型)",
+   "mpn": "MWSA0402S-2R2MT",
+   "manufacturer": "Sunlord(顺络)",
+   "package": "SMD,4.4x4.2mm",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "Sunlord MWSA0402S Series Molded Power Inductor Specification",
+    "revision": "MWSA0402S-2025",
+    "date": "2025-06-13",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/passives/MWSA0402S-2R2MT_Sunlord_C408335.pdf",
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20250613/CEE4AE5EC9F7EB97495A767C9ECB8960.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=MWSA0402S-2R2MT, LCSC=C408335, Sheet=, Package=SMD,4.4x4.2mm"
+  },
+  {
+   "reference": "NTC1",
+   "role": "MAX17260 板载高精度温度检测 NTC 热敏电阻（MAX_TH–GND，10 kΩ ±1% B25/85=3435 K ±1%）",
+   "mpn": "NTCG163JF103FT1S",
+   "manufacturer": "TDK",
+   "package": "0603",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "TDK NTCG163JF103FT1S Chip NTC Thermistor Datasheet",
+    "revision": "2019-07",
+    "date": "2019-07-23",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/passives/NTCG163JF103FT1S_TDK_C406719.pdf",
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20190723/C406719_56E4CA7886271F3E26D47484E1680181.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=NTCG163JF103FT1S, LCSC=C406719, Sheet=, Package=0603"
+  },
+  {
+   "reference": "Q1",
+   "role": "电池串联 P-FET 保护开关（20 V P-Channel NexFET）",
+   "mpn": "CSD25402Q3A",
+   "manufacturer": "TI(德州仪器)",
+   "package": "VSONP-8(3.3x3.3)",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "TI CSD25402Q3A -20V P-Channel NexFET Power MOSFET",
+    "revision": "SLPS454B",
+    "date": "2016-01-01",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/battery/CSD25402Q3A_TI.pdf",
+    "url": "https://www.ti.com/lit/ds/symlink/csd25402q3a.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=CSD25402Q3A, LCSC=C111356, Sheet=, Package=VSONP-8(3.3x3.3)"
+  },
+  {
+   "reference": "Q2",
+   "role": "电池/USB 双源切换高边 P-MOSFET（Drain 1–3=VBAT_FUSED, Gate 4=5V, Source 5–9=VSYS, R_DS(on)=7.7/8.9mΩ@-4.5V, 13.3/15.9mΩ@-2.5V, 74/300mΩ@-1.8V）",
+   "mpn": "CSD25402Q3A",
+   "manufacturer": "TI(德州仪器)",
+   "package": "VSONP-8(3.3x3.3)",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "TI CSD25402Q3A -20V P-Channel NexFET Power MOSFET",
+    "revision": "SLPS454B",
+    "date": "2016-01-01",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/battery/CSD25402Q3A_TI.pdf",
+    "url": "https://www.ti.com/lit/ds/symlink/csd25402q3a.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=CSD25402Q3A, LCSC=C111356, Sheet=, Package=VSONP-8(3.3x3.3)"
+  },
+  {
+   "reference": "Q3",
+   "role": "双向防反接辅助 N-MOS（BAT_POS_RAW 驱动栅极，正常通电拉低 Q1 栅极导通，反接/无电池严格关断 Q1）",
+   "mpn": "AO3400A",
+   "manufacturer": "AOS",
+   "package": "SOT-23",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "AOS AO3400A 30V N-Channel MOSFET",
+    "revision": "Rev 3.1",
+    "date": "2023-07-01",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/transistors/AO3400A_AOS.pdf",
+    "url": "https://www.aosmd.com/res/datasheets/AO3400A.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=AO3400A, LCSC=C20917, Sheet=, Package=SOT-23"
+  },
+  {
+   "reference": "R1",
+   "role": "I²C SDA 上拉电阻至 XIAO_3V3 (2.2 kΩ 0402)",
+   "mpn": "0402WGF2201TCE",
+   "manufacturer": "UNI-ROYAL(厚声)",
+   "package": "SMD",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "UNI-ROYAL Thick Film Chip Resistors Specification",
+    "revision": "V3 (2019-02-12)",
+    "date": "2019-02-12",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/passives/Uniroyal_Thick-Film-Chip-Resistors_V3_2019-02-12.pdf",
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=0402WGF2201TCE, LCSC=C25879, Sheet=, Package=SMD"
+  },
+  {
+   "reference": "R10",
+   "role": "双向防反接 Q3 栅极低功耗下拉电阻 (1 MΩ 0402)",
+   "mpn": "0402WGF1004TCE",
+   "manufacturer": "UNI-ROYAL(厚声)",
+   "package": "0402",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "UNI-ROYAL Thick Film Chip Resistors Specification",
+    "revision": "V3 (2019-02-12)",
+    "date": "2019-02-12",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/passives/Uniroyal_Thick-Film-Chip-Resistors_V3_2019-02-12.pdf",
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=0402WGF1004TCE, LCSC=C26083, Sheet=, Package=0402"
+  },
+  {
+   "reference": "R11",
+   "role": "Q1 栅极米勒软启限流电阻 10 kΩ（Q3_DRAIN–Q1_GATE）",
+   "mpn": "0402WGF1002TCE",
+   "manufacturer": "UNI-ROYAL(厚声)",
+   "package": "0402",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "UNI-ROYAL Thick Film Chip Resistors Specification",
+    "revision": "V3 (2019-02-12)",
+    "date": "2019-02-12",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/passives/Uniroyal_Thick-Film-Chip-Resistors_V3_2019-02-12.pdf",
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=0402WGF1002TCE, LCSC=C25744, Sheet=, Package=0402"
+  },
+  {
+   "reference": "R2",
+   "role": "I²C SCL 上拉电阻至 XIAO_3V3 (2.2 kΩ 0402)",
+   "mpn": "0402WGF2201TCE",
+   "manufacturer": "UNI-ROYAL(厚声)",
+   "package": "SMD",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "UNI-ROYAL Thick Film Chip Resistors Specification",
+    "revision": "V3 (2019-02-12)",
+    "date": "2019-02-12",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/passives/Uniroyal_Thick-Film-Chip-Resistors_V3_2019-02-12.pdf",
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=0402WGF2201TCE, LCSC=C25879, Sheet=, Package=SMD"
+  },
+  {
+   "reference": "R3",
+   "role": "DW_VDD 节点支路电阻（R3.2∈DW_VDD，与 U3.5/C3.1 同网）",
+   "mpn": "0402WGF4700TCE",
+   "manufacturer": "UNI-ROYAL(厚声)",
+   "package": "0402",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "UNI-ROYAL Thick Film Chip Resistors Specification",
+    "revision": "V3 (2019-02-12)",
+    "date": "2019-02-12",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/passives/Uniroyal_Thick-Film-Chip-Resistors_V3_2019-02-12.pdf",
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=0402WGF4700TCE, LCSC=C25117, Sheet=, Package=0402"
+  },
+  {
+   "reference": "R4",
+   "role": "DW_CSI 节点电阻（R4.1∈DW_CSI，与 U3.2/VM 同网）",
+   "mpn": "0603WAF2001T5E",
+   "manufacturer": "UNI-ROYAL(厚声)",
+   "package": "0603",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "UNI-ROYAL Thick Film Chip Resistors Specification",
+    "revision": "V3 (2019-02-12)",
+    "date": "2019-02-12",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/passives/Uniroyal_Thick-Film-Chip-Resistors_V3_2019-02-12.pdf",
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=0603WAF2001T5E, LCSC=C22975, Sheet=, Package=0603"
+  },
+  {
+   "reference": "R5",
+   "role": "Q1 栅源上拉关断电阻 100 kΩ（VBAT_CELL–Q1_GATE）",
+   "mpn": "0402WGF1003TCE",
+   "manufacturer": "UNI-ROYAL(厚声)",
+   "package": "0402",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "UNI-ROYAL Thick Film Chip Resistors Specification",
+    "revision": "V3 (2019-02-12)",
+    "date": "2019-02-12",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/passives/Uniroyal_Thick-Film-Chip-Resistors_V3_2019-02-12.pdf",
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=0402WGF1003TCE, LCSC=C25741, Sheet=, Package=0402"
+  },
+  {
+   "reference": "R6",
+   "role": "XIAO_3V3至U6 EN同步使能限流电阻(10kΩ)",
+   "mpn": "0402WGF1002TCE",
+   "manufacturer": "UNI-ROYAL(厚声)",
+   "package": "0402",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "UNI-ROYAL Thick Film Chip Resistors Specification",
+    "revision": "V3 (2019-02-12)",
+    "date": "2019-02-12",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/passives/Uniroyal_Thick-Film-Chip-Resistors_V3_2019-02-12.pdf",
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=0402WGF1002TCE, LCSC=C25744, Sheet=, Package=0402"
+  },
+  {
+   "reference": "R7",
+   "role": "U6 EN下拉电阻(100kΩ，断电可靠关断)",
+   "mpn": "0402WGF1003TCE",
+   "manufacturer": "UNI-ROYAL(厚声)",
+   "package": "0402",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "UNI-ROYAL Thick Film Chip Resistors Specification",
+    "revision": "V3 (2019-02-12)",
+    "date": "2019-02-12",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/passives/Uniroyal_Thick-Film-Chip-Resistors_V3_2019-02-12.pdf",
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=0402WGF1003TCE, LCSC=C25741, Sheet=, Package=0402"
+  },
+  {
+   "reference": "R8",
+   "role": "U6 MODE/SYNC 下拉电阻至 GND（10 kΩ，启用 Auto PFM/PWM 轻载省电模式 I_Q=35 µA typ）",
+   "mpn": "0402WGF1002TCE",
+   "manufacturer": "UNI-ROYAL(厚声)",
+   "package": "0402",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "UNI-ROYAL Thick Film Chip Resistors Specification",
+    "revision": "V3 (2019-02-12)",
+    "date": "2019-02-12",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/passives/Uniroyal_Thick-Film-Chip-Resistors_V3_2019-02-12.pdf",
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=0402WGF1002TCE, LCSC=C25744, Sheet=, Package=0402"
+  },
+  {
+   "reference": "R9",
+   "role": "5V 轨下拉与 Q2 栅极防高温漏电电阻 (2.2 kΩ 0402)",
+   "mpn": "0402WGF2201TCE",
+   "manufacturer": "UNI-ROYAL(厚声)",
+   "package": "0402",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "UNI-ROYAL Thick Film Chip Resistors Specification",
+    "revision": "V3 (2019-02-12)",
+    "date": "2019-02-12",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/passives/Uniroyal_Thick-Film-Chip-Resistors_V3_2019-02-12.pdf",
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=0402WGF2201TCE, LCSC=C25879, Sheet=, Package=0402"
+  },
+  {
+   "reference": "RSENSE",
+   "role": "MAX17260 高边电流采样电阻（串于 VBAT_CELL–VBAT_RAW）",
+   "mpn": "MS061WF100MT5E",
+   "manufacturer": "UNI-ROYAL(厚声)",
+   "package": "1206",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "UNI-ROYAL Metal Strip Current Sensing Chip Resistors MS Series",
+    "revision": "JLC-01-016 Ed.1",
+    "date": "2017-07-03",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/passives/MS061WF100MT5E_Uniroyal_MS-Series_JLC-01-016_2017-07-03.pdf",
+    "url": "https://xonstorage.z8.web.core.windows.net/pdf/uniroyal_ms061wf100mt5e_apr22_xonlink.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=MS061WF100MT5E, LCSC=C270826, Sheet=, Package=1206"
+  },
+  {
+   "reference": "TP_BAT",
+   "role": "BAT+/VBAT_FUSED 顶针",
+   "mpn": "YZ160415119P-01",
+   "manufacturer": "Xinyangze(鑫扬泽)",
+   "package": "-",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "Xinyangze YZ160415119P-01 10.0mm Through-Hole Spring Pogo Pin",
+    "revision": "Ver A0",
+    "date": "2023-09-02",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/connectors/YZ160415119P-01_Xinyangze_VerA0_2023-09-02.pdf",
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20240327/4F4BD7A3DC550D375D0C68665BFE8C00.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=YZ160415119P-01, LCSC=C22368211, Sheet=, Package=-"
+  },
+  {
+   "reference": "TP_DM",
+   "role": "USB D− 顶针",
+   "mpn": "YZ160415119P-01",
+   "manufacturer": "Xinyangze(鑫扬泽)",
+   "package": "-",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "Xinyangze YZ160415119P-01 10.0mm Through-Hole Spring Pogo Pin",
+    "revision": "Ver A0",
+    "date": "2023-09-02",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/connectors/YZ160415119P-01_Xinyangze_VerA0_2023-09-02.pdf",
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20240327/4F4BD7A3DC550D375D0C68665BFE8C00.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=YZ160415119P-01, LCSC=C22368211, Sheet=, Package=-"
+  },
+  {
+   "reference": "TP_DP",
+   "role": "USB D+ 顶针",
+   "mpn": "YZ160415119P-01",
+   "manufacturer": "Xinyangze(鑫扬泽)",
+   "package": "-",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "Xinyangze YZ160415119P-01 10.0mm Through-Hole Spring Pogo Pin",
+    "revision": "Ver A0",
+    "date": "2023-09-02",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/connectors/YZ160415119P-01_Xinyangze_VerA0_2023-09-02.pdf",
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20240327/4F4BD7A3DC550D375D0C68665BFE8C00.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=YZ160415119P-01, LCSC=C22368211, Sheet=, Package=-"
+  },
+  {
+   "reference": "TP_EN",
+   "role": "EN 顶针",
+   "mpn": "YZ160415119P-01",
+   "manufacturer": "Xinyangze(鑫扬泽)",
+   "package": "-",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "Xinyangze YZ160415119P-01 10.0mm Through-Hole Spring Pogo Pin",
+    "revision": "Ver A0",
+    "date": "2023-09-02",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/connectors/YZ160415119P-01_Xinyangze_VerA0_2023-09-02.pdf",
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20240327/4F4BD7A3DC550D375D0C68665BFE8C00.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=YZ160415119P-01, LCSC=C22368211, Sheet=, Package=-"
+  },
+  {
+   "reference": "TP_GND1",
+   "role": "GND 顶针",
+   "mpn": "YZ160415119P-01",
+   "manufacturer": "Xinyangze(鑫扬泽)",
+   "package": "-",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "Xinyangze YZ160415119P-01 10.0mm Through-Hole Spring Pogo Pin",
+    "revision": "Ver A0",
+    "date": "2023-09-02",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/connectors/YZ160415119P-01_Xinyangze_VerA0_2023-09-02.pdf",
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20240327/4F4BD7A3DC550D375D0C68665BFE8C00.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=YZ160415119P-01, LCSC=C22368211, Sheet=, Package=-"
+  },
+  {
+   "reference": "TP_GND2",
+   "role": "GND 顶针",
+   "mpn": "YZ160415119P-01",
+   "manufacturer": "Xinyangze(鑫扬泽)",
+   "package": "-",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "Xinyangze YZ160415119P-01 10.0mm Through-Hole Spring Pogo Pin",
+    "revision": "Ver A0",
+    "date": "2023-09-02",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/connectors/YZ160415119P-01_Xinyangze_VerA0_2023-09-02.pdf",
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20240327/4F4BD7A3DC550D375D0C68665BFE8C00.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=YZ160415119P-01, LCSC=C22368211, Sheet=, Package=-"
+  },
+  {
+   "reference": "TP_TCK",
+   "role": "TCK 顶针",
+   "mpn": "YZ160415119P-01",
+   "manufacturer": "Xinyangze(鑫扬泽)",
+   "package": "-",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "Xinyangze YZ160415119P-01 10.0mm Through-Hole Spring Pogo Pin",
+    "revision": "Ver A0",
+    "date": "2023-09-02",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/connectors/YZ160415119P-01_Xinyangze_VerA0_2023-09-02.pdf",
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20240327/4F4BD7A3DC550D375D0C68665BFE8C00.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=YZ160415119P-01, LCSC=C22368211, Sheet=, Package=-"
+  },
+  {
+   "reference": "TP_TDI",
+   "role": "TDI 顶针",
+   "mpn": "YZ160415119P-01",
+   "manufacturer": "Xinyangze(鑫扬泽)",
+   "package": "-",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "Xinyangze YZ160415119P-01 10.0mm Through-Hole Spring Pogo Pin",
+    "revision": "Ver A0",
+    "date": "2023-09-02",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/connectors/YZ160415119P-01_Xinyangze_VerA0_2023-09-02.pdf",
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20240327/4F4BD7A3DC550D375D0C68665BFE8C00.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=YZ160415119P-01, LCSC=C22368211, Sheet=, Package=-"
+  },
+  {
+   "reference": "TP_TDO",
+   "role": "TDO 顶针",
+   "mpn": "YZ160415119P-01",
+   "manufacturer": "Xinyangze(鑫扬泽)",
+   "package": "-",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "Xinyangze YZ160415119P-01 10.0mm Through-Hole Spring Pogo Pin",
+    "revision": "Ver A0",
+    "date": "2023-09-02",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/connectors/YZ160415119P-01_Xinyangze_VerA0_2023-09-02.pdf",
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20240327/4F4BD7A3DC550D375D0C68665BFE8C00.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=YZ160415119P-01, LCSC=C22368211, Sheet=, Package=-"
+  },
+  {
+   "reference": "TP_TMS",
+   "role": "TMS 顶针",
+   "mpn": "YZ160415119P-01",
+   "manufacturer": "Xinyangze(鑫扬泽)",
+   "package": "-",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "Xinyangze YZ160415119P-01 10.0mm Through-Hole Spring Pogo Pin",
+    "revision": "Ver A0",
+    "date": "2023-09-02",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/connectors/YZ160415119P-01_Xinyangze_VerA0_2023-09-02.pdf",
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20240327/4F4BD7A3DC550D375D0C68665BFE8C00.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=YZ160415119P-01, LCSC=C22368211, Sheet=, Package=-"
+  },
+  {
+   "reference": "U2",
+   "role": "单节电池高边库伦计（ModelGauge m5 EZ，7 位 I²C 地址 0x36 [8 位 0x6C/0x6D]，BATT/CSN 与 C1 接 VBAT_CELL，CSPH 接 VBAT_RAW，顶层 0 过孔 Kelvin）",
+   "mpn": "MAX17260SETD+",
+   "manufacturer": "ADI(亚德诺)/MAXIM(美信)",
+   "package": "TDFN-14-EP(3x3)",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "ADI MAX17260 Single-Cell Fuel Gauge with ModelGauge m5 EZ",
+    "revision": "19-100249 Rev 2",
+    "date": "2024-07-01",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/analog/MAX17260SETD_ADI_19-100249_Rev2_2024-07.pdf",
+    "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/MAX17260.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=MAX17260SETD+, LCSC=C350946, Sheet=, Package=TDFN-14-EP(3x3)"
+  },
+  {
+   "reference": "U3",
+   "role": "ABLIC 1S 锂电保护 IC（Vcu=4.275V / Vdl=2.500V / Vhd=0.40V / Viov1=0.150V，脚 4 DP 显式 NC）",
+   "mpn": "S-8261ABRMD-G3RT2U",
+   "manufacturer": "ABLIC(艾普凌科)",
+   "package": "SOT-23-6",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "ABLIC S-8261A Series 1-Cell Li-Ion Battery Protection IC",
+    "revision": "Rev. 5.5_00",
+    "date": "2023-05-01",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/battery/S-8261A_ABLIC.pdf",
+    "url": "https://www.ablic.com/en/doc/datasheet/battery_protection/S8261_E.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=S-8261ABRMD-G3RT2U, LCSC=C7355386, Sheet=, Package=SOT-23-6"
+  },
+  {
+   "reference": "U4",
+   "role": "低边电池保护共漏双 N-MOSFET（SOT-23-6，无内置串联栅阻）",
+   "mpn": "FS8205A",
+   "manufacturer": "TECH PUBLIC(台舟)",
+   "package": "SOT-23-6",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "TECH PUBLIC FS8205A Dual N-Channel Enhancement Mode MOSFET",
+    "revision": "LCSC-2981993",
+    "date": "2021-08-10",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/battery/FS8205A_TECHPUBLIC_LCSC2981993_scan.pdf",
+    "url": "https://atta.szlcsc.com/upload/public/pdf/source/20210810/F53B6D4E8755A1F8E11BAF814CE98E6A.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=FS8205A, LCSC=C2830320, Sheet=, Package=SOT-23-6"
+  },
+  {
+   "reference": "U5",
+   "role": "板载 I²C 温度传感器（V+=ADD0=XIAO_3V3，7 位地址 0x49，释放 0x48 供外接 ADS1115，TI DRL0006A 原厂焊盘）",
+   "mpn": "TMP102AIDRLR",
+   "manufacturer": "TI(德州仪器)",
+   "package": "SOT-563",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "TI TMP102 Low-Power Digital Temperature Sensor (DRL0006A)",
+    "revision": "SBOS397I",
+    "date": "2024-06-01",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/analog/TMP102_TI.pdf",
+    "url": "https://www.ti.com/lit/ds/symlink/tmp102.pdf"
+   },
+   "notes": "Live EDA v14.1: MPN=TMP102AIDRLR, LCSC=C99269, Sheet=, Package=SOT-563"
+  },
+  {
+   "reference": "U6",
+   "role": "底板独立3.3V低纹波同步降升压IC",
+   "mpn": "SGM62112-3.3YTD10G/TR",
+   "manufacturer": "SGMICRO(圣邦微)",
+   "package": "TDFN-10L(3x3)",
+   "status": "CONFIRMED",
+   "datasheet": {
+    "kind": "datasheet",
+    "title": "SGMICRO SGM62112 1.8A Buck-Boost Converter",
+    "revision": "Rev. A.2",
+    "date": "2023-09-01",
+    "locator": "hardware/XIAO-UNIVERSAL-BASE/sources/power/SGM62112-3.3_SGMICRO_C5152032.pdf",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/b153b29704b9646068f76cf7c93d8c95.pdf?productCode=C5152032"
+   },
+   "notes": "Live EDA v14.1: MPN=SGM62112-3.3YTD10G/TR, LCSC=C5152032, Sheet=, Package=TDFN-10L(3x3)"
+  }
+ ]
+}

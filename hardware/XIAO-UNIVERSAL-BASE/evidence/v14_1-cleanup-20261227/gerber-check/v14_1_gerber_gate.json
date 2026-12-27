@@ -1,0 +1,58 @@
+{
+  "board_source": "XIAO 通用扩展底板 v14.eprj3",
+  "gerber_source": "gerber.zip",
+  "strict_dfm": true,
+  "passed": true,
+  "checks": {
+    "board_outline": {
+      "passed": true,
+      "board_mm": [
+        58.0001,
+        47.5
+      ],
+      "gerber_gko_mm": [
+        58.0,
+        47.5
+      ]
+    },
+    "via_drills": {
+      "passed": true,
+      "board_via_count": 177,
+      "gerber_via_drl_hits": 177,
+      "gerber_via_tools_mm": {
+        "0.3mm": 177
+      }
+    },
+    "components": {
+      "passed": true,
+      "board_component_count": 64,
+      "flying_probe_component_count": 64,
+      "missing_in_gerber": [],
+      "ignored_standalone_pads": [],
+      "identity_verified": true
+    },
+    "cam_dfm": {
+      "available": true,
+      "engine": "shapely",
+      "passed": true,
+      "tht_paste_hit_count": 0,
+      "tht_paste_hits": [],
+      "ep_solid_paste_warning_count": 0,
+      "ep_solid_paste_warnings": [],
+      "via_drill_in_solder_mask_count": 0,
+      "via_drill_in_solder_mask": [],
+      "text_on_solder_mask_count": 0,
+      "text_on_solder_mask_hits": [],
+      "silkscreen_on_solder_mask": {
+        "gto_on_gts_area_mm2": 0.084,
+        "gbo_on_gbs_area_mm2": 0.0
+      }
+    },
+    "copper_layer_files": [
+      "Gerber_BottomLayer.GBL",
+      "Gerber_InnerLayer1.G1",
+      "Gerber_InnerLayer2.G2",
+      "Gerber_TopLayer.GTL"
+    ]
+  }
+}

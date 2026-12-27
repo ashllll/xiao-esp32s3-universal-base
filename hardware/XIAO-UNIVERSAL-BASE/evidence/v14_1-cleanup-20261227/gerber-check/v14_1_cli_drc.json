@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "session_id": "ef3c4fa6-8e1e-4d2c-85b9-f9eedad8f48a",
+  "result": {
+    "returncode": 0,
+    "ok": true,
+    "stdout": "{\"ok\":true,\"value\":{\"projectUuid\":\"dc31047f232c4c347e6cc344030eed8fee9750dd5cc28e559601758d8eff0cc5\",\"pcbUuid\":\"ac0534c5212cbd4a\",\"tabId\":\"ac0534c5212cbd4a@dc31047f232c4c347e6cc344030eed8fee9750dd5cc28e559601758d8eff0cc5\",\"repourOk\":6,\"repourErr\":null,\"ratlineTotal\":0,\"detailCount\":0,\"passed\":true,\"detail\":null},\"logs\":[],\"durationMs\":16217}",
+    "stderr": "",
+    "json": {
+      "ok": true,
+      "value": {
+        "projectUuid": "dc31047f232c4c347e6cc344030eed8fee9750dd5cc28e559601758d8eff0cc5",
+        "pcbUuid": "ac0534c5212cbd4a",
+        "tabId": "ac0534c5212cbd4a@dc31047f232c4c347e6cc344030eed8fee9750dd5cc28e559601758d8eff0cc5",
+        "repourOk": 6,
+        "repourErr": null,
+        "ratlineTotal": 0,
+        "detailCount": 0,
+        "passed": true,
+        "detail": null
+      },
+      "logs": [],
+      "durationMs": 16217
+    }
+  },
+  "transport_ok": true,
+  "verified": true
+}

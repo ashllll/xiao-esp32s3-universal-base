@@ -1,186 +1,48 @@
-# XIAO ESP32 PlatformIO + ESP-IDF 工程
+# XIAO ESP32-S3 通用扩展底座
 
-[![Firmware](https://github.com/ashllll/xiao-esp32-platformio-idf/actions/workflows/firmware.yml/badge.svg)](https://github.com/ashllll/xiao-esp32-platformio-idf/actions/workflows/firmware.yml)
-[![Documentation](https://github.com/ashllll/xiao-esp32-platformio-idf/actions/workflows/docs.yml/badge.svg)](https://github.com/ashllll/xiao-esp32-platformio-idf/actions/workflows/docs.yml)
+[![Documentation](https://github.com/ashllll/xiao-esp32s3-universal-base/actions/workflows/docs.yml/badge.svg)](https://github.com/ashllll/xiao-esp32s3-universal-base/actions/workflows/docs.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-面向 Seeed Studio XIAO ESP32C3、ESP32S3 和 ESP32C6 的可复用项目基线。它把固件、板级引脚、外围设备资料、构建验证和可发布文档放在同一个仓库中，适合从小型原型持续演进为可复现、可维护的嵌入式项目。
+面向 **Seeed XIAO ESP32-S3** 的 2.54 mm 排母通用扩展底座硬件仓库：保存嘉立创 EDA 专业版工程（`.eprj3` / `.epro2`）、对称四层 PCB 制造文件（含纯贴片 `CPL_SMT_ONLY`）、24 份本地 `%PDF-` 原厂数据手册、设计输入契约与零信任验证证据。旧版实验固件已清理移出本仓库。
 
-- PlatformIO 管理 ESP-IDF、工具链、依赖、编译和烧录。
-- MkDocs Material 管理硬件、固件、引脚及外围设备文档。
-- GitHub Actions 验证全部板卡环境并构建文档站。
-- 自动验收脚本验证真机启动，标准交付包携带版本、SHA-256 和烧录参数。
+> [!WARNING]
+> **仅适配 Seeed XIAO ESP32-S3**：板载 10 颗底部通孔弹簧顶针按 XIAO ESP32-S3 官方底面测试焊盘精确排布（实测偏差 `≤0.001 mm`），**不兼容 XIAO ESP32-C3 / C6**。
+
+## 当前版本：v14.1（64 器件双页 A4 原理图 · 58.0 × 47.5 mm 对称四层 PCB）
+
+- **原理图（双页 A4：`1_PWR` + `2_MCU`）**：**64 器件 / 30 唯一 MPN / 42 条显式命名网络（0 条 `$2N*` 自动网名） / 208 引脚（202 连接 + 6 显式 NC）**；无头冷重开原生 ERC=`[]`、`check_sch_rules.py` **0 ERROR / 0 WARN**、全图元 **7 类几何重叠全 0**。
+- **对称四层 PCB（58.0 × 47.5 mm，R2.54 圆角，`JLC04161H-7628` 标准 1.6 mm 叠层）**：`Top (L1) / GND_L2 (2435.1 mm² 完整地平面) / PWR_L3 (2353.3 mm² EXT_3V3 + 5V/VBAT_FUSED 主干) / Bottom (L4 单面零贴片)`；顶部中央留出 **26.84 mm 无遮挡 USB-C 插拔净空走廊**；XIAO 陶瓷天线正下方 `[25.0..32.8, 13.5..19.2] mm` 四层全挖空（`0.000000 mm²`）。
+- **冷重开与零信任 Gerber CAM 实测**：`cli_bridge.py --drc` `passed: true`（`repourOk: 6, ratlineTotal: 0, detailCount: 0`）；`gerber_gate.py --strict-dfm` `passed: true`（`177/177` 颗 `Ø0.30/0.60 mm` 过孔、`72/72` 通孔与顶针 0 锡膏、4 颗大散热焊盘 `2×2` 田字钢网开窗 `50.2%–56.1%`、`text_on_solder_mask = 0`、64/64 器件 3D STEP 齐全）；四层最小铜距 `0.1302–0.1500 mm`，细间距最小阻焊桥 `0.1000 mm`（**打样必选绿色阻焊 Green Solder Mask**）。
+- **原厂手册与 PCBA 防呆**：24 份 `%PDF-` + SHA-256 校验原厂手册 **100% 覆盖 30/30 唯一 BOM 料号（64/64 器件）**；配套导出 **`XIAO_UNIVERSAL_BASE_CPL_SMT_ONLY.{xlsx,csv}`（42 行纯贴片清单）**，预剔除耐温仅 `200 °C` 的 `J_XIAO_L/R`（`PM2.54-1x7PZZ-H5.7`）与 10 颗 `TP_*` 后焊顶针。
+
+## 板卡核心特性
+
+- **主控承接与后焊工艺**：2×1×7P `H5.7` 矮排母（`PM2.54-1x7PZZ-H5.7`）+ 10 颗 `Ø0.90 mm` 通孔弹簧顶针（`YZ160415119P-01`，自由高 10.0 mm / 推荐工作高 8.5 mm / 最小 7.6 mm），须在单面 SMT 回流焊后后焊装配，并配合塑胶座在 XIAO PCB 下方（2.5 mm）的标配公排针（落座 8.2–9.3 mm）。
+- **扩展与调试接口**：
+  - 4 路并联 I²C（`J_I2C1–J_I2C4`，引脚顺序 **`GND / 3V3 / SDA / SCL`**，兼容 Qwiic/STEMMA 顺序，**严禁直插反序 Grove 线缆**）；
+  - 1 路 SPI（`J_SPI`）、1 路 UART（`J_UART`）、6P 模拟/GPIO（`J_ANALOG`，`FB1 BLM18PG600SN1D + C13` 滤波 `ANA_3V3`；`GPIO4/D3` 与 `J_SPI.6` 共用）；
+  - 4P 电源排针（`J_POWER`，**`Pin 1 (5V)` 仅输出、严禁外部反灌**）；
+  - 2×6P 调试排针（`J_DEBUG_A` JTAG/EN、`J_DEBUG_B` USB Full-Speed D+/D− 配独立无电源轨 ESD `D3 TPD2E2U06QDBZRQ1`）。
+- **电池保护、双源切换与传感**：
+  - **双向防反接**：`J_BAT`（PH2.0 2P，插电前必核红黑极性与 `1+ 2-` 丝印）→ `Q1 (TI CSD25402Q3A)` + `Q3 (AO3400A)` + `R5 (100 kΩ) / R10 (1 MΩ) / R11 (10 kΩ)`；过放锁定时静态耗电 `~25.2 µA`（1 个月内补电，勿长期带空电芯存放）。
+  - **锂电保护与限流**：`U3 (S-8261ABRMD-G3RT2U: Vcu=4.275 V, Vdl=2.500 V, Viov1=0.150 V)` + `U4 (FS8205A)` + `D1 (ESD4V5D3BA, ±4.5 V TVS，仅限 1S ≤4.35 V 电芯)` + `F1 (SMD1206P200TF 2.0 A / 6 VDC PTC)`。
+  - **双源理想路径与独立 `EXT_3V3`**：`D2 (SS34)` + **`Q2 (TI CSD25402Q3A)`** + `R9 (2.2 kΩ)` 合成 `VSYS`（满载电池工作区间 `VBAT ≥ 3.0 V`）→ **`U6 (SGM62112-3.3, R8→GND Auto PFM/PWM, 待机 I_Q=35 µA typ)`** 输出独立 `EXT_3V3`（电池模式连续输出 `≤0.80 A`，高温按 `F1` 降额至 `0.70/0.60/0.40 A @60/70/85 °C`；USB 5 V 模式最高 `1.20 A`）。
+  - **高边库伦计与双温感**：`U2 (MAX17260SETD+, 0x36)` + `RSENSE (10 mΩ 1% 1 W)` + **`NTC1 (TDK NTCG163JF103FT1S, 10 kΩ ±1% B25/85=3435 K)`**（显式网络 `MAX_TH / MAX_REG`）；**`U5 (TMP102AIDRLR)` 供电与 `ADD0` 统一接 `XIAO_3V3`，7 位地址 `0x49`**（释放 `0x48` 供外接 `ADS1115`）。
+
+## 目录导航
+
+| 路径 | 内容 |
+|---|---|
+| [hardware/XIAO-UNIVERSAL-BASE/README.md](hardware/XIAO-UNIVERSAL-BASE/README.md) | v14.1 硬件总览、BOM 摘要与首板下单/测试清单 |
+| [hardware/XIAO-UNIVERSAL-BASE/project/](hardware/XIAO-UNIVERSAL-BASE/project/) | v14.1 可编辑 `.eprj3` 工程、`XIAO_UNIVERSAL_BASE_V14_1.epro2` 与 `sha256.txt` |
+| [hardware/XIAO-UNIVERSAL-BASE/manufacturing/](hardware/XIAO-UNIVERSAL-BASE/manufacturing/) | Gerber、BOM、全量 CPL、**纯贴片 `CPL_SMT_ONLY`**、Netlist、PCB PDF、3D STEP 与 `sha256.txt` |
+| [hardware/XIAO-UNIVERSAL-BASE/docs/](hardware/XIAO-UNIVERSAL-BASE/docs/) | 设计规范（`design-specification.md`）、原理图约束与验证证据（`verification.md`） |
+| [hardware/XIAO-UNIVERSAL-BASE/design/](hardware/XIAO-UNIVERSAL-BASE/design/) | `v14.1-pin-net-contract.json` 与 `design-inputs-v14.1-20261227.json` |
+| [hardware/XIAO-UNIVERSAL-BASE/sources/](hardware/XIAO-UNIVERSAL-BASE/sources/) | 24 份原厂 PDF 数据手册与 `datasheets-manifest.json` |
+| `hardware/XIAO_UNIVERSAL_BASE_V14_1.zip` | v14.1 完整发布归档包 |
+| [CHANGELOG.md](CHANGELOG.md) | 完整版本迭代与变更记录 |
+
+## 验证边界
 
 > [!IMPORTANT]
-> 本仓库区分“编译通过”“真机通过”和“传感器指标有效”。构建成功不代表硬件已经验证；TVOC 算法推算出的 eCO₂ 也不等于直接测量的 CO₂。
-
-在线手册：[ashllll.github.io/xiao-esp32-platformio-idf](https://ashllll.github.io/xiao-esp32-platformio-idf/)
-
-可选的完整本地资料库由 `XIAO_ESP32_REFERENCE_ROOT` 指定，未设置时默认为 `~/ESP32_资料整理`；本地资料库不存在时不影响固件或文档构建。工程文档的“资料索引”页记录了经过核对的官方入口和本地资料用法。
-
-## 当前能力
-
-| 范围 | 已提供内容 |
-|---|---|
-| 板卡 | XIAO ESP32C3、ESP32S3、ESP32C6 的独立 PlatformIO 环境和统一 D0–D10 符号 |
-| 固件 | ESP-IDF 6.0.1、启动时芯片/Flash/PSRAM 自检、USB 日志和 LED 心跳 |
-| 外设 | I²C、SPI、UART、GPIO、ADC、PWM，以及 ADS1115 和空气/环境传感器接入指南 |
-| 文档 | MkDocs Material 站点、官方资料索引、外设页模板和严格链接/导航检查 |
-| 交付 | 三板 CI 构建、可追溯 manifest、SHA-256 校验和、完整 Flash 参数 |
-| 验收 | 串口 READY/heartbeat 协议；可只读验证，也可在显式授权后烧录验证 |
-
-### 环境传感器与显示模块
-
-| 器件/模块 | 实际能力 | 使用边界 |
-|---|---|---|
-| DFRobot Fermion ENS160（SEN0515） | AQI、TVOC、基于气体响应推算的 eCO₂ | eCO₂ 不是 NDIR/光声方式直接测量的 CO₂；要处理预热、首次启动和有效性状态 |
-| Sensirion SGP41 / 通用 GY-SGP41 | 原始 VOC、NOx 信号；配合 Gas Index Algorithm 生成 VOC/NOx Index | 不输出 TVOC ppm、eCO₂ 或 CO₂；通用模块的稳压和电平转换能力必须按实物核对 |
-| Sensirion SHT40 / Qwiic 模块 | 温度、相对湿度，可为气体传感器提供环境补偿 | 常见地址为 `0x44`，但具体后缀可能使用 `0x45`/`0x46`；Qwiic 总线按 3.3 V 使用 |
-| 0.96 寸 128×64 I²C OLED | 单色图形显示 | 商品名不能确定 SSD1306/SH1106；先识别控制器、地址和模块电路 |
-| TI OPT101 / 优信电子模块 | 模拟光功率信号 | 未经光谱与参考仪器标定不能直接称为 lux；输出必须符合 XIAO ADC 范围 |
-
-详细接线、寄存器流程、预热条件和一手来源见[外围设备手册](https://ashllll.github.io/xiao-esp32-platformio-idf/peripherals/)。这些器件用于环境趋势与空气质量评估，不能替代生命安全、消防、燃气泄漏或合规 CO₂ 报警设备。
-
-## 板卡支持矩阵
-
-| 环境 | 板卡 | Flash/PSRAM | 当前证据 |
-|---|---|---|---|
-| `xiao_esp32c3` | Seeed XIAO ESP32C3 | 4 MB / 无板载 PSRAM | 构建与交付包通过；真机未记录 |
-| `xiao_esp32s3` | Seeed XIAO ESP32S3 | 8 MB / Octal PSRAM | 构建与交付包通过；有历史只读证据，当前设备待重验 |
-| `xiao_esp32c6` | Seeed XIAO ESP32C6 | 4 MB / 无板载 PSRAM | 构建与交付包通过；真机未记录 |
-
-构建成功只证明工具链、API 和配置能够生成固件，不等同于真实硬件通过。S3 曾有未绑定 Git 提交的只读验收记录，但本轮连接设备运行的是其他项目固件，不能作为本工程当前真机证据；准确边界见[真机验证矩阵](docs/hardware/validation.md)。
-
-## 环境要求
-
-- macOS 或 Linux；本项目在 Apple Silicon `darwin_arm64` 上验证。
-- Python 3、Git，以及可创建虚拟环境的 Python 安装。
-- 固定依赖：PlatformIO Core 6.1.19、Espressif32 Platform 7.0.1、ESP-IDF 6.0.1、MkDocs 1.6.1、Material 9.7.7。
-
-## 快速开始
-
-克隆并安装固定版本的开发依赖：
-
-```bash
-git clone https://github.com/ashllll/xiao-esp32-platformio-idf.git
-cd xiao-esp32-platformio-idf
-python3 -m venv .venv
-source .venv/bin/activate
-python3 -m pip install -r requirements-dev.txt -r requirements-docs.txt
-```
-
-选择与手上开发板一致的环境进行构建：
-
-```bash
-pio run -e xiao_esp32c3
-```
-
-把环境名替换为实际板卡。构建不会写入开发板。只有在明确需要覆盖目标设备固件时，才运行：
-
-```bash
-pio run -e xiao_esp32c3 -t upload
-pio device monitor -b 115200
-```
-
-串口出现下面的稳定标志后，说明固件已确认芯片系列与 Flash 容量符合所选配置；S3 还会确认 8 MB Octal PSRAM 已初始化：
-
-```text
-XIAO_RUNTIME_READY version=1 board=Seeed Studio XIAO ESP32C3
-heartbeat count=1 uptime_ms=...
-```
-
-如果自检不通过，组件会输出实际值和期望值并中止，不会用错误硬件配置继续运行。该检查验证芯片和内存基线，不用于鉴别板卡厂商或具体扩展板变体。
-
-自动验收当前固件，或显式授权烧录后验收：
-
-```bash
-python3 scripts/verify_hardware.py --environment xiao_esp32s3 --port auto
-python3 scripts/verify_hardware.py --environment xiao_esp32s3 --port auto --flash --json-output
-```
-
-脚本在出现多个 Espressif 串口时拒绝猜测。D6/D7 留给业务 UART；应用日志通过 USB Serial/JTAG 输出，ROM 启动阶段仍可能短暂使用 UART0。
-
-启动本地文档站：
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements-docs.txt
-mkdocs serve
-```
-
-完整手册从 [`docs/index.md`](docs/index.md) 开始，涵盖环境搭建、板型/引脚、电气安全、固件配置和发布、总线与外围设备、无线连接、调试及资料维护。新增模块时复制 [`docs/peripherals/_template.md`](docs/peripherals/_template.md)，不要只把数据手册散放在仓库里。
-
-默认环境在 `platformio.ini` 的 `default_envs` 中修改。
-
-## 工程结构
-
-```text
-.
-├── components/xiao_board/   # 板级自检、LED 心跳和统一板卡信息
-├── include/xiao_pins.h      # XIAO D0–D10 到各板 GPIO 的符号映射
-├── src/main.c               # 最小应用入口
-├── docs/                    # MkDocs 手册、外设指南和来源核对记录
-├── scripts/                 # 文档检查、真机验收和固件打包
-├── tests/                   # 主机端回归测试
-└── platformio.ini           # C3/S3/C6 构建环境
-```
-
-新增原生 ESP-IDF 外设驱动放入 `components/<device>/`。业务代码使用 `XIAO_I2C_SDA`、`XIAO_I2C_SCL` 等板级符号，不写死某一型号的裸 GPIO。
-
-## 推荐工作流
-
-1. 选定板型，在对应环境完成无硬件构建。
-2. 按丝印 D0–D10 设计接线，并核对电压、上拉、电流峰值和引脚冲突。
-3. 从外设模板创建资料页，优先引用芯片原厂数据表、模块厂商原理图和 ESP-IDF 官方 API。
-4. 将驱动实现为独立 ESP-IDF 组件，先做设备 ID、地址探测和错误路径验证。
-5. 运行三板构建、单元测试和严格文档构建。
-6. 在明确设备和端口后进行真机验收；发布时生成带来源提交和校验值的固件包。
-
-只使用某一块板开发时，也建议保留三环境构建：它能尽早发现裸 GPIO、芯片专属 API 或内存配置意外泄漏到共享代码的问题。
-
-版本与变更记录见 `CHANGELOG.md`；许可证为 Apache-2.0（`LICENSE`）。
-
-当前源码版本为 0.3.0，但仓库尚未创建对应 Git tag 或 GitHub Release。Actions artifact 适合构建验证，不是长期发布渠道；正式交付应按[固件发布](docs/firmware/release.md)创建不可变版本和完整三板交付包。
-
-## 验证
-
-```bash
-python3 scripts/validate_docs.py
-pio run -e xiao_esp32c3
-pio run -e xiao_esp32s3
-pio run -e xiao_esp32c6
-.venv/bin/mkdocs build --strict
-python3 -m unittest discover -s tests -v
-```
-
-也可以一次运行项目级完整检查：
-
-```bash
-python3 ~/.agents/skills/manage-xiao-esp32-projects/scripts/validate_project.py . --build --docs
-```
-
-上面的全局 Skill 是可选的自动化入口，不是仓库构建依赖；没有安装 Skill 时，前一组标准命令仍可独立工作。
-
-构建后可生成带校验值的交付包：
-
-```bash
-python3 scripts/package_firmware.py --environment xiao_esp32s3
-```
-
-Apple Silicon 上还应确认 `pio system info` 为 `darwin_arm64`，RISC-V/Xtensa 编译器宿主可执行文件为 Mach-O arm64。
-
-## 本地资料与便携性
-
-大体积 PDF、历史工程和厂商下载包不提交到本仓库。需要关联本地资料时使用：
-
-```bash
-export XIAO_ESP32_REFERENCE_ROOT="$HOME/ESP32_资料整理"
-export XIAO_ESP32_PROJECT_ROOT="$HOME/code/esp/xiao_esp32"
-```
-
-两者都不是固件或文档构建的必需变量。公共文档应保留可访问的官方链接、检索日期和核对结论，不应写入个人绝对路径、Wi-Fi 凭据、Token 或私钥。
-
-## 项目状态与贡献
-
-参与修改前请阅读 [CONTRIBUTING.md](CONTRIBUTING.md)；安全问题按 [SECURITY.md](SECURITY.md) 报告。问题和改进建议可通过 [GitHub Issues](https://github.com/ashllll/xiao-esp32-platformio-idf/issues) 提交。
+> 当前“通过”指双页原理图 ERC/画图规范/7 类零重叠、四层 PCB 冷重开严格 DRC、零信任 Gerber CAM 几何量测、3D STEP 与 100% 原厂手册核验全部通过；**尚未打样或进行实板通电、高温反漏、温升与机械落座实测**。首次上电请使用 `≤4.20 V` 限流电源并核对电池极性。
