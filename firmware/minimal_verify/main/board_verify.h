@@ -32,12 +32,14 @@ typedef struct {
 } board_verify_ctx_t;
 
 typedef struct {
+    bool i2c_scan_ok;
     bool tmp102_ok;
     bool tmp102_thermal_warn;
     bool tmp102_thermal_crit;
     bool max17260_present;
     bool max17260_ok;
     bool max17260_por_pending;
+    bool max17260_csel_warn;
     bool max17260_vbat_warn;
     bool adc_ok;
     uint8_t i2c_device_count;

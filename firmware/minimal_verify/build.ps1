@@ -55,6 +55,15 @@ function Sync-SdkconfigDefaultsState {
     Set-Content -Path $stampFile -Value $currentHash -NoNewline
 }
 
+function Ensure-SdkconfigReady {
+    param([string]$WorkDir)
+    Sync-SdkconfigDefaultsState -WorkDir $WorkDir
+    if (-not (Test-Path (Join-Path $WorkDir "sdkconfig"))) {
+        idf.py set-target esp32s3
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+    }
+}
+
 function Resolve-IdfProfile {
     param([string]$ExplicitPath)
     if ($ExplicitPath) {
@@ -103,12 +112,13 @@ if ($Action -eq "test") {
             if (Test-Path $cand) { $vsDevCmd = $cand }
         }
     }
-    if (-not $vsDevCmd) {
+    $hasClInPath = [bool](Get-Command cl.exe -ErrorAction SilentlyContinue)
+    if (-not $vsDevCmd -and -not $hasClInPath) {
         if ($AllowSkipNativeTests) {
-            Write-Warning "MSVC BuildTools not detected via vswhere; skipping native C codec tests (-AllowSkipNativeTests)."
+            Write-Warning "MSVC BuildTools not detected via vswhere or PATH; skipping native C codec tests (-AllowSkipNativeTests)."
             exit 0
         }
-        Write-Error "MSVC BuildTools not detected via vswhere; cannot run host C codec tests. Pass -AllowSkipNativeTests to bypass."
+        Write-Error "MSVC BuildTools not detected via vswhere or PATH; cannot run host C codec tests. Pass -AllowSkipNativeTests to bypass."
         exit 1
     }
 
@@ -116,7 +126,7 @@ if ($Action -eq "test") {
     $tmpOut = Join-Path $env:TEMP "xiao-base-host-test-$worktreeId"
     New-Item -ItemType Directory -Force -Path $tmpOut | Out-Null
     $exePath = Join-Path $tmpOut "test_codecs.exe"
-    $cmdLine = "`"$vsDevCmd`" -arch=amd64 >nul && cl /nologo /W4 /WX /utf-8 " +
+    $compileAndRun = "cl /nologo /W4 /WX /utf-8 " +
         "/I `"$ProjectDir\components\base_board\include`" " +
         "/I `"$ProjectDir\components\tmp102\include`" " +
         "/I `"$ProjectDir\components\max17260\include`" " +
@@ -124,6 +134,7 @@ if ($Action -eq "test") {
         "`"$ProjectDir\components\tmp102\tmp102_codec.c`" " +
         "`"$ProjectDir\components\max17260\max17260_codec.c`" " +
         "`"/Fe:$exePath`" `"/Fo:$tmpOut\\`" && `"$exePath`""
+    $cmdLine = if ($vsDevCmd) { "`"$vsDevCmd`" -arch=amd64 >nul && $compileAndRun" } else { $compileAndRun }
     Write-Host "==> Compiling and running host C codec tests (MSVC /W4 /WX)..."
     cmd /c $cmdLine
     exit $LASTEXITCODE
@@ -182,18 +193,16 @@ try {
             if (Test-Path ".sdkconfig.defaults.sha256") { Remove-Item -Force ".sdkconfig.defaults.sha256" }
         }
         "build" {
-            Sync-SdkconfigDefaultsState -WorkDir $workDir
-            if (-not (Test-Path "sdkconfig")) {
-                idf.py set-target esp32s3
-                if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-            }
+            Ensure-SdkconfigReady -WorkDir $workDir
             idf.py build
         }
         "size" {
+            Ensure-SdkconfigReady -WorkDir $workDir
             idf.py size
         }
         "flash" {
             if (-not $Port) { throw "Specify -Port COMx for flash." }
+            Ensure-SdkconfigReady -WorkDir $workDir
             idf.py @portArgs flash
         }
         "monitor" {
@@ -202,6 +211,7 @@ try {
         }
         "flash-monitor" {
             if (-not $Port) { throw "Specify -Port COMx for flash-monitor." }
+            Ensure-SdkconfigReady -WorkDir $workDir
             idf.py @portArgs flash monitor
         }
     }

@@ -70,6 +70,9 @@ def main() -> int:
         if not cond:
             errors.append(msg)
 
+    # 0. Verify contract component count matches v14.1 frozen BOM (64 components)
+    check(len(comps) == 64, f"Expected 64 components in v14.1 contract, got {len(comps)}")
+
     # 1. Verify J_XIAO_L and J_XIAO_R nets match BASE_PIN_* GPIOs
     xiao_l = comps["J_XIAO_L"]["pins"]
     xiao_r = comps["J_XIAO_R"]["pins"]
@@ -96,9 +99,19 @@ def main() -> int:
     check(u2["mpn"] == "MAX17260SETD+", f"U2 MPN mismatch: {u2['mpn']}")
     check(u2["pins"]["6"] == "VBAT_CELL" and u2["pins"]["7"] == "VBAT_CELL", f"U2 BATT/CSN must be VBAT_CELL: {u2['pins']}")
     check(u2["pins"]["10"] == "VBAT_RAW", f"U2.10 CSPH must be VBAT_RAW: {u2['pins']['10']}")
+    check(u2["pins"]["11"] == "MAX_REG", f"U2.11 REG must be MAX_REG: {u2['pins']['11']}")
+    check(u2["pins"]["12"] == "GND", f"U2.12 CSPL must be GND for high-side sensing: {u2['pins']['12']}")
     check(u2["pins"]["1"] == "MAX_TH", f"U2.1 TH must be MAX_TH: {u2['pins']['1']}")
     check(u2["pins"]["13"] == "D4_SDA" and u2["pins"]["14"] == "D5_SCL", f"U2 I2C pins mismatch: {u2['pins']}")
     check(macros.get("BASE_I2C_ADDR_MAX17260") == 0x36, "BASE_I2C_ADDR_MAX17260 must be 0x36")
+
+    c_reg = comps["C_REG"]
+    check(c_reg["mpn"] == "GRM188R71C474KA88D", f"C_REG MPN mismatch: {c_reg['mpn']}")
+    check(set(c_reg["pins"].values()) == {"MAX_REG", "GND"}, f"C_REG nets mismatch: {c_reg['pins']}")
+
+    q2 = comps["Q2"]
+    check(q2["mpn"] == "CSD25402Q3A", f"Q2 MPN mismatch: {q2['mpn']}")
+    check(q2["pins"]["4"] == "5V", f"Q2.4 gate must be 5V to block USB backfeed: {q2['pins']}")
 
     rsense = comps["RSENSE"]
     check(rsense["mpn"] == "MS061WF100MT5E", f"RSENSE MPN mismatch: {rsense['mpn']}")

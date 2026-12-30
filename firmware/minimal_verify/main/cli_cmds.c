@@ -1,6 +1,8 @@
 #include "cli_cmds.h"
 
+#include <ctype.h>
 #include <errno.h>
+#include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -19,10 +21,14 @@ static bool parse_u32(const char *str, uint32_t *out)
     if (str == NULL || *str == '\0' || out == NULL) {
         return false;
     }
+    /* Reject leading whitespace and +/- signs (strtoul silently wraps negative values) */
+    if (!isdigit((unsigned char)str[0])) {
+        return false;
+    }
     errno = 0;
     char *end = NULL;
     unsigned long v = strtoul(str, &end, 0);
-    if (errno != 0 || end == str || *end != '\0') {
+    if (errno != 0 || end == str || *end != '\0' || v > (unsigned long)UINT32_MAX) {
         return false;
     }
     *out = (uint32_t)v;
@@ -67,7 +73,11 @@ static int cmd_bat(int argc, char **argv)
 
     if (argc >= 2 && strcmp(argv[1], "init") == 0) {
         apply_ez = true;
-        if (argc >= 3 && !parse_u32(argv[2], &cap_mah)) {
+        if (argc < 3 || argc >= 6) {
+            printf("Usage: bat [init <cap_mah> [ichg_ma] [vempty_mv]]\n");
+            return 1;
+        }
+        if (!parse_u32(argv[2], &cap_mah)) {
             printf("Usage: bat [init <cap_mah> [ichg_ma] [vempty_mv]]\n");
             return 1;
         }
@@ -76,10 +86,6 @@ static int cmd_bat(int argc, char **argv)
             return 1;
         }
         if (argc >= 5 && !parse_u32(argv[4], &vempty_mv)) {
-            printf("Usage: bat [init <cap_mah> [ichg_ma] [vempty_mv]]\n");
-            return 1;
-        }
-        if (argc >= 6) {
             printf("Usage: bat [init <cap_mah> [ichg_ma] [vempty_mv]]\n");
             return 1;
         }
@@ -158,6 +164,25 @@ static int cmd_led(int argc, char **argv)
 
 #define WATCH_MAX_DURATION_MS  600000ULL /* 10 minutes max */
 #define WATCH_POLL_SLICE_MS    50U
+#define WATCH_MAX_DRAIN_BYTES  64
+
+static void watch_drain_stdin(void)
+{
+    for (int i = 0; i < WATCH_MAX_DRAIN_BYTES; ++i) {
+        fd_set rfds;
+        FD_ZERO(&rfds);
+        FD_SET(STDIN_FILENO, &rfds);
+        struct timeval tv = { .tv_sec = 0, .tv_usec = 0 };
+        int ready = select(STDIN_FILENO + 1, &rfds, NULL, NULL, &tv);
+        if (ready <= 0 || !FD_ISSET(STDIN_FILENO, &rfds)) {
+            break;
+        }
+        char ch = 0;
+        if (read(STDIN_FILENO, &ch, 1) <= 0) {
+            break;
+        }
+    }
+}
 
 static bool watch_wait_interruptible(uint32_t wait_ms)
 {
@@ -176,6 +201,8 @@ static bool watch_wait_interruptible(uint32_t wait_ms)
             char ch = 0;
             ssize_t n = read(STDIN_FILENO, &ch, 1);
             (void)n;
+            /* Drain any multi-byte escape sequence or CRLF pair so REPL starts clean */
+            watch_drain_stdin();
             return true;
         }
         if (ready < 0) {
@@ -209,6 +236,9 @@ static int cmd_watch(int argc, char **argv)
                (unsigned long long)WATCH_MAX_DURATION_MS);
         return 1;
     }
+
+    /* Discard any leftover trailing LF from a CRLF Enter sent by the host terminal */
+    watch_drain_stdin();
 
     printf("Watching telemetry (%lu samples, %lu ms period; press any key to stop)...\n",
            (unsigned long)count, (unsigned long)period_ms);

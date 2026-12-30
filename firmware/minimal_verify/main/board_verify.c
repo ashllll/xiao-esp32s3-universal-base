@@ -706,6 +706,10 @@ esp_err_t board_verify_spi_loopback(void)
     err = spi_bus_add_device(SPI2_HOST, &dev_cfg, &dev);
     if (err != ESP_OK) {
         spi_bus_free(SPI2_HOST);
+        release_pin_highz(BASE_SPI_SCK_GPIO);
+        release_pin_highz(BASE_SPI_MISO_GPIO);
+        release_pin_highz(BASE_SPI_MOSI_GPIO);
+        release_pin_highz(BASE_SPI_CS_GPIO);
         printf("  FAIL: spi_bus_add_device: %s\n", esp_err_to_name(err));
         return err;
     }
@@ -752,7 +756,7 @@ esp_err_t board_verify_run_selftest(const board_verify_ctx_t *ctx, board_selftes
     board_selftest_summary_t s = {0};
 
     board_verify_print_info();
-    board_verify_i2c_scan(ctx, &s.i2c_device_count);
+    s.i2c_scan_ok = (board_verify_i2c_scan(ctx, &s.i2c_device_count) == ESP_OK);
 
     /* 1. Conditional U2 MAX17260 (0x36 on VBAT_CELL) -- strictly read-only in selftest
      *    so boot never silently writes assumed capacity or clears Status.POR. */
@@ -763,6 +767,7 @@ esp_err_t board_verify_run_selftest(const board_verify_ctx_t *ctx, board_selftes
         s.max17260_present = true;
         s.max17260_ok = true;
         s.max17260_por_pending = bat_telem.por_flag;
+        s.max17260_csel_warn = !bat_telem.high_side_csel;
         max17260_vbat_band_t band = max17260_classify_vbat(bat_telem.vcell_mv);
         s.max17260_vbat_warn = (band != MAX17260_VBAT_NORMAL);
     } else if (bat_err == ESP_ERR_NOT_FOUND) {
@@ -790,6 +795,9 @@ esp_err_t board_verify_run_selftest(const board_verify_ctx_t *ctx, board_selftes
 
     /* Summary & LED status */
     printf("\n================ SELFTEST SUMMARY (%s) ================\n", BASE_HW_REVISION);
+    printf("  I2C0 Bus Scan              : %s (%u device(s))\n",
+           s.i2c_scan_ok ? "PASS" : "FAIL (bus error/timeout)",
+           (unsigned)s.i2c_device_count);
     printf("  U5 TMP102 (0x49, XIAO_3V3) : %s\n",
            !s.tmp102_ok ? "FAIL" :
            s.tmp102_thermal_crit ? "FAIL (OVER-TEMP >=85C)" :
@@ -798,14 +806,15 @@ esp_err_t board_verify_run_selftest(const board_verify_ctx_t *ctx, board_selftes
            !s.max17260_present ? "SKIP (USB-only / no battery)" :
            !s.max17260_ok ? "FAIL" :
            s.max17260_vbat_warn ? "WARN (VBAT outside 3.00-4.275V)" :
+           s.max17260_csel_warn ? "WARN (CSEL=0, expected high-side!)" :
            s.max17260_por_pending ? "PASS (POR=1, run 'bat init <cap_mah>')" : "PASS");
     printf("  J_ANALOG Passive ADC1      : %s\n", s.adc_ok ? "PASS" : "FAIL");
     printf("  Bench Loopback Tests       : run 'uart-loop' and 'spi-loop' with jumpers\n");
     printf("===================================================================\n");
 
-    if (!s.tmp102_ok || s.tmp102_thermal_crit || !s.max17260_ok || !s.adc_ok) {
+    if (!s.i2c_scan_ok || !s.tmp102_ok || s.tmp102_thermal_crit || !s.max17260_ok || !s.adc_ok) {
         board_led_set_mode(LED_MODE_HEARTBEAT_FAIL);
-    } else if (s.tmp102_thermal_warn || s.max17260_vbat_warn) {
+    } else if (s.tmp102_thermal_warn || s.max17260_vbat_warn || s.max17260_csel_warn) {
         board_led_set_mode(LED_MODE_HEARTBEAT_WARN);
     } else {
         board_led_set_mode(LED_MODE_HEARTBEAT_OK);
@@ -814,5 +823,6 @@ esp_err_t board_verify_run_selftest(const board_verify_ctx_t *ctx, board_selftes
     if (out_summary != NULL) {
         *out_summary = s;
     }
-    return (s.tmp102_ok && !s.tmp102_thermal_crit && s.max17260_ok && s.adc_ok) ? ESP_OK : ESP_FAIL;
+    return (s.i2c_scan_ok && s.tmp102_ok && !s.tmp102_thermal_crit &&
+            s.max17260_ok && s.adc_ok) ? ESP_OK : ESP_FAIL;
 }

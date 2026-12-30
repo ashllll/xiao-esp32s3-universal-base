@@ -27,14 +27,14 @@
 推荐使用自带的 [`build.ps1`](build.ps1)（自动发现并激活 ESP-IDF、校验 `xtensa-esp32s3-elf-gcc`、按 `sdkconfig.defaults` SHA-256 自动刷新过期 `sdkconfig`，并在仓库路径含中文字符时自动按工作树哈希隔离同步源码至 `%LOCALAPPDATA%\xiao-base-v141-<hash8>` 纯 ASCII 短路径以规避 Windows 下 GCC `picolibc.specs` 编码报错）：
 
 ```powershell
-# 运行主机侧契约校验 + 纯 C 编解码单元测试
+# 运行主机侧契约校验 + 纯 C 编解码单元测试（需 MSVC Build Tools；无 MSVC 时默认 fail-closed 退出，可加 -AllowSkipNativeTests 仅跑契约校验）
 .\firmware\minimal_verify\build.ps1 -Action test
 
 # 编译 esp32s3 固件并查看体积
 .\firmware\minimal_verify\build.ps1 -Action build
 .\firmware\minimal_verify\build.ps1 -Action size
 
-# 烧录并打开 USB Serial/JTAG 监视器（替换实际 COM 口）
+# 烧录并打开 USB Serial/JTAG 监视器（替换实际 COM 口；自动同步 sdkconfig.defaults）
 .\firmware\minimal_verify\build.ps1 -Action flash-monitor -Port COMx
 ```
 
@@ -54,7 +54,7 @@ idf.py -p COMx flash monitor
 - `selftest`：重新执行非破坏性全项自检并输出汇总表
 - `i2c-scan`：扫描 `I2C0` 总线设备并标注已知地址
 - `temp`：读取 `TMP102 (0x49)` 与 `MAX17260` `NTC1` / `DieTemp` 温差对照
-- `bat [init <cap_mah> [ichg_ma] [vempty_mv]]`：无参数时**只读**电池遥测；加 `init` 按实际电芯容量写入 EZ 模型、启用 `NTC1` 并清除 `POR`（例：`bat init 1000 50 3300`）
+- `bat [init <cap_mah> [ichg_ma] [vempty_mv]]`：无参数时**只读**电池遥测；加 `init` 需显式传入电芯容量 `<cap_mah>` 以写入 EZ 模型、启用 `NTC1` 并清除 `POR`（例：`bat init 1000 50 3300`）
 - `adc`：被动采样 `J_ANALOG` 四路 ADC1 电压
 - `gpio-read`：被动读取数字引脚当前电平
 - `uart-loop`：`J_UART` / `J_DEBUG_B` 回环测试（需先短接 `D6_TX↔D7_RX`）

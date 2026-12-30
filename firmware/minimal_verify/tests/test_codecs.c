@@ -195,13 +195,25 @@ static void test_max17260_golden_and_invariants(void)
 
 static void test_randomized_monotonic_and_roundtrip_invariants(void)
 {
-    /* Property 1: TMP102 12-bit monotonicity across entire signed 12-bit space [-2048..2047] */
+    /* Property 1a: TMP102 12-bit monotonicity across entire signed 12-bit space [-2048..2047] */
     int32_t prev = INT32_MIN;
     for (int c = -2048; c <= 2047; ++c) {
         uint16_t raw = (uint16_t)(((uint16_t)c & 0x0FFFU) << 4);
         tmp102_reading_t r = {0};
         tmp102_decode_temp_word(raw, &r);
         assert(!r.extended_mode);
+        assert(r.counts == c);
+        assert(r.temp_c_x10000 > prev);
+        prev = r.temp_c_x10000;
+    }
+
+    /* Property 1b: TMP102 13-bit extended mode monotonicity across entire signed 13-bit space [-4096..4095] */
+    prev = INT32_MIN;
+    for (int c = -4096; c <= 4095; ++c) {
+        uint16_t raw = (uint16_t)((((uint16_t)c & 0x1FFFU) << 3) | 1U);
+        tmp102_reading_t r = {0};
+        tmp102_decode_temp_word(raw, &r);
+        assert(r.extended_mode);
         assert(r.counts == c);
         assert(r.temp_c_x10000 > prev);
         prev = r.temp_c_x10000;
@@ -227,6 +239,17 @@ static void test_randomized_monotonic_and_roundtrip_invariants(void)
         uint32_t uv = max17260_raw_to_uv((uint16_t)raw);
         assert(uv >= prev_uv);
         prev_uv = uv;
+    }
+
+    /* Property 5: MAX17260 VEmpty encode/decode quantization bounds (<=5 mV VE, <=20 mV VR) */
+    for (uint32_t ve_in = 2500U; ve_in <= 3800U; ve_in += 13U) {
+        for (uint32_t vr_in = 3000U; vr_in <= 4200U; vr_in += 37U) {
+            uint16_t raw = max17260_encode_vempty(ve_in, vr_in);
+            uint32_t ve_out = 0U, vr_out = 0U;
+            max17260_decode_vempty(raw, &ve_out, &vr_out);
+            assert(abs((int)ve_out - (int)ve_in) <= 5);
+            assert(abs((int)vr_out - (int)vr_in) <= 20);
+        }
     }
 }
 
