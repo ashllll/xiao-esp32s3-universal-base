@@ -5,6 +5,14 @@
 
 ## [Unreleased]
 
+### Added
+
+- **新增 XIAO ESP32-S3 通用扩展底座 v14.1 最小硬件验证固件（`firmware/minimal_verify/`，ESP-IDF v6.1）**：
+  - **硬件契约单真源（`components/base_board/include/base_v14_1_pins.h`）**：严格对齐 `v14.1-pin-net-contract.json` 与 Seeed XIAO ESP32-S3 引脚定义（`D0–D10`、`GPIO21` 低有效用户 LED、`TMP102 @0x49`、`MAX17260 @0x36`、`0x48` 留空、`RSENSE=10 mΩ`、`NTC1=10 kΩ B3435`、`75/85 °C` 温限与 `2.50/3.00/4.275/4.35 V` 电池电压护栏）。
+  - **纯 C 编解码解耦的传感器驱动（`components/tmp102/`、`components/max17260/`）**：经查 LibDriver 暂未收录两款器件，基于原厂手册（TI `SBOS397I` / ADI `19-100249 Rev 2` & `UG6595`）与 ESP-IDF v6.1 `driver/i2c_master.h` 实现；支持 `TMP102` 12/13 位温度解码与配置位校验、`MAX17260` 小端字节序、EZ 参数范围校验、`POR` 后 ModelGauge m5 EZ 初始化（保留自动检测的高边 `CSEL` 位、按 UG6595 回读校验清除 `Status.POR`、切换 `NTC1` 后等待单周期生效）以及纯 USB 无电池供电时 `U2` 掉电 NACK 的优雅降级。
+  - **启动非破坏性自检、USB Serial/JTAG 交互 CLI 与 Windows 构建脚本（`main/`、`build.ps1`）**：控制台独占原生 USB Serial/JTAG（`GPIO19/20`），释放 `D6_TX/D7_RX (GPIO43/44)` 供 `uart-loop` 回环验证；启动自检按「先初始化 `MAX17260`（启用 `NTC1`）→ 再做 `TMP102`/`NTC1` 温差对照」单次读取执行，`I2C` 扫描遇连续超时自动中止并执行 `i2c_master_bus_reset`，`SPI` 回环改用 `DMA_ATTR` 内部 DRAM 缓冲；新增 `build.ps1`（自动发现 ESP-IDF、规避中文仓库路径导致 GCC `picolibc.specs` 编码报错，支持 `build / size / flash / monitor / flash-monitor / fullclean / test`）。
+  - **主机测试与契约校验（`tests/`）**：`verify_hw_contract.py` 自动核对 64 器件网表契约与固件头文件一致；`test_codecs.c` 以 MSVC `/W4 /WX` 零警告通过全部黄金向量、EZ 参数边界与单调/往返属性测试；原生 ESP-IDF v6.1 `esp32s3` 全量编译通过（总镜像 `279,005 B`，0 项目告警，增量构建 `3.7 s`）。*限制：尚未在真实打样底板上通电与回环实测。*
+
 ### Changed
 
 - **XIAO ESP32-S3 扩展底板 v14.1 轻量收口、全仓零信任复审闭环与仓库清理入库（2026-12-27）**：在 `v14` 基线（备份于 `hardware/XIAO-UNIVERSAL-BASE/XIAO 通用扩展底板 v14_backup/`）上完成双代理交叉盲审后的 `v14.1` 轻量收口，并清理旧版实验固件残留与未跟踪脏目录：

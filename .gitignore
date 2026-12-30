@@ -4,6 +4,15 @@ site/
 dist/
 build/
 
+# ESP-IDF 固件构建产物与本地快照（单一真源为 sdkconfig.defaults，禁止二进制入库）
+firmware/**/build/
+firmware/**/sdkconfig
+firmware/**/sdkconfig.old
+firmware/**/managed_components/
+*.bin
+*.elf
+*.map
+
 # 系统与 Python 运行时缓存
 .DS_Store
 __pycache__/
