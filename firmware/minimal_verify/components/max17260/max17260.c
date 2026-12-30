@@ -103,24 +103,59 @@ static esp_err_t wait_bit_clear(const max17260_handle_t *handle, uint8_t reg, ui
     return ESP_ERR_TIMEOUT;
 }
 
-static esp_err_t write_and_verify_reg16(const max17260_handle_t *handle, uint8_t reg, uint16_t val)
+/*
+ * Clear Status.POR (bit 1) with read-back check on the POR bit only.
+ * Checking full-word equality would spuriously fail because Status(0x00)
+ * contains don't-care bits (D5/D4/D0) and asynchronous IC flags (dSOCi/Bst).
+ */
+static esp_err_t clear_status_por_and_verify(const max17260_handle_t *handle)
 {
     for (int attempt = 0; attempt < MAX17260_VERIFY_RETRIES; ++attempt) {
-        esp_err_t err = max17260_write_reg16(handle, reg, val);
+        uint16_t cur = 0;
+        esp_err_t err = max17260_read_reg16(handle, MAX17260_REG_STATUS, &cur);
+        if (err != ESP_OK) {
+            return err;
+        }
+        uint16_t cleared = (uint16_t)(cur & (uint16_t)(0xFFFFU ^ MAX17260_STATUS_POR_MASK));
+        err = max17260_write_reg16(handle, MAX17260_REG_STATUS, cleared);
         if (err != ESP_OK) {
             return err;
         }
         vTaskDelay(pdMS_TO_TICKS(1));
         uint16_t rb = 0;
-        err = max17260_read_reg16(handle, reg, &rb);
+        err = max17260_read_reg16(handle, MAX17260_REG_STATUS, &rb);
         if (err != ESP_OK) {
             return err;
         }
-        if (rb == val) {
+        if ((rb & MAX17260_STATUS_POR_MASK) == 0U) {
             return ESP_OK;
         }
     }
     return ESP_ERR_INVALID_RESPONSE;
+}
+
+static esp_err_t apply_temp_source_config(const max17260_handle_t *handle, bool use_external_ntc,
+                                          bool *out_changed)
+{
+    if (out_changed != NULL) {
+        *out_changed = false;
+    }
+    uint16_t cur_cfg = 0;
+    esp_err_t err = max17260_read_reg16(handle, MAX17260_REG_CONFIG, &cur_cfg);
+    if (err != ESP_OK) {
+        return err;
+    }
+    uint16_t desired_cfg = max17260_config_select_temp_source(cur_cfg, use_external_ntc);
+    if (desired_cfg != cur_cfg) {
+        err = max17260_write_reg16(handle, MAX17260_REG_CONFIG, desired_cfg);
+        if (err != ESP_OK) {
+            return err;
+        }
+        if (out_changed != NULL) {
+            *out_changed = true;
+        }
+    }
+    return ESP_OK;
 }
 
 esp_err_t max17260_ez_setup(const max17260_handle_t *handle, const max17260_ez_config_t *cfg,
@@ -129,8 +164,9 @@ esp_err_t max17260_ez_setup(const max17260_handle_t *handle, const max17260_ez_c
     if (handle == NULL || cfg == NULL) {
         return ESP_ERR_INVALID_ARG;
     }
-    if (!max17260_ez_params_valid(cfg->design_cap_mah, cfg->ichg_term_ma,
-                                  cfg->vempty_mv, cfg->vrecovery_mv)) {
+    if (!max17260_ez_params_valid_for_rsense(cfg->design_cap_mah, cfg->ichg_term_ma,
+                                             cfg->vempty_mv, cfg->vrecovery_mv,
+                                             handle->rsense_mohm)) {
         return ESP_ERR_INVALID_ARG;
     }
     if (out_ran_ez != NULL) {
@@ -143,7 +179,6 @@ esp_err_t max17260_ez_setup(const max17260_handle_t *handle, const max17260_ez_c
         return err;
     }
 
-    bool ran_ez = false;
     bool por = (status & MAX17260_STATUS_POR_MASK) != 0U;
     if (por || force) {
         /* 1. Wait for FStat.DNR == 0 before modifying EZ registers */
@@ -159,90 +194,94 @@ esp_err_t max17260_ez_setup(const max17260_handle_t *handle, const max17260_ez_c
             return err;
         }
 
+        /* From this point on, route every error through hib_cleanup so SoftWakeup & HibCfg are restored */
         err = max17260_write_reg16(handle, MAX17260_REG_SOFTWAKEUP, MAX17260_SOFTWAKEUP_EXIT);
         if (err != ESP_OK) {
-            return err;
+            goto hib_cleanup;
         }
         err = max17260_write_reg16(handle, MAX17260_REG_HIBCFG, 0x0000U);
         if (err != ESP_OK) {
-            return err;
+            goto hib_cleanup;
         }
         err = max17260_write_reg16(handle, MAX17260_REG_SOFTWAKEUP, 0x0000U);
         if (err != ESP_OK) {
-            return err;
+            goto hib_cleanup;
         }
 
-        /* 3. Program EZ parameters (DesignCap, IChgTerm, VEmpty) */
+        /* 3. Configure external NTC1 source before ModelCfg refresh so model uses real NTC1 temp */
+        err = apply_temp_source_config(handle, cfg->use_external_ntc, NULL);
+        if (err != ESP_OK) {
+            goto hib_cleanup;
+        }
+
+        /* 4. Program EZ parameters (DesignCap, IChgTerm, VEmpty) */
         uint16_t design_cap_raw = max17260_mah_to_cap_raw(cfg->design_cap_mah, handle->rsense_mohm);
         uint16_t ichg_raw = max17260_ma_to_curr_raw((int32_t)cfg->ichg_term_ma, handle->rsense_mohm);
         uint16_t vempty_raw = max17260_encode_vempty(cfg->vempty_mv, cfg->vrecovery_mv);
 
         err = max17260_write_reg16(handle, MAX17260_REG_DESIGNCAP, design_cap_raw);
-        if (err == ESP_OK) {
-            err = max17260_write_reg16(handle, MAX17260_REG_ICHGTERM, ichg_raw);
+        if (err != ESP_OK) {
+            goto hib_cleanup;
         }
-        if (err == ESP_OK) {
-            err = max17260_write_reg16(handle, MAX17260_REG_VEMPTY, vempty_raw);
+        err = max17260_write_reg16(handle, MAX17260_REG_ICHGTERM, ichg_raw);
+        if (err != ESP_OK) {
+            goto hib_cleanup;
+        }
+        err = max17260_write_reg16(handle, MAX17260_REG_VEMPTY, vempty_raw);
+        if (err != ESP_OK) {
+            goto hib_cleanup;
         }
 
-        /* 4. Read-modify-write ModelCfg preserving auto-detected CSEL bit, then wait Refresh=0 */
+        /* 5. Read-modify-write ModelCfg preserving auto-detected CSEL bit, then wait Refresh=0 */
         uint16_t existing_model_cfg = 0;
-        if (err == ESP_OK) {
-            err = max17260_read_reg16(handle, MAX17260_REG_MODELCFG, &existing_model_cfg);
+        err = max17260_read_reg16(handle, MAX17260_REG_MODELCFG, &existing_model_cfg);
+        if (err != ESP_OK) {
+            goto hib_cleanup;
         }
-        if (err == ESP_OK) {
-            uint16_t next_model_cfg = max17260_build_model_cfg(
-                existing_model_cfg, cfg->r100_ntc, cfg->vchg_high, cfg->model_id);
-            err = max17260_write_reg16(handle, MAX17260_REG_MODELCFG, next_model_cfg);
+        uint16_t next_model_cfg = max17260_build_model_cfg(
+            existing_model_cfg, cfg->r100_ntc, cfg->vchg_high, cfg->model_id);
+        err = max17260_write_reg16(handle, MAX17260_REG_MODELCFG, next_model_cfg);
+        if (err != ESP_OK) {
+            goto hib_cleanup;
         }
-        if (err == ESP_OK) {
-            err = wait_bit_clear(handle, MAX17260_REG_MODELCFG, MAX17260_MODELCFG_REFRESH);
+        err = wait_bit_clear(handle, MAX17260_REG_MODELCFG, MAX17260_MODELCFG_REFRESH);
+
+hib_cleanup:
+        {
+            esp_err_t wake_clr_err = max17260_write_reg16(handle, MAX17260_REG_SOFTWAKEUP, 0x0000U);
+            esp_err_t restore_err = max17260_write_reg16(handle, MAX17260_REG_HIBCFG, saved_hibcfg);
+            if (err != ESP_OK) {
+                return err;
+            }
+            if (wake_clr_err != ESP_OK) {
+                return wake_clr_err;
+            }
+            if (restore_err != ESP_OK) {
+                return restore_err;
+            }
         }
 
-        /* Always attempt to restore HibCfg even if an intermediate step failed */
-        esp_err_t restore_err = max17260_write_reg16(handle, MAX17260_REG_HIBCFG, saved_hibcfg);
+        /* 6. Clear Status.POR and verify POR bit == 0 per UG6595 Section 3.4 */
+        err = clear_status_por_and_verify(handle);
         if (err != ESP_OK) {
             return err;
         }
-        if (restore_err != ESP_OK) {
-            return restore_err;
-        }
 
-        /* 5. Clear Status.POR with read-back verify per UG6595 Section 3.4 */
-        err = max17260_read_reg16(handle, MAX17260_REG_STATUS, &status);
-        if (err != ESP_OK) {
-            return err;
-        }
-        uint16_t cleared_status = (uint16_t)(status & (uint16_t)(0xFFFFU ^ MAX17260_STATUS_POR_MASK));
-        err = write_and_verify_reg16(handle, MAX17260_REG_STATUS, cleared_status);
-        if (err != ESP_OK) {
-            return err;
-        }
-
-        ran_ez = true;
         if (out_ran_ez != NULL) {
             *out_ran_ez = true;
         }
+        return ESP_OK;
     }
 
-    /* Ensure temperature source (NTC1 vs die) matches board configuration */
-    uint16_t cur_cfg = 0;
-    err = max17260_read_reg16(handle, MAX17260_REG_CONFIG, &cur_cfg);
+    /* Not running full EZ reload: still ensure temperature source matches board config */
+    bool cfg_changed = false;
+    err = apply_temp_source_config(handle, cfg->use_external_ntc, &cfg_changed);
     if (err != ESP_OK) {
         return err;
     }
-    uint16_t desired_cfg = max17260_config_select_temp_source(cur_cfg, cfg->use_external_ntc);
-    if (desired_cfg != cur_cfg) {
-        err = max17260_write_reg16(handle, MAX17260_REG_CONFIG, desired_cfg);
-        if (err != ESP_OK) {
-            return err;
-        }
-        /* Allow one IC task period (175.8 ms) for Temp(0x08) to switch source if EZ didn't already wait */
-        if (!ran_ez) {
-            vTaskDelay(pdMS_TO_TICKS(MAX17260_TASK_PERIOD_WAIT_MS));
-        }
+    if (cfg_changed) {
+        vTaskDelay(pdMS_TO_TICKS(MAX17260_TASK_PERIOD_WAIT_MS));
     }
-
     return ESP_OK;
 }
 

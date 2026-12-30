@@ -1,4 +1,4 @@
-# XIAO ESP32-S3 Universal Baseboard v14.1 — Minimal Hardware Verification Firmware
+# XIAO ESP32-S3 Universal Baseboard v14.1 -- Minimal Hardware Verification Firmware
 # Single source of truth for ESP-IDF v6.1 build configuration.
 
 CONFIG_IDF_TARGET="esp32s3"

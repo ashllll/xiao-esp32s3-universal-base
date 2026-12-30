@@ -1,5 +1,5 @@
 /*
- * XIAO ESP32-S3 Universal Baseboard v14.1 — Minimal Hardware Verification Engine
+ * XIAO ESP32-S3 Universal Baseboard v14.1 -- Minimal Hardware Verification Engine
  */
 #pragma once
 
@@ -37,6 +37,7 @@ typedef struct {
     bool tmp102_thermal_crit;
     bool max17260_present;
     bool max17260_ok;
+    bool max17260_por_pending;
     bool max17260_vbat_warn;
     bool adc_ok;
     uint8_t i2c_device_count;
@@ -51,7 +52,7 @@ void board_led_set_mode(board_led_mode_t mode);
 void board_verify_print_info(void);
 esp_err_t board_verify_i2c_scan(const board_verify_ctx_t *ctx, uint8_t *out_count);
 esp_err_t board_verify_read_temps(const board_verify_ctx_t *ctx, bool verbose);
-esp_err_t board_verify_read_battery(const board_verify_ctx_t *ctx, bool force_ez,
+esp_err_t board_verify_read_battery(const board_verify_ctx_t *ctx, bool apply_ez,
                                     uint32_t cap_mah, uint32_t ichg_ma, uint32_t vempty_mv);
 esp_err_t board_verify_sample_analog(void);
 esp_err_t board_verify_gpio_read(void);

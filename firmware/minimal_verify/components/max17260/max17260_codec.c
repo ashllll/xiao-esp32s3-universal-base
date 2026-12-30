@@ -92,13 +92,26 @@ uint32_t max17260_raw_to_seconds(uint16_t raw_time)
     return (uint32_t)(((uint32_t)raw_time * 45U + 4U) / 8U);
 }
 
-bool max17260_ez_params_valid(uint32_t design_cap_mah, uint32_t ichg_term_ma,
-                              uint32_t vempty_mv, uint32_t vrecovery_mv)
+bool max17260_ez_params_valid_for_rsense(uint32_t design_cap_mah, uint32_t ichg_term_ma,
+                                         uint32_t vempty_mv, uint32_t vrecovery_mv,
+                                         uint32_t rsense_mohm)
 {
+    if (rsense_mohm == 0U) {
+        return false;
+    }
     if (design_cap_mah < MAX17260_CAP_MIN_MAH || design_cap_mah > MAX17260_CAP_MAX_MAH) {
         return false;
     }
     if (ichg_term_ma < MAX17260_ICHG_MIN_MA || ichg_term_ma > MAX17260_ICHG_MAX_MA) {
+        return false;
+    }
+    /* Ensure raw 16-bit register representations do not saturate for the actual RSENSE */
+    uint64_t cap_raw = ((uint64_t)design_cap_mah * (uint64_t)rsense_mohm + 2ULL) / 5ULL;
+    if (cap_raw == 0ULL || cap_raw > 0xFFFFULL) {
+        return false;
+    }
+    uint64_t curr_raw = ((uint64_t)ichg_term_ma * (uint64_t)rsense_mohm * 16ULL + 12ULL) / 25ULL;
+    if (curr_raw == 0ULL || curr_raw > 32767ULL) {
         return false;
     }
     if (vempty_mv < MAX17260_VEMPTY_MIN_MV || vempty_mv > MAX17260_VEMPTY_MAX_MV) {
@@ -108,6 +121,13 @@ bool max17260_ez_params_valid(uint32_t design_cap_mah, uint32_t ichg_term_ma,
         return false;
     }
     return vempty_mv < vrecovery_mv;
+}
+
+bool max17260_ez_params_valid(uint32_t design_cap_mah, uint32_t ichg_term_ma,
+                              uint32_t vempty_mv, uint32_t vrecovery_mv)
+{
+    return max17260_ez_params_valid_for_rsense(
+        design_cap_mah, ichg_term_ma, vempty_mv, vrecovery_mv, 10U);
 }
 
 uint16_t max17260_mah_to_cap_raw(uint32_t mah, uint32_t rsense_mohm)
@@ -175,7 +195,7 @@ uint16_t max17260_config_select_temp_source(uint16_t existing_cfg, bool use_exte
 {
     uint16_t cfg = existing_cfg;
     cfg |= (uint16_t)MAX17260_CFG_TEN_MASK;
-    cfg &= (uint16_t)(0xFFFFU ^ MAX17260_CFG_TEX_MASK);
+    cfg &= (uint16_t)(0xFFFFU ^ (MAX17260_CFG_TEX_MASK | MAX17260_CFG_RESERVED_MASK));
     if (use_external_ntc) {
         cfg |= (uint16_t)(MAX17260_CFG_TSEL_MASK | MAX17260_CFG_ETHRM_MASK);
     } else {

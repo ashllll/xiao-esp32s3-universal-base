@@ -149,15 +149,19 @@ static void test_max17260_golden_and_invariants(void)
     uint16_t mc_dirty = max17260_build_model_cfg(0xFFFFU, true, true, 6U);
     assert(mc_dirty == (uint16_t)(0x8000U | 0x2000U | 0x0400U | 0x0060U | 0x0004U));
 
-    /* Config (0x1D): enable external NTC1 from default 0x2210 */
+    /* Config (0x1D): enable external NTC1 from default 0x2210, and always clear reserved bit D5 */
     uint16_t cfg_ntc = max17260_config_select_temp_source(0x2210U, true);
     assert((cfg_ntc & MAX17260_CFG_TSEL_MASK) != 0U);
     assert((cfg_ntc & MAX17260_CFG_TEN_MASK) != 0U);
     assert((cfg_ntc & MAX17260_CFG_ETHRM_MASK) != 0U);
     assert((cfg_ntc & MAX17260_CFG_TEX_MASK) == 0U);
+    assert((cfg_ntc & MAX17260_CFG_RESERVED_MASK) == 0U);
     assert(cfg_ntc == 0xA210U);
+    uint16_t cfg_dirty = max17260_config_select_temp_source(0xFFFFU, true);
+    assert((cfg_dirty & MAX17260_CFG_RESERVED_MASK) == 0U);
+    assert((cfg_dirty & MAX17260_CFG_TEX_MASK) == 0U);
 
-    /* EZ parameter validation guardrails */
+    /* EZ parameter validation guardrails (including RSENSE-dependent register overflow checks) */
     assert(max17260_ez_params_valid(1000U, 50U, 3300U, 3880U));
     assert(max17260_ez_params_valid(MAX17260_CAP_MIN_MAH, MAX17260_ICHG_MIN_MA,
                                     MAX17260_VEMPTY_MIN_MV, MAX17260_VRECOV_MIN_MV));
@@ -172,6 +176,10 @@ static void test_max17260_golden_and_invariants(void)
     assert(!max17260_ez_params_valid(1000U, 50U, 3801U, 3880U));    /* vempty > 3800 mV */
     assert(!max17260_ez_params_valid(1000U, 50U, 3500U, 3500U));    /* vempty == vrecovery */
     assert(!max17260_ez_params_valid(1000U, 50U, 3600U, 3500U));    /* vempty > vrecovery */
+    assert(!max17260_ez_params_valid_for_rsense(1000U, 50U, 3300U, 3880U, 0U));    /* zero RSENSE */
+    assert(max17260_ez_params_valid_for_rsense(6553U, 1023U, 3300U, 3880U, 50U));  /* fits 50 mOhm */
+    assert(!max17260_ez_params_valid_for_rsense(6554U, 50U, 3300U, 3880U, 50U));   /* DesignCap overflows 16-bit at 50 mOhm */
+    assert(!max17260_ez_params_valid_for_rsense(1000U, 1025U, 3300U, 3880U, 50U)); /* IChgTerm overflows 16-bit at 50 mOhm */
 
     /* VBAT hardware bands (v14.1 design-specification.md) */
     assert(max17260_classify_vbat(2499U) == MAX17260_VBAT_UNDERVOLT);

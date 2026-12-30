@@ -288,7 +288,7 @@ esp_err_t board_verify_i2c_scan(const board_verify_ctx_t *ctx, uint8_t *out_coun
         } else if (err == ESP_ERR_TIMEOUT) {
             consecutive_timeouts++;
             if (consecutive_timeouts >= 2U) {
-                printf("  ABORT: I2C bus timeout at 0x%02X — check SDA(GPIO%d)/SCL(GPIO%d) pull-ups (R1/R2) or bus short!\n",
+                printf("  ABORT: I2C bus timeout at 0x%02X - check SDA(GPIO%d)/SCL(GPIO%d) pull-ups (R1/R2) or bus short!\n",
                        addr, BASE_I2C_SDA_GPIO, BASE_I2C_SCL_GPIO);
                 i2c_master_bus_reset(ctx->i2c_bus);
                 if (out_count != NULL) {
@@ -358,10 +358,12 @@ static esp_err_t read_temps_internal(const board_verify_ctx_t *ctx, bool verbose
             format_mc(ntc_mc, ntc_buf, sizeof(ntc_buf));
             format_mc(die_mc, die_buf, sizeof(die_buf));
             format_mc(delta_mc, delta_buf, sizeof(delta_buf));
+            bool ntc_active = (max_cfg & MAX17260_CFG_TSEL_MASK) != 0U;
+            bool ntc_delta_warn = ntc_active && (delta_mc > 10000 || delta_mc < -10000);
             printf("[MAX17260 Temp] %s=%s C | DieTemp=%s C | Delta(MAX-TMP102)=%s C%s\n",
-                   (max_cfg & MAX17260_CFG_TSEL_MASK) ? "NTC1(B3435)" : "Die(TSel=0)",
+                   ntc_active ? "NTC1(B3435)" : "Die(TSel=0)",
                    ntc_buf, die_buf, delta_buf,
-                   (delta_mc > 10000 || delta_mc < -10000) ? "  <-- WARN: >10C delta (check NTC1 soldering!)" : "");
+                   ntc_delta_warn ? "  <-- WARN: >10C delta (check NTC1 soldering!)" : "");
         }
     }
 
@@ -379,7 +381,7 @@ esp_err_t board_verify_read_temps(const board_verify_ctx_t *ctx, bool verbose)
     return read_temps_internal(ctx, verbose, NULL, NULL);
 }
 
-static esp_err_t read_battery_internal(const board_verify_ctx_t *ctx, bool force_ez,
+static esp_err_t read_battery_internal(const board_verify_ctx_t *ctx, bool apply_ez,
                                        uint32_t cap_mah, uint32_t ichg_ma, uint32_t vempty_mv,
                                        max17260_telemetry_t *out_telem)
 {
@@ -397,32 +399,34 @@ static esp_err_t read_battery_internal(const board_verify_ctx_t *ctx, bool force
         return ESP_ERR_NOT_FOUND;
     }
 
-    max17260_ez_config_t ez_cfg = {
-        .design_cap_mah = (cap_mah > 0U) ? cap_mah : BASE_BAT_DEFAULT_CAP_MAH,
-        .ichg_term_ma = (ichg_ma > 0U) ? ichg_ma : BASE_BAT_DEFAULT_ICHGTERM_MA,
-        .vempty_mv = (vempty_mv > 0U) ? vempty_mv : BASE_BAT_DEFAULT_VEMPTY_MV,
-        .vrecovery_mv = BASE_BAT_DEFAULT_VRECOV_MV,
-        .r100_ntc = false,       /* NTC1 is 10 kOhm */
-        .vchg_high = false,      /* 4.2 V 1S Li-Ion */
-        .model_id = 0,           /* Standard LiCoO2 */
-        .use_external_ntc = true,/* Enable NTC1 B3435 on MAX_TH */
-    };
+    if (apply_ez) {
+        max17260_ez_config_t ez_cfg = {
+            .design_cap_mah = (cap_mah > 0U) ? cap_mah : BASE_BAT_DEFAULT_CAP_MAH,
+            .ichg_term_ma = (ichg_ma > 0U) ? ichg_ma : BASE_BAT_DEFAULT_ICHGTERM_MA,
+            .vempty_mv = (vempty_mv > 0U) ? vempty_mv : BASE_BAT_DEFAULT_VEMPTY_MV,
+            .vrecovery_mv = BASE_BAT_DEFAULT_VRECOV_MV,
+            .r100_ntc = false,       /* NTC1 is 10 kOhm */
+            .vchg_high = false,      /* 4.2 V 1S Li-Ion */
+            .model_id = 0,           /* Standard LiCoO2 */
+            .use_external_ntc = true,/* Enable NTC1 B3435 on MAX_TH */
+        };
 
-    bool ran_ez = false;
-    esp_err_t err = max17260_ez_setup(&ctx->max17260, &ez_cfg, force_ez, &ran_ez);
-    if (err != ESP_OK) {
-        printf("[MAX17260 @0x%02X] EZ setup failed: %s\n", BASE_I2C_ADDR_MAX17260, esp_err_to_name(err));
-        return err;
-    }
-    if (ran_ez) {
-        /* ModelGauge m5 output registers become valid 351 ms after EZ config (Datasheet p.19) */
-        printf("[MAX17260 @0x%02X] Applied EZ config (Cap=%" PRIu32 "mAh, IChgTerm=%" PRIu32 "mA, VEmpty=%" PRIu32 "mV); waiting 360 ms...\n",
-               BASE_I2C_ADDR_MAX17260, ez_cfg.design_cap_mah, ez_cfg.ichg_term_ma, ez_cfg.vempty_mv);
-        vTaskDelay(pdMS_TO_TICKS(360));
+        bool ran_ez = false;
+        esp_err_t ez_err = max17260_ez_setup(&ctx->max17260, &ez_cfg, true, &ran_ez);
+        if (ez_err != ESP_OK) {
+            printf("[MAX17260 @0x%02X] EZ setup failed: %s\n", BASE_I2C_ADDR_MAX17260, esp_err_to_name(ez_err));
+            return ez_err;
+        }
+        if (ran_ez) {
+            /* ModelGauge m5 output registers become valid 351 ms after EZ config (Datasheet p.19) */
+            printf("[MAX17260 @0x%02X] Applied EZ config (Cap=%" PRIu32 "mAh, IChgTerm=%" PRIu32 "mA, VEmpty=%" PRIu32 "mV); waiting 360 ms...\n",
+                   BASE_I2C_ADDR_MAX17260, ez_cfg.design_cap_mah, ez_cfg.ichg_term_ma, ez_cfg.vempty_mv);
+            vTaskDelay(pdMS_TO_TICKS(360));
+        }
     }
 
     max17260_telemetry_t t = {0};
-    err = max17260_read_telemetry(&ctx->max17260, &t);
+    esp_err_t err = max17260_read_telemetry(&ctx->max17260, &t);
     if (err != ESP_OK) {
         printf("[MAX17260 @0x%02X] Telemetry read failed: %s\n",
                BASE_I2C_ADDR_MAX17260, esp_err_to_name(err));
@@ -444,10 +448,14 @@ static esp_err_t read_battery_internal(const board_verify_ctx_t *ctx, bool force
            t.current_ma, t.avg_current_ma, t.power_mw, (unsigned)BASE_RSENSE_MOHM);
     printf("  SOC      : %" PRIu32 ".%02" PRIu32 "%% | RepCap: %" PRIu32 " / FullCap: %" PRIu32 " mAh\n",
            t.rep_soc_x100 / 100U, t.rep_soc_x100 % 100U, t.rep_cap_mah, t.full_cap_mah);
-    printf("  Temp     : NTC1=%s C | Die=%s C | Config=0x%04X (TSel=%u, ETHRM=%u)\n",
+    printf("  Temp     : %s=%s C | Die=%s C | Config=0x%04X (TSel=%u, ETHRM=%u)\n",
+           (t.config & MAX17260_CFG_TSEL_MASK) ? "NTC1" : "Die(TSel=0)",
            ntc_buf, die_buf, t.config,
            (t.config & MAX17260_CFG_TSEL_MASK) ? 1U : 0U,
            (t.config & MAX17260_CFG_ETHRM_MASK) ? 1U : 0U);
+    if (t.por_flag) {
+        printf("  NOTE     : Status.POR=1 (unconfigured). Run 'bat init <cap_mah> [ichg_ma] [vempty_mv]' to load EZ model & enable NTC1.\n");
+    }
     if (t.current_ma < 0) {
         printf("  TTE      : %" PRIu32 " s (%.1f min)\n", t.tte_sec, (double)t.tte_sec / 60.0);
     } else if (t.current_ma > 0) {
@@ -460,10 +468,10 @@ static esp_err_t read_battery_internal(const board_verify_ctx_t *ctx, bool force
     return ESP_OK;
 }
 
-esp_err_t board_verify_read_battery(const board_verify_ctx_t *ctx, bool force_ez,
+esp_err_t board_verify_read_battery(const board_verify_ctx_t *ctx, bool apply_ez,
                                     uint32_t cap_mah, uint32_t ichg_ma, uint32_t vempty_mv)
 {
-    return read_battery_internal(ctx, force_ez, cap_mah, ichg_ma, vempty_mv, NULL);
+    return read_battery_internal(ctx, apply_ez, cap_mah, ichg_ma, vempty_mv, NULL);
 }
 
 esp_err_t board_verify_sample_analog(void)
@@ -588,10 +596,22 @@ esp_err_t board_verify_gpio_read(void)
     return ESP_OK;
 }
 
+/*
+ * Release pin to true High-Z floating input.
+ * Note: ESP-IDF gpio_reset_pin() enables internal pull-up (~45 kOhm), which would
+ * bias shared analog channels (e.g. D3/GPIO4 on J_ANALOG.6) if left enabled.
+ */
 static void release_pin_highz(int gpio)
 {
     gpio_reset_pin((gpio_num_t)gpio);
-    gpio_set_direction((gpio_num_t)gpio, GPIO_MODE_INPUT);
+    gpio_config_t cfg = {
+        .pin_bit_mask = (1ULL << gpio),
+        .mode = GPIO_MODE_INPUT,
+        .pull_up_en = GPIO_PULLUP_DISABLE,
+        .pull_down_en = GPIO_PULLDOWN_DISABLE,
+        .intr_type = GPIO_INTR_DISABLE,
+    };
+    gpio_config(&cfg);
 }
 
 esp_err_t board_verify_uart_loopback(void)
@@ -734,15 +754,15 @@ esp_err_t board_verify_run_selftest(const board_verify_ctx_t *ctx, board_selftes
     board_verify_print_info();
     board_verify_i2c_scan(ctx, &s.i2c_device_count);
 
-    /* 1. Conditional U2 MAX17260 (0x36 on VBAT_CELL) FIRST so EZ/NTC1 is configured
-     *    before the TMP102 <-> MAX17260 NTC1 temperature cross-check runs. */
+    /* 1. Conditional U2 MAX17260 (0x36 on VBAT_CELL) -- strictly read-only in selftest
+     *    so boot never silently writes assumed capacity or clears Status.POR. */
     max17260_telemetry_t bat_telem = {0};
     esp_err_t bat_err = read_battery_internal(
-        ctx, false, BASE_BAT_DEFAULT_CAP_MAH, BASE_BAT_DEFAULT_ICHGTERM_MA,
-        BASE_BAT_DEFAULT_VEMPTY_MV, &bat_telem);
+        ctx, false, 0U, 0U, 0U, &bat_telem);
     if (bat_err == ESP_OK) {
         s.max17260_present = true;
         s.max17260_ok = true;
+        s.max17260_por_pending = bat_telem.por_flag;
         max17260_vbat_band_t band = max17260_classify_vbat(bat_telem.vcell_mv);
         s.max17260_vbat_warn = (band != MAX17260_VBAT_NORMAL);
     } else if (bat_err == ESP_ERR_NOT_FOUND) {
@@ -777,7 +797,8 @@ esp_err_t board_verify_run_selftest(const board_verify_ctx_t *ctx, board_selftes
     printf("  U2 MAX17260 (0x36, VBAT)   : %s\n",
            !s.max17260_present ? "SKIP (USB-only / no battery)" :
            !s.max17260_ok ? "FAIL" :
-           s.max17260_vbat_warn ? "WARN (VBAT outside 3.00-4.275V)" : "PASS");
+           s.max17260_vbat_warn ? "WARN (VBAT outside 3.00-4.275V)" :
+           s.max17260_por_pending ? "PASS (POR=1, run 'bat init <cap_mah>')" : "PASS");
     printf("  J_ANALOG Passive ADC1      : %s\n", s.adc_ok ? "PASS" : "FAIL");
     printf("  Bench Loopback Tests       : run 'uart-loop' and 'spi-loop' with jumpers\n");
     printf("===================================================================\n");

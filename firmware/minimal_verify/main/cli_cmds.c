@@ -4,6 +4,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/select.h>
+#include <unistd.h>
 
 #include "base_v14_1_pins.h"
 #include "esp_console.h"
@@ -58,13 +60,13 @@ static int cmd_temp(int argc, char **argv)
 
 static int cmd_bat(int argc, char **argv)
 {
-    bool force_ez = false;
+    bool apply_ez = false;
     uint32_t cap_mah = BASE_BAT_DEFAULT_CAP_MAH;
     uint32_t ichg_ma = BASE_BAT_DEFAULT_ICHGTERM_MA;
     uint32_t vempty_mv = BASE_BAT_DEFAULT_VEMPTY_MV;
 
     if (argc >= 2 && strcmp(argv[1], "init") == 0) {
-        force_ez = true;
+        apply_ez = true;
         if (argc >= 3 && !parse_u32(argv[2], &cap_mah)) {
             printf("Usage: bat [init <cap_mah> [ichg_ma] [vempty_mv]]\n");
             return 1;
@@ -81,11 +83,13 @@ static int cmd_bat(int argc, char **argv)
             printf("Usage: bat [init <cap_mah> [ichg_ma] [vempty_mv]]\n");
             return 1;
         }
-        if (!max17260_ez_params_valid(cap_mah, ichg_ma, vempty_mv, BASE_BAT_DEFAULT_VRECOV_MV)) {
-            printf("Invalid EZ parameters. Allowed ranges:\n"
+        if (!max17260_ez_params_valid_for_rsense(cap_mah, ichg_ma, vempty_mv,
+                                                 BASE_BAT_DEFAULT_VRECOV_MV, BASE_RSENSE_MOHM)) {
+            printf("Invalid EZ parameters for RSENSE=%u mOhm. Allowed ranges:\n"
                    "  cap_mah   : %u..%u mAh\n"
                    "  ichg_ma   : %u..%u mA\n"
                    "  vempty_mv : %u..%u mV (must be < vrecovery %u mV)\n",
+                   (unsigned)BASE_RSENSE_MOHM,
                    (unsigned)MAX17260_CAP_MIN_MAH, (unsigned)MAX17260_CAP_MAX_MAH,
                    (unsigned)MAX17260_ICHG_MIN_MA, (unsigned)MAX17260_ICHG_MAX_MA,
                    (unsigned)MAX17260_VEMPTY_MIN_MV, (unsigned)MAX17260_VEMPTY_MAX_MV,
@@ -97,7 +101,7 @@ static int cmd_bat(int argc, char **argv)
         return 1;
     }
 
-    return (board_verify_read_battery(s_ctx, force_ez, cap_mah, ichg_ma, vempty_mv) == ESP_OK) ? 0 : 1;
+    return (board_verify_read_battery(s_ctx, apply_ez, cap_mah, ichg_ma, vempty_mv) == ESP_OK) ? 0 : 1;
 }
 
 static int cmd_adc(int argc, char **argv)
@@ -152,21 +156,61 @@ static int cmd_led(int argc, char **argv)
     return 0;
 }
 
+#define WATCH_MAX_DURATION_MS  600000ULL /* 10 minutes max */
+#define WATCH_POLL_SLICE_MS    50U
+
+static bool watch_wait_interruptible(uint32_t wait_ms)
+{
+    uint32_t remaining = wait_ms;
+    while (remaining > 0U) {
+        uint32_t slice = (remaining > WATCH_POLL_SLICE_MS) ? WATCH_POLL_SLICE_MS : remaining;
+        fd_set rfds;
+        FD_ZERO(&rfds);
+        FD_SET(STDIN_FILENO, &rfds);
+        struct timeval tv = {
+            .tv_sec = (time_t)(slice / 1000U),
+            .tv_usec = (suseconds_t)((slice % 1000U) * 1000U),
+        };
+        int ready = select(STDIN_FILENO + 1, &rfds, NULL, NULL, &tv);
+        if (ready > 0 && FD_ISSET(STDIN_FILENO, &rfds)) {
+            char ch = 0;
+            ssize_t n = read(STDIN_FILENO, &ch, 1);
+            (void)n;
+            return true;
+        }
+        if (ready < 0) {
+            /* Fallback if VFS select is unavailable */
+            vTaskDelay(pdMS_TO_TICKS(slice));
+        }
+        remaining -= slice;
+    }
+    return false;
+}
+
 static int cmd_watch(int argc, char **argv)
 {
     uint32_t count = 10;
     uint32_t period_ms = 1000;
 
-    if (argc >= 2 && (!parse_u32(argv[1], &count) || count == 0U || count > 3600U)) {
-        printf("Usage: watch [count 1..3600] [period_ms 200..60000]\n");
+    if (argc >= 2 && (!parse_u32(argv[1], &count) || count == 0U || count > 3000U)) {
+        printf("Usage: watch [count 1..3000] [period_ms 200..60000] (total <= 10 min)\n");
         return 1;
     }
     if (argc >= 3 && (!parse_u32(argv[2], &period_ms) || period_ms < 200U || period_ms > 60000U)) {
-        printf("Usage: watch [count 1..3600] [period_ms 200..60000]\n");
+        printf("Usage: watch [count 1..3000] [period_ms 200..60000] (total <= 10 min)\n");
+        return 1;
+    }
+    if (argc >= 4) {
+        printf("Usage: watch [count 1..3000] [period_ms 200..60000] (total <= 10 min)\n");
+        return 1;
+    }
+    if ((uint64_t)count * (uint64_t)period_ms > WATCH_MAX_DURATION_MS) {
+        printf("Watch duration exceeds 10 min cap (count * period_ms <= %llu ms).\n",
+               (unsigned long long)WATCH_MAX_DURATION_MS);
         return 1;
     }
 
-    printf("Watching telemetry (%lu samples, %lu ms period)...\n",
+    printf("Watching telemetry (%lu samples, %lu ms period; press any key to stop)...\n",
            (unsigned long)count, (unsigned long)period_ms);
     for (uint32_t i = 1; i <= count; ++i) {
         printf("\n--- Sample %lu/%lu ---\n", (unsigned long)i, (unsigned long)count);
@@ -174,13 +218,13 @@ static int cmd_watch(int argc, char **argv)
                             max17260_probe(&s_ctx->max17260) == ESP_OK);
         board_verify_read_temps(s_ctx, false);
         if (bat_present) {
-            board_verify_read_battery(s_ctx, false, BASE_BAT_DEFAULT_CAP_MAH,
-                                      BASE_BAT_DEFAULT_ICHGTERM_MA, BASE_BAT_DEFAULT_VEMPTY_MV);
+            board_verify_read_battery(s_ctx, false, 0U, 0U, 0U);
         } else {
             printf("[MAX17260 @0x%02X] USB-only / no battery\n", BASE_I2C_ADDR_MAX17260);
         }
-        if (i < count) {
-            vTaskDelay(pdMS_TO_TICKS(period_ms));
+        if (i < count && watch_wait_interruptible(period_ms)) {
+            printf("\nWatch stopped by user.\n");
+            break;
         }
     }
     return 0;

@@ -52,6 +52,7 @@ extern "C" {
 #define MAX17260_CFG_TSEL_MASK       (1U << 15) /* 1 = external NTC thermistor, 0 = die temp */
 #define MAX17260_CFG_TEN_MASK        (1U << 9)  /* 1 = enable temperature channel */
 #define MAX17260_CFG_TEX_MASK        (1U << 8)  /* 0 = use IC's own measurement */
+#define MAX17260_CFG_RESERVED_MASK   (1U << 5)  /* Must be written 0 per Datasheet Table 5 */
 #define MAX17260_CFG_ETHRM_MASK      (1U << 4)  /* 1 = enable TH pin measurement */
 
 #define MAX17260_MODELCFG_REFRESH    (1U << 15)
@@ -93,6 +94,10 @@ uint32_t max17260_raw_to_seconds(uint16_t raw_time);
 #define MAX17260_VEMPTY_MAX_MV       3800U
 #define MAX17260_VRECOV_MIN_MV       2600U
 #define MAX17260_VRECOV_MAX_MV       4200U
+
+bool max17260_ez_params_valid_for_rsense(uint32_t design_cap_mah, uint32_t ichg_term_ma,
+                                         uint32_t vempty_mv, uint32_t vrecovery_mv,
+                                         uint32_t rsense_mohm);
 
 bool max17260_ez_params_valid(uint32_t design_cap_mah, uint32_t ichg_term_ma,
                               uint32_t vempty_mv, uint32_t vrecovery_mv);

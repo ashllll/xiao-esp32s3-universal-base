@@ -7,20 +7,53 @@
     1. Automatically activates ESP-IDF (from $env:IDF_PATH, -IdfProfile, or eim_idf.json).
     2. Works around Windows Python 3.13 + GCC spec-file ANSI codepage bugs when
        the repository path contains non-ASCII characters by syncing source files
-       into a short ASCII staging workspace under $env:LOCALAPPDATA (preserving
-       incremental Ninja/ccache build speed and keeping the repo clean).
-    3. Never hardcodes machine-specific user paths.
+       into a per-worktree ASCII staging workspace under $env:LOCALAPPDATA
+       (isolated by a hash of the project path, preserving incremental Ninja/ccache speed).
+    3. Tracks sdkconfig.defaults SHA-256 and automatically deletes stale sdkconfig
+       whenever sdkconfig.defaults changes so sdkconfig.defaults remains the single source of truth.
+    4. Fails closed in -Action test when MSVC is unavailable unless -AllowSkipNativeTests is passed.
+    5. Never hardcodes machine-specific user paths.
 #>
 [CmdletBinding()]
 param(
     [ValidateSet("build", "size", "flash", "monitor", "flash-monitor", "fullclean", "test")]
     [string]$Action = "build",
     [string]$Port = "",
-    [string]$IdfProfile = ""
+    [string]$IdfProfile = "",
+    [switch]$AllowSkipNativeTests
 )
 
 $ErrorActionPreference = "Stop"
 $ProjectDir = Split-Path -Parent $MyInvocation.MyCommand.Path
+
+function Get-ShortSha256 {
+    param([string]$Text)
+    $sha = [System.Security.Cryptography.SHA256]::Create()
+    try {
+        $bytes = [System.Text.Encoding]::UTF8.GetBytes($Text)
+        $hash = $sha.ComputeHash($bytes)
+        return ([System.BitConverter]::ToString($hash).Replace("-", "").ToLowerInvariant()).Substring(0, 8)
+    } finally {
+        $sha.Dispose()
+    }
+}
+
+function Sync-SdkconfigDefaultsState {
+    param([string]$WorkDir)
+    $defaultsFile = Join-Path $WorkDir "sdkconfig.defaults"
+    $sdkconfigFile = Join-Path $WorkDir "sdkconfig"
+    $stampFile = Join-Path $WorkDir ".sdkconfig.defaults.sha256"
+    if (-not (Test-Path $defaultsFile)) {
+        return
+    }
+    $currentHash = (Get-FileHash -Algorithm SHA256 -Path $defaultsFile).Hash.ToLowerInvariant()
+    $prevHash = if (Test-Path $stampFile) { (Get-Content $stampFile -Raw).Trim().ToLowerInvariant() } else { "" }
+    if ((Test-Path $sdkconfigFile) -and ($currentHash -ne $prevHash)) {
+        Write-Host "==> sdkconfig.defaults changed; removing stale sdkconfig to regenerate from defaults."
+        Remove-Item -Force $sdkconfigFile
+    }
+    Set-Content -Path $stampFile -Value $currentHash -NoNewline
+}
 
 function Resolve-IdfProfile {
     param([string]$ExplicitPath)
@@ -71,11 +104,16 @@ if ($Action -eq "test") {
         }
     }
     if (-not $vsDevCmd) {
-        Write-Warning "MSVC BuildTools not detected via vswhere; skipping native C codec test compilation."
-        exit 0
+        if ($AllowSkipNativeTests) {
+            Write-Warning "MSVC BuildTools not detected via vswhere; skipping native C codec tests (-AllowSkipNativeTests)."
+            exit 0
+        }
+        Write-Error "MSVC BuildTools not detected via vswhere; cannot run host C codec tests. Pass -AllowSkipNativeTests to bypass."
+        exit 1
     }
 
-    $tmpOut = Join-Path $env:TEMP "xiao-base-host-test"
+    $worktreeId = Get-ShortSha256 -Text $ProjectDir.ToLowerInvariant()
+    $tmpOut = Join-Path $env:TEMP "xiao-base-host-test-$worktreeId"
     New-Item -ItemType Directory -Force -Path $tmpOut | Out-Null
     $exePath = Join-Path $tmpOut "test_codecs.exe"
     $cmdLine = "`"$vsDevCmd`" -arch=amd64 >nul && cl /nologo /W4 /WX /utf-8 " +
@@ -111,7 +149,8 @@ $needsAsciiWorkaround = ($ProjectDir -match "[^\x00-\x7F]")
 
 if ($needsAsciiWorkaround) {
     $stageRoot = if ($env:LOCALAPPDATA) { $env:LOCALAPPDATA } else { $env:TEMP }
-    $workDir = Join-Path $stageRoot "xiao-base-v141-fw"
+    $worktreeId = Get-ShortSha256 -Text $ProjectDir.ToLowerInvariant()
+    $workDir = Join-Path $stageRoot "xiao-base-v141-$worktreeId"
     if ($Action -eq "fullclean") {
         if (Test-Path $workDir) {
             Remove-Item -Recurse -Force $workDir
@@ -121,12 +160,12 @@ if ($needsAsciiWorkaround) {
     }
     New-Item -ItemType Directory -Force -Path $workDir | Out-Null
     # Sync source tree (excluding build/sdkconfig/tests) while preserving timestamps for fast incremental builds
-    $null = robocopy "$ProjectDir" "$workDir" /MIR /XD build managed_components tests .git /XF sdkconfig sdkconfig.old build.ps1 README.md /NFL /NDL /NJH /NJS /NP
+    $null = robocopy "$ProjectDir" "$workDir" /MIR /XD build managed_components tests .git /XF sdkconfig sdkconfig.old .sdkconfig.defaults.sha256 build.ps1 README.md /NFL /NDL /NJH /NJS /NP
     if ($LASTEXITCODE -ge 8) {
         throw "robocopy staging sync failed with exit code $LASTEXITCODE"
     }
     $LASTEXITCODE = 0
-    Write-Host "==> Synced non-ASCII project to ASCII staging workspace: $workDir"
+    Write-Host "==> Synced non-ASCII project to per-worktree ASCII staging workspace: $workDir"
 }
 
 Push-Location $workDir
@@ -140,8 +179,10 @@ try {
         "fullclean" {
             idf.py fullclean
             if (Test-Path "sdkconfig") { Remove-Item -Force "sdkconfig" }
+            if (Test-Path ".sdkconfig.defaults.sha256") { Remove-Item -Force ".sdkconfig.defaults.sha256" }
         }
         "build" {
+            Sync-SdkconfigDefaultsState -WorkDir $workDir
             if (-not (Test-Path "sdkconfig")) {
                 idf.py set-target esp32s3
                 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

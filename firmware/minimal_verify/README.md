@@ -12,7 +12,7 @@
 | 用户 LED | `GPIO21`（低电平点亮） | `XIAO_3V3` | 后台心跳灯（慢闪=PASS / 双闪=WARN / 快闪=FAIL） | 肉眼可见心跳状态 |
 | `I2C0` 总线 | `D4_SDA=GPIO5`, `D5_SCL=GPIO6`（板载 `R1/R2 2.2 kΩ` 上拉至 `XIAO_3V3`） | `XIAO_3V3` | 100 kHz 扫描 `0x08..0x77` | 必须见 `0x49`；接电池时见 `0x36`；`0x48` 默认空置供外接 `ADS1115` |
 | 板载温感 `U5` | `TMP102AIDRLR` @ **`0x49`**（`ADD0=XIAO_3V3`） | `XIAO_3V3` | 自动读取配置寄存器（校验 `R1:R0=11`）与温度 | 室温正常、`<75 °C`（`≥85 °C` 触发 `X5R` 电容温限告警） |
-| 高边库伦计 `U2` | `MAX17260SETD+` @ **`0x36`**（`RSENSE=10 mΩ`、`NTC1=10 kΩ B3435`） | **`VBAT_CELL`** | 探测 `0x36`；若 `POR=1` 自动跑 ModelGauge m5 EZ 初始化（保留 `CSEL`）并启用外部 `NTC1` | **纯 USB 供电无电池时 NACK 属正常**（`Q2` 阻断倒灌）；接 1S 电池（`≤4.35 V`）后应 ACK，确认 `CSEL=1`（高边采样）且 `NTC1` 与 `TMP102` 温差合理 |
+| 高边库伦计 `U2` | `MAX17260SETD+` @ **`0x36`**（`RSENSE=10 mΩ`、`NTC1=10 kΩ B3435`） | **`VBAT_CELL`** | 探测 `0x36` 并**严格只读**遥测；若 `POR=1` 提示运行 `bat init <cap_mah>`（不静默覆写容量） | **纯 USB 供电无电池时 NACK 属正常**（`Q2` 阻断倒灌）；接 1S 电池（`≤4.35 V`）后应 ACK，确认 `CSEL=1`（高边采样），执行 `bat init` 后核对 `NTC1` 与 `TMP102` 温差 |
 | 模拟口 `J_ANALOG` | `D0..D3 = GPIO1..4`（`ADC1_CH0..3`） | `ANA_3V3` 滤波域 | 被动高阻采样 8 次均值 + 曲线拟合校准 | 无驱动安全采样（注意 `D3/GPIO4` 与 `J_SPI.6` 共用） |
 | `J_UART` / `J_DEBUG_B` | `D6_TX=GPIO43`, `D7_RX=GPIO44` | `EXT_3V3` | **按需命令** `uart-loop`（测完自动释放高阻） | 短接 `J_UART.3↔4` 或 `J_DEBUG_B.4↔5` 后精确回环 |
 | `J_SPI` | `D8_SCK=GPIO7`, `D9_MISO=GPIO8`, `D10_MOSI=GPIO9`, `D3_CS=GPIO4` | `EXT_3V3` | **按需命令** `spi-loop`（1 MHz，测完自动释放高阻） | 断开 `J_ANALOG.6` 并短接 `J_SPI.4↔5` 后 16 B 全双工回环精确匹配 |
@@ -24,7 +24,7 @@
 
 ## 2. 构建、烧录与交互命令（Windows PowerShell / ESP-IDF v6.1）
 
-推荐使用自带的 [`build.ps1`](build.ps1)（自动发现并激活 ESP-IDF、校验 `xtensa-esp32s3-elf-gcc`，并在仓库路径含中文字符时自动同步源码到 `%LOCALAPPDATA%\xiao-base-v141-fw` 纯 ASCII 短路径以规避 Windows 下 GCC `picolibc.specs` 编码报错）：
+推荐使用自带的 [`build.ps1`](build.ps1)（自动发现并激活 ESP-IDF、校验 `xtensa-esp32s3-elf-gcc`、按 `sdkconfig.defaults` SHA-256 自动刷新过期 `sdkconfig`，并在仓库路径含中文字符时自动按工作树哈希隔离同步源码至 `%LOCALAPPDATA%\xiao-base-v141-<hash8>` 纯 ASCII 短路径以规避 Windows 下 GCC `picolibc.specs` 编码报错）：
 
 ```powershell
 # 运行主机侧契约校验 + 纯 C 编解码单元测试
@@ -54,13 +54,13 @@ idf.py -p COMx flash monitor
 - `selftest`：重新执行非破坏性全项自检并输出汇总表
 - `i2c-scan`：扫描 `I2C0` 总线设备并标注已知地址
 - `temp`：读取 `TMP102 (0x49)` 与 `MAX17260` `NTC1` / `DieTemp` 温差对照
-- `bat [init <cap_mah> [ichg_ma] [vempty_mv]]`：读取电池遥测，或按实际电芯容量重跑 EZ 初始化（例：`bat init 1000 50 3300`）
+- `bat [init <cap_mah> [ichg_ma] [vempty_mv]]`：无参数时**只读**电池遥测；加 `init` 按实际电芯容量写入 EZ 模型、启用 `NTC1` 并清除 `POR`（例：`bat init 1000 50 3300`）
 - `adc`：被动采样 `J_ANALOG` 四路 ADC1 电压
 - `gpio-read`：被动读取数字引脚当前电平
 - `uart-loop`：`J_UART` / `J_DEBUG_B` 回环测试（需先短接 `D6_TX↔D7_RX`）
 - `spi-loop`：`J_SPI` 全双工回环测试（需先短接 `MISO↔MOSI` 且断开 `J_ANALOG.6`）
 - `led <on|off|ok|warn|fail>`：手动控制 XIAO 用户 LED
-- `watch [count] [period_ms]`：周期打印温度与电池实时遥测
+- `watch [count] [period_ms]`：周期打印温度与电池实时遥测（总时长上限 10 分钟，期间按任意键可中止）
 
 ## 3. 驱动选型与主机验证边界
 

@@ -8,6 +8,7 @@ build/
 firmware/**/build/
 firmware/**/sdkconfig
 firmware/**/sdkconfig.old
+firmware/**/.sdkconfig.defaults.sha256
 firmware/**/managed_components/
 *.bin
 *.elf
