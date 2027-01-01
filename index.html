@@ -1,0 +1,745 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Seeed XIAO ESP32-S3 通用 2.54 mm 排母扩展底座（v14.1）设计文件、制造归档与零信任验证记录">
+      
+      
+      
+        <link rel="canonical" href="https://ashllll.github.io/xiao-esp32s3-universal-base/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>XIAO ESP32-S3 通用扩展底座</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#xiao-esp32-s3-254-mm" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="." title="XIAO ESP32-S3 通用扩展底座" class="md-header__button md-logo" aria-label="XIAO ESP32-S3 通用扩展底座" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            XIAO ESP32-S3 通用扩展底座
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              首页
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/ashllll/xiao-esp32s3-universal-base" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    ashllll/xiao-esp32s3-universal-base
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="." title="XIAO ESP32-S3 通用扩展底座" class="md-nav__button md-logo" aria-label="XIAO ESP32-S3 通用扩展底座" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    XIAO ESP32-S3 通用扩展底座
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/ashllll/xiao-esp32s3-universal-base" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    ashllll/xiao-esp32s3-universal-base
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="." class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#3d-pcb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        成品外观、3D 模型、四层 PCB 与双页原理图展示
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="成品外观、3D 模型、四层 PCB 与双页原理图展示">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-3d" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 成品与 3D 装配模型
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-pcb-gerber" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 对称四层 PCB 版图与 Gerber 叠层
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-a4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 双页 A4 原理图设计
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. 双页 A4 原理图设计">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sheet-121_pwr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sheet 1/2：1_PWR — 电池防反接、锂电保护、双源切换与同步升降压
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sheet-222_mcu-xiao-s3-max17260tmp102-0x49" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sheet 2/2：2_MCU — XIAO-S3 排母+顶针、MAX17260、TMP102 (0x49) 与扩展接口
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v14164-a4-580-475-mm-pcb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        当前版本：v14.1（64 器件双页 A4 原理图 · 58.0 × 47.5 mm 对称四层 PCB）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        关键电气与装配要点
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        文件入口
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#3d-pcb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        成品外观、3D 模型、四层 PCB 与双页原理图展示
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="成品外观、3D 模型、四层 PCB 与双页原理图展示">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-3d" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 成品与 3D 装配模型
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-pcb-gerber" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 对称四层 PCB 版图与 Gerber 叠层
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-a4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 双页 A4 原理图设计
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. 双页 A4 原理图设计">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sheet-121_pwr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sheet 1/2：1_PWR — 电池防反接、锂电保护、双源切换与同步升降压
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sheet-222_mcu-xiao-s3-max17260tmp102-0x49" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sheet 2/2：2_MCU — XIAO-S3 排母+顶针、MAX17260、TMP102 (0x49) 与扩展接口
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v14164-a4-580-475-mm-pcb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        当前版本：v14.1（64 器件双页 A4 原理图 · 58.0 × 47.5 mm 对称四层 PCB）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        关键电气与装配要点
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        文件入口
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="xiao-esp32-s3-254-mm">XIAO ESP32-S3 通用 2.54 mm 排母扩展底座</h1>
+<p>本仓库保存面向 <strong>Seeed XIAO ESP32-S3</strong> 的 2.54 mm 排母通用扩展底座设计工程、制造归档、原厂数据手册与零信任验证证据（旧版实验固件已移出本仓库）。</p>
+<blockquote>
+<p><strong>兼容性硬约束</strong>：板载 10 颗底部弹簧顶针仅匹配 <strong>Seeed XIAO ESP32-S3</strong> 官方底面测试焊盘（实测坐标偏差 <code>≤0.001 mm</code>），<strong>不兼容 XIAO ESP32-C3 / C6</strong>。</p>
+</blockquote>
+<h2 id="3d-pcb">成品外观、3D 模型、四层 PCB 与双页原理图展示</h2>
+<h3 id="1-3d">1. 成品与 3D 装配模型</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">3D 顶层等轴测成品渲染</th>
+<th style="text-align: center;">2D 顶层成品预览</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><img alt="3D Top Isometric" src="assets/hardware/pcb-3d-top-iso.png" /></td>
+<td style="text-align: center;"><img alt="2D Top Finished" src="assets/hardware/pcb-2d-finished-top.png" /></td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>3D 顶层正视装配图</strong></td>
+<td style="text-align: center;"><strong>3D 底层等轴测成品图</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;"><img alt="3D Top Orthographic" src="assets/hardware/pcb-3d-top-ortho.png" /></td>
+<td style="text-align: center;"><img alt="3D Bottom Isometric" src="assets/hardware/pcb-3d-bottom-iso.png" /></td>
+</tr>
+</tbody>
+</table>
+<h3 id="2-pcb-gerber">2. 对称四层 PCB 版图与 Gerber 叠层</h3>
+<p><img alt="PCB All Layers CAD Layout" src="assets/hardware/pcb-layout-all-layers.png" /></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">EDA 顶层设计（<code>L1 Top</code>）</th>
+<th style="text-align: center;">EDA 底层设计（<code>L4 Bottom</code>）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><img alt="PCB Top Layout" src="assets/hardware/pcb-layout-top.png" /></td>
+<td style="text-align: center;"><img alt="PCB Bottom Layout" src="assets/hardware/pcb-layout-bottom.png" /></td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong><code>L1 Top (.GTL)</code></strong></td>
+<td style="text-align: center;"><strong><code>L2 GND (.G1)</code></strong></td>
+</tr>
+<tr>
+<td style="text-align: center;"><img alt="Gerber L1 Top" src="assets/hardware/gerber-L1-top.png" /></td>
+<td style="text-align: center;"><img alt="Gerber L2 GND" src="assets/hardware/gerber-L2-gnd.png" /></td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong><code>L3 PWR (.G2)</code></strong></td>
+<td style="text-align: center;"><strong><code>L4 Bottom (.GBL)</code></strong></td>
+</tr>
+<tr>
+<td style="text-align: center;"><img alt="Gerber L3 PWR" src="assets/hardware/gerber-L3-pwr.png" /></td>
+<td style="text-align: center;"><img alt="Gerber L4 Bottom" src="assets/hardware/gerber-L4-bottom.png" /></td>
+</tr>
+</tbody>
+</table>
+<h3 id="3-a4">3. 双页 A4 原理图设计</h3>
+<h4 id="sheet-121_pwr">Sheet 1/2：<code>1_PWR</code> — 电池防反接、锂电保护、双源切换与同步升降压</h4>
+<p><img alt="Schematic Sheet 1_PWR" src="assets/hardware/sch-1-pwr.png" /></p>
+<h4 id="sheet-222_mcu-xiao-s3-max17260tmp102-0x49">Sheet 2/2：<code>2_MCU</code> — XIAO-S3 排母+顶针、MAX17260、TMP102 (<code>0x49</code>) 与扩展接口</h4>
+<p><img alt="Schematic Sheet 2_MCU" src="assets/hardware/sch-2-mcu.png" /></p>
+<h2 id="v14164-a4-580-475-mm-pcb">当前版本：v14.1（64 器件双页 A4 原理图 · 58.0 × 47.5 mm 对称四层 PCB）</h2>
+<ul>
+<li><strong>原理图</strong>：双页 A4（<code>1_PWR</code> 电源与保护 + <code>2_MCU</code> 主控与接口），<strong>64 器件 / 42 条显式命名网络（0 条 <code>$2N*</code> 自动网名） / 208 引脚（202 连接 + 6 显式 NC）</strong>；冷重开原生 ERC=<code>[]</code>、<code>check_sch_rules.py</code> <code>0 ERROR / 0 WARN</code>、全图元 <strong>7 类几何重叠全 0</strong>。</li>
+<li><strong>对称四层 PCB</strong>：<strong>58.0 × 47.5 mm</strong>、R2.54 圆角、顶部中央 <strong>26.84 mm</strong> USB-C 插拔净空走廊；嘉立创 <strong><code>JLC04161H-7628</code></strong> 标准 1.6 mm 对称四层叠层（<code>Top / GND_L2 / PWR_L3 / Bottom</code>），天线区四层铜面积 <code>0.000000 mm²</code>。</li>
+<li><strong>零信任冷重开与 Gerber CAM 实测</strong>：</li>
+<li><code>cli_bridge.py --drc</code> <code>passed: true</code>（<code>repourOk: 6, ratlineTotal: 0, detailCount: 0</code>）；</li>
+<li><code>gerber_gate.py --strict-dfm</code> <code>passed: true</code>：<code>177/177</code> 单刀 <code>0.30/0.60 mm</code> 全盖油过孔、<code>72/72</code> 通孔与顶针 <code>0</code> 锡膏、4 颗大散热焊盘 <code>2×2</code> 钢网开窗（<code>50.2%–56.1%</code>）、<code>text_on_solder_mask = 0</code>、64/64 器件 3D STEP 完整；</li>
+<li>四层实际铜间距 <code>0.1302–0.1500 mm</code>；细间距最小阻焊桥 <code>0.1000 mm</code>（<strong>打样必选绿色阻焊 Green Solder Mask</strong>）。</li>
+<li><strong>PCBA 防呆与手册闭环</strong>：<code>24</code> 份本地 <code>%PDF-</code> 原厂手册 <strong>100% 覆盖 30/30 唯一 BOM 料号（64/64 器件）</strong>；配套导出 <strong><code>XIAO_UNIVERSAL_BASE_CPL_SMT_ONLY.{xlsx,csv}</code>（42 行纯贴片清单）</strong>，预剔除耐温 <code>200 °C</code> 的 <code>J_XIAO_L/R</code>（<code>H5.7</code>）与 <code>10× TP_*</code> 后焊顶针；<strong>尚未打样与实板通电验证</strong>。</li>
+</ul>
+<h2 id="_1">关键电气与装配要点</h2>
+<ul>
+<li><strong>机械落座与后焊</strong>：2×1×7P <code>H5.7</code> 矮排母（<code>PM2.54-1x7PZZ-H5.7</code>，塑体最高耐温 <code>200 °C</code>，严禁回流焊）+ 10 颗 <code>YZ160415119P-01</code> 弹簧顶针须在单面 SMT 回流焊后后焊装配，配合塑胶座在 XIAO PCB 下方（2.5 mm）的标配公排针（落座 8.2–9.3 mm）。</li>
+<li><strong>电池保护链</strong>：<code>Q1 (TI CSD25402Q3A)</code> + <code>Q3 (AO3400A)</code> + <code>R5 (100 kΩ) / R10 (1 MΩ) / R11 (10 kΩ)</code> 构成双向零倒灌防反接（过放锁定静态耗电 <code>~25.2 µA</code>，1 个月内补电；插电前必核第三方 PH2.0 红黑极性与 <code>1+ 2-</code> 丝印）；低边 <code>U3 (S-8261ABRMD-G3RT2U)</code> + <code>U4 (FS8205A)</code> + <code>D1 (ESD4V5D3BA 4.5 V TVS，仅限 1S ≤4.35 V 电芯)</code> + <code>F1 (SMD1206P200TF 2.0 A / 6 VDC PTC)</code>。</li>
+<li><strong>双源切换与传感接口</strong>：<code>D2 (SS34)</code> + <strong><code>Q2 (TI CSD25402Q3A)</code></strong> + <code>R9 (2.2 kΩ)</code> → <code>VSYS</code>（满载限 <code>VBAT ≥ 3.0 V</code>）→ <strong><code>U6 (SGM62112-3.3, R8→GND Auto PFM/PWM, 待机 35 µA)</code></strong> 输出独立 <code>EXT_3V3</code>（电池模式 <code>≤0.80 A</code>，高温按 <code>F1</code> 降额；USB 模式 <code>≤1.20 A</code>）；<code>U2 (MAX17260SETD+, 0x36)</code> 配 <strong><code>NTC1 (TDK NTCG163JF103FT1S, 10 kΩ ±1% B3435)</code></strong>；<strong><code>U5 (TMP102AIDRLR)</code> 接 <code>XIAO_3V3</code> 地址 <code>0x49</code></strong>（释放 <code>0x48</code> 供外接 <code>ADS1115</code>）；<code>J_I2C1–4</code> 线序为 <code>GND/3V3/SDA/SCL</code>（勿直插反序 Grove 线）；<code>J_DEBUG_B</code> USB D+/D− 配 <code>D3 (TPD2E2U06QDBZRQ1)</code>。</li>
+</ul>
+<h2 id="_2">文件入口</h2>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v14.1 完整交付包</td>
+<td><code>hardware/XIAO_UNIVERSAL_BASE_V14_1.zip</code>、<code>hardware/XIAO_UNIVERSAL_BASE_V14_1.epro2</code></td>
+</tr>
+<tr>
+<td>v14.1 可编辑工程（<code>.eprj3</code>）</td>
+<td><code>hardware/XIAO-UNIVERSAL-BASE/project/</code></td>
+</tr>
+<tr>
+<td>v14.1 制造文件（含 <code>CPL_SMT_ONLY</code> 42 行纯贴片表）</td>
+<td><code>hardware/XIAO-UNIVERSAL-BASE/manufacturing/</code></td>
+</tr>
+<tr>
+<td>v14.1 设计输入与逐脚网表契约</td>
+<td><code>hardware/XIAO-UNIVERSAL-BASE/design/</code></td>
+</tr>
+<tr>
+<td>设计规范、硬约束与验证证据</td>
+<td><code>hardware/XIAO-UNIVERSAL-BASE/docs/</code></td>
+</tr>
+<tr>
+<td>24 份原厂数据手册与 SHA256 清单</td>
+<td><code>hardware/XIAO-UNIVERSAL-BASE/sources/</code></td>
+</tr>
+<tr>
+<td>完整变更日志</td>
+<td><a href="https://github.com/ashllll/xiao-esp32s3-universal-base/blob/main/CHANGELOG.md">CHANGELOG.md</a></td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "content.code.copy", "search.highlight", "search.suggest"], "search": "assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
