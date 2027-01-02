@@ -16,7 +16,7 @@ const PAGES = [
   { name: '1_PWR', uuid: '20d6ffaab99fe4d5' },
   { name: '2_MCU', uuid: 'de9c3c9860f8f0c5' },
 ];
-const OUT_DIR = 'H:/DSH-Projects/xiao_esp32-底座/hardware/XIAO-UNIVERSAL-BASE/evidence/v14_1-cleanup-20261227/renders/';
+const OUT_DIR = (typeof __CLI__ !== 'undefined' && __CLI__?.args?.outDir) || '<REPO_ROOT>/hardware/XIAO-UNIVERSAL-BASE/evidence/v14_1-cleanup-20261227/renders/';
 
 await eda.sch_Document.waitForAllDocsConsistent();
 const result = { projectUuid: PROJECT_ID, schName: SCH_NAME, pages: {} };

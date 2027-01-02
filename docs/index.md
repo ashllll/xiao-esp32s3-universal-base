@@ -4,6 +4,36 @@
 
 > **兼容性硬约束**：板载 10 颗底部弹簧顶针仅匹配 **Seeed XIAO ESP32-S3** 官方底面测试焊盘（实测坐标偏差 `≤0.001 mm`），**不兼容 XIAO ESP32-C3 / C6**。
 
+## 成品外观、3D 模型、四层 PCB 与双页原理图展示
+
+### 1. 成品与 3D 装配模型
+
+| 3D 顶层等轴测成品渲染 | 2D 顶层成品预览 |
+| :---: | :---: |
+| ![3D Top Isometric](assets/hardware/pcb-3d-top-iso.png) | ![2D Top Finished](assets/hardware/pcb-2d-finished-top.png) |
+| **3D 顶层正视装配图** | **3D 底层等轴测成品图** |
+| ![3D Top Orthographic](assets/hardware/pcb-3d-top-ortho.png) | ![3D Bottom Isometric](assets/hardware/pcb-3d-bottom-iso.png) |
+
+### 2. 对称四层 PCB 版图与 Gerber 叠层
+
+![PCB All Layers CAD Layout](assets/hardware/pcb-layout-all-layers.png)
+
+| EDA 顶层设计（`L1 Top`） | EDA 底层设计（`L4 Bottom`） |
+| :---: | :---: |
+| ![PCB Top Layout](assets/hardware/pcb-layout-top.png) | ![PCB Bottom Layout](assets/hardware/pcb-layout-bottom.png) |
+| **`L1 Top (.GTL)`** | **`L2 GND (.G1)`** |
+| ![Gerber L1 Top](assets/hardware/gerber-L1-top.png) | ![Gerber L2 GND](assets/hardware/gerber-L2-gnd.png) |
+| **`L3 PWR (.G2)`** | **`L4 Bottom (.GBL)`** |
+| ![Gerber L3 PWR](assets/hardware/gerber-L3-pwr.png) | ![Gerber L4 Bottom](assets/hardware/gerber-L4-bottom.png) |
+
+### 3. 双页 A4 原理图设计
+
+#### Sheet 1/2：`1_PWR` — 电池防反接、锂电保护、双源切换与同步升降压
+![Schematic Sheet 1_PWR](assets/hardware/sch-1-pwr.png)
+
+#### Sheet 2/2：`2_MCU` — XIAO-S3 排母+顶针、MAX17260、TMP102 (`0x49`) 与扩展接口
+![Schematic Sheet 2_MCU](assets/hardware/sch-2-mcu.png)
+
 ## 当前版本：v14.1（64 器件双页 A4 原理图 · 58.0 × 47.5 mm 对称四层 PCB）
 
 - **原理图**：双页 A4（`1_PWR` 电源与保护 + `2_MCU` 主控与接口），**64 器件 / 42 条显式命名网络（0 条 `$2N*` 自动网名） / 208 引脚（202 连接 + 6 显式 NC）**；冷重开原生 ERC=`[]`、`check_sch_rules.py` `0 ERROR / 0 WARN`、全图元 **7 类几何重叠全 0**。

@@ -2,12 +2,13 @@
 from __future__ import annotations
 
 import hashlib
+import os
 import re
 import sys
 from pathlib import Path
 
-BACKUP_ROOT = Path(r"C:\Users\llll\.dsh\skill-backups\xiao-feedback-20261223")
-SKILLS_ROOT = Path(r"C:\Users\llll\.dsh\skills")
+BACKUP_ROOT = Path(os.environ.get("DSH_SKILL_BACKUP_ROOT") or (Path.home() / ".dsh/skill-backups/xiao-feedback-20261223"))
+SKILLS_ROOT = Path(os.environ.get("DSH_SKILLS_ROOT") or (Path.home() / ".dsh/skills"))
 SKILLS = ["easyeda-pro-design", "hw-review", "lceda-layout-skill"]
 MD_LINK = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
 
