@@ -1,6 +1,6 @@
 // Cold-reopen v14 verification + live EDA component dump + full manufacturing, 3D STEP, PDF, epro2 & 2D/3D PNG exports
-const EXP_DIR = 'H:/DSH-Projects/xiao_esp32-底座/hardware/XIAO-UNIVERSAL-BASE/evidence/v14_1-cleanup-20261227/exports/';
-const RND_DIR = 'H:/DSH-Projects/xiao_esp32-底座/hardware/XIAO-UNIVERSAL-BASE/evidence/v14_1-cleanup-20261227/renders/';
+const EXP_DIR = (typeof __CLI__ !== 'undefined' && __CLI__?.args?.expDir) || '<REPO_ROOT>/hardware/XIAO-UNIVERSAL-BASE/evidence/v14_1-cleanup-20261227/exports/';
+const RND_DIR = (typeof __CLI__ !== 'undefined' && __CLI__?.args?.rndDir) || '<REPO_ROOT>/hardware/XIAO-UNIVERSAL-BASE/evidence/v14_1-cleanup-20261227/renders/';
 const M = 39.37007874;
 const r4 = v => +(v / M).toFixed(4);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
