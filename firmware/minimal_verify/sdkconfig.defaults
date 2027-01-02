@@ -1,0 +1,32 @@
+# XIAO ESP32-S3 Universal Baseboard v14.1 -- Minimal Hardware Verification Firmware
+# Single source of truth for ESP-IDF v6.1 build configuration.
+
+CONFIG_IDF_TARGET="esp32s3"
+
+# Optimization: -Os per esp32-embedded guidelines
+CONFIG_COMPILER_OPTIMIZATION_SIZE=y
+
+# Seeed XIAO ESP32-S3: 8 MB QIO Flash (GD25Q64ENIGR) + 8 MB Octal PSRAM
+CONFIG_ESPTOOLPY_FLASHMODE_QIO=y
+CONFIG_ESPTOOLPY_FLASHFREQ_80M=y
+CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y
+
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_OCT=y
+CONFIG_SPIRAM_SPEED_80M=y
+# Allow graceful boot even if an engineer tests on a non-PSRAM ESP32-S3 module
+CONFIG_SPIRAM_IGNORE_NOTFOUND=y
+
+# Custom partition table for 8 MB flash
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+# Console exclusively on native USB Serial/JTAG (GPIO19/GPIO20)
+# Frees UART0 pins (D6_TX=GPIO43, D7_RX=GPIO44) for J_UART / J_DEBUG_B loopback tests
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+CONFIG_ESP_CONSOLE_SECONDARY_NONE=y
+
+# Logging & FreeRTOS
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y
+CONFIG_FREERTOS_HZ=1000
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=6144

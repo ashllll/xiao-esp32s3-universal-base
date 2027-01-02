@@ -776,90 +776,90 @@
       "ok": true,
       "size": 260231,
       "name": "XIAO_UNIVERSAL_BASE",
-      "path": "H:/DSH-Projects/xiao_esp32-底座/hardware/XIAO-UNIVERSAL-BASE/evidence/v14_1-cleanup-20261227/exports/gerber.zip"
+      "path": "<REPO_ROOT>/hardware/XIAO-UNIVERSAL-BASE/evidence/v14_1-cleanup-20261227/exports/gerber.zip"
     },
     "bomCsv": {
       "ok": true,
       "size": 5512,
       "name": "XIAO_UNIVERSAL_BASE_BOM.csv",
-      "path": "H:/DSH-Projects/xiao_esp32-底座/hardware/XIAO-UNIVERSAL-BASE/evidence/v14_1-cleanup-20261227/exports/XIAO_UNIVERSAL_BASE_BOM.csv"
+      "path": "<REPO_ROOT>/hardware/XIAO-UNIVERSAL-BASE/evidence/v14_1-cleanup-20261227/exports/XIAO_UNIVERSAL_BASE_BOM.csv"
     },
     "bomXlsx": {
       "ok": true,
       "size": 9346,
       "name": "XIAO_UNIVERSAL_BASE_BOM.xlsx",
-      "path": "H:/DSH-Projects/xiao_esp32-底座/hardware/XIAO-UNIVERSAL-BASE/evidence/v14_1-cleanup-20261227/exports/XIAO_UNIVERSAL_BASE_BOM.xlsx"
+      "path": "<REPO_ROOT>/hardware/XIAO-UNIVERSAL-BASE/evidence/v14_1-cleanup-20261227/exports/XIAO_UNIVERSAL_BASE_BOM.xlsx"
     },
     "cplCsv": {
       "ok": true,
       "size": 28204,
       "name": "XIAO_UNIVERSAL_BASE_CPL",
-      "path": "H:/DSH-Projects/xiao_esp32-底座/hardware/XIAO-UNIVERSAL-BASE/evidence/v14_1-cleanup-20261227/exports/XIAO_UNIVERSAL_BASE_CPL.csv"
+      "path": "<REPO_ROOT>/hardware/XIAO-UNIVERSAL-BASE/evidence/v14_1-cleanup-20261227/exports/XIAO_UNIVERSAL_BASE_CPL.csv"
     },
     "cplXlsx": {
       "ok": true,
       "size": 13162,
       "name": "XIAO_UNIVERSAL_BASE_CPL",
-      "path": "H:/DSH-Projects/xiao_esp32-底座/hardware/XIAO-UNIVERSAL-BASE/evidence/v14_1-cleanup-20261227/exports/XIAO_UNIVERSAL_BASE_CPL.xlsx"
+      "path": "<REPO_ROOT>/hardware/XIAO-UNIVERSAL-BASE/evidence/v14_1-cleanup-20261227/exports/XIAO_UNIVERSAL_BASE_CPL.xlsx"
     },
     "netlist": {
       "ok": true,
       "size": 146686,
       "name": "XIAO_UNIVERSAL_BASE_NETLIST.enet",
-      "path": "H:/DSH-Projects/xiao_esp32-底座/hardware/XIAO-UNIVERSAL-BASE/evidence/v14_1-cleanup-20261227/exports/XIAO_UNIVERSAL_BASE_NETLIST.enet"
+      "path": "<REPO_ROOT>/hardware/XIAO-UNIVERSAL-BASE/evidence/v14_1-cleanup-20261227/exports/XIAO_UNIVERSAL_BASE_NETLIST.enet"
     },
     "pcbPdf": {
       "ok": true,
       "size": 1429887,
       "name": "XIAO_UNIVERSAL_BASE_PCB.pdf",
-      "path": "H:/DSH-Projects/xiao_esp32-底座/hardware/XIAO-UNIVERSAL-BASE/evidence/v14_1-cleanup-20261227/exports/XIAO_UNIVERSAL_BASE_PCB.pdf"
+      "path": "<REPO_ROOT>/hardware/XIAO-UNIVERSAL-BASE/evidence/v14_1-cleanup-20261227/exports/XIAO_UNIVERSAL_BASE_PCB.pdf"
     },
     "step3d": {
       "ok": true,
       "size": 31370395,
       "name": "XIAO_BASE_V14_1_3D",
-      "path": "H:/DSH-Projects/xiao_esp32-底座/hardware/XIAO-UNIVERSAL-BASE/evidence/v14_1-cleanup-20261227/exports/XIAO_BASE_V14_1_3D.step"
+      "path": "<REPO_ROOT>/hardware/XIAO-UNIVERSAL-BASE/evidence/v14_1-cleanup-20261227/exports/XIAO_BASE_V14_1_3D.step"
     },
     "epro2": {
       "ok": true,
       "size": 639496,
       "name": "XIAO_UNIVERSAL_BASE_V14_1.epro2",
-      "path": "H:/DSH-Projects/xiao_esp32-底座/hardware/XIAO-UNIVERSAL-BASE/evidence/v14_1-cleanup-20261227/exports/XIAO_UNIVERSAL_BASE_V14_1.epro2"
+      "path": "<REPO_ROOT>/hardware/XIAO-UNIVERSAL-BASE/evidence/v14_1-cleanup-20261227/exports/XIAO_UNIVERSAL_BASE_V14_1.epro2"
     },
     "canvas2dPng": {
       "ok": true,
       "size": 390296,
-      "path": "H:/DSH-Projects/xiao_esp32-底座/hardware/XIAO-UNIVERSAL-BASE/evidence/v14_1-cleanup-20261227/renders/v14_1_pcb_2d_canvas.png"
+      "path": "<REPO_ROOT>/hardware/XIAO-UNIVERSAL-BASE/evidence/v14_1-cleanup-20261227/renders/v14_1_pcb_2d_canvas.png"
     },
     "topPng": {
       "ok": true,
       "size": 310841,
-      "path": "H:/DSH-Projects/xiao_esp32-底座/hardware/XIAO-UNIVERSAL-BASE/evidence/v14_1-cleanup-20261227/renders/v14_1_pcb_top.png"
+      "path": "<REPO_ROOT>/hardware/XIAO-UNIVERSAL-BASE/evidence/v14_1-cleanup-20261227/renders/v14_1_pcb_top.png"
     },
     "botPng": {
       "ok": true,
       "size": 277838,
-      "path": "H:/DSH-Projects/xiao_esp32-底座/hardware/XIAO-UNIVERSAL-BASE/evidence/v14_1-cleanup-20261227/renders/v14_1_pcb_bot.png"
+      "path": "<REPO_ROOT>/hardware/XIAO-UNIVERSAL-BASE/evidence/v14_1-cleanup-20261227/renders/v14_1_pcb_bot.png"
     },
     "preview2dPng": {
       "ok": true,
       "size": 801175,
-      "path": "H:/DSH-Projects/xiao_esp32-底座/hardware/XIAO-UNIVERSAL-BASE/evidence/v14_1-cleanup-20261227/renders/v14_1_pcb_2d_preview.png"
+      "path": "<REPO_ROOT>/hardware/XIAO-UNIVERSAL-BASE/evidence/v14_1-cleanup-20261227/renders/v14_1_pcb_2d_preview.png"
     },
     "preview3dOrthoPng": {
       "ok": true,
       "size": 2162074,
-      "path": "H:/DSH-Projects/xiao_esp32-底座/hardware/XIAO-UNIVERSAL-BASE/evidence/v14_1-cleanup-20261227/renders/v14_1_pcb_3d_top_ortho.png"
+      "path": "<REPO_ROOT>/hardware/XIAO-UNIVERSAL-BASE/evidence/v14_1-cleanup-20261227/renders/v14_1_pcb_3d_top_ortho.png"
     },
     "preview3dIsoPng": {
       "ok": true,
       "size": 1942176,
-      "path": "H:/DSH-Projects/xiao_esp32-底座/hardware/XIAO-UNIVERSAL-BASE/evidence/v14_1-cleanup-20261227/renders/v14_1_pcb_3d_top_iso.png"
+      "path": "<REPO_ROOT>/hardware/XIAO-UNIVERSAL-BASE/evidence/v14_1-cleanup-20261227/renders/v14_1_pcb_3d_top_iso.png"
     },
     "preview3dBotPng": {
       "ok": true,
       "size": 1225639,
-      "path": "H:/DSH-Projects/xiao_esp32-底座/hardware/XIAO-UNIVERSAL-BASE/evidence/v14_1-cleanup-20261227/renders/v14_1_pcb_3d_bottom.png"
+      "path": "<REPO_ROOT>/hardware/XIAO-UNIVERSAL-BASE/evidence/v14_1-cleanup-20261227/renders/v14_1_pcb_3d_bottom.png"
     }
   }
 }

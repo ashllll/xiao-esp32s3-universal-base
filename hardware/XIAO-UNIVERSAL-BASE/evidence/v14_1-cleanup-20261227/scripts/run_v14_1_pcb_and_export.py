@@ -7,6 +7,7 @@
    and epru_reader / route_score / gerber_gate --strict-dfm verification.
 """
 import json
+import os
 import pathlib
 import shutil
 import subprocess
@@ -14,11 +15,13 @@ import sys
 import zipfile
 from xml.sax.saxutils import escape as xml_esc
 
-sys.path.insert(0, r"C:\Users\llll\.agents\skills\lceda-layout-skill\tools")
+TOOLS = pathlib.Path(os.environ.get("LCEDA_LAYOUT_TOOLS") or (pathlib.Path.home() / ".agents/skills/lceda-layout-skill/tools"))
+RULES_YAML = pathlib.Path(os.environ.get("LCEDA_RULES_YAML") or (TOOLS.parent / "rules/lceda-rules.yaml"))
+sys.path.insert(0, str(TOOLS))
 import cli_bridge as cb
 
 M = 39.37007874
-BASE = pathlib.Path(r"H:\DSH-Projects\xiao_esp32-底座\hardware\XIAO-UNIVERSAL-BASE")
+BASE = pathlib.Path(__file__).resolve().parents[3]
 EV141 = BASE / "evidence/v14_1-cleanup-20261227"
 WP = EV141 / "work-project"
 EPRJ = WP / "XIAO 通用扩展底板 v14.eprj3"
@@ -27,8 +30,6 @@ SCRIPTS = EV141 / "scripts"
 EXP_DIR = EV141 / "exports"
 RND_DIR = EV141 / "renders"
 GC_DIR = EV141 / "gerber-check"
-TOOLS = pathlib.Path(r"C:\Users\llll\.agents\skills\lceda-layout-skill\tools")
-RULES_YAML = pathlib.Path(r"C:\Users\llll\.agents\skills\lceda-layout-skill\rules\lceda-rules.yaml")
 
 
 def write_simple_xlsx(out_path, rows, sheet_name="SMT_CPL"):
