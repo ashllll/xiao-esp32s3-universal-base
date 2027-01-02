@@ -3,6 +3,38 @@
 > **适用型号**：仅适配 **Seeed XIAO ESP32-S3**（2×1×7P `H5.7` 矮排母 + 10 颗底部通孔弹簧顶针，坐标严格对应 XIAO ESP32-S3 官方底面测试焊盘，实测偏差 `≤0.001 mm`，**不兼容 XIAO ESP32-C3 / C6**）。
 > **当前状态（2026-12-27 · v14.1 轻量收口定稿版）**：在 `v14` 基线上完成全仓零信任复审与 `v14.1` 轻量收口——双页 A4 原理图（`1_PWR` + `2_MCU`，64 器件 / **42 条显式命名网络、0 条 `$2N*` 自动网名** / 208 脚）消除 `R6/GND` 与 `USB_DP/D3` 文字重叠（**全部 7 类几何重叠 = 0**）、统一 `1x4P/1x6P` 排针 `Value` 并校准全部手册参数注释；四层对称 `JLC04161H-7628` PCB（**58.0 × 47.5 mm**，顶部中央 **26.84 mm** USB-C 净空走廊）完成 7 处偏移位号丝印（`R5/R11/RSENSE/FB1/C_REG/U3/R7`）本体旁归位、清零微米端点舍入残桩与 `L3 5V` `135°` 回折，并新增预剔除 22 颗后焊插件的 **`XIAO_UNIVERSAL_BASE_CPL_SMT_ONLY.{csv,xlsx}`（42 行纯贴片清单）**。通过冷重开原生 ERC=`[]`、`check_sch_rules.py` **0 ERROR / 0 WARN**、冷重开原生严格 DRC=`[]`、`cli_bridge.py --drc` `passed: true`、`gerber_gate.py --strict-dfm` `passed: true`、`design_inputs_check.py --require-ready` `ready_for_freeze: true` 及 **24 份本地 `%PDF-` 原厂手册 100% 覆盖（30/30 唯一 BOM 料号 = 64/64 器件）**。**尚未打样或进行实板通电/机械验证。**
 
+## 0. 视觉总览（成品渲染 · 3D 模型 · 四层 PCB · 双页原理图）
+
+### 成品外观与 3D 装配模型（STEP 64/64 全模型）
+
+| 3D 顶层等轴测成品渲染 | 2D 顶层成品预览 |
+| :---: | :---: |
+| ![3D Top Isometric](../../docs/assets/hardware/pcb-3d-top-iso.png) | ![2D Top Finished](../../docs/assets/hardware/pcb-2d-finished-top.png) |
+| **3D 顶层正视装配图** | **3D 底层等轴测成品图** |
+| ![3D Top Orthographic](../../docs/assets/hardware/pcb-3d-top-ortho.png) | ![3D Bottom Isometric](../../docs/assets/hardware/pcb-3d-bottom-iso.png) |
+
+### 四层 PCB 版图与 Gerber 叠层设计（`JLC04161H-7628`）
+
+![PCB All Layers CAD Layout](../../docs/assets/hardware/pcb-layout-all-layers.png)
+
+| EDA 顶层布局布线（`L1 Top`） | EDA 底层布局布线（`L4 Bottom`） |
+| :---: | :---: |
+| ![PCB Top Layout](../../docs/assets/hardware/pcb-layout-top.png) | ![PCB Bottom Layout](../../docs/assets/hardware/pcb-layout-bottom.png) |
+| **`L1 Top (.GTL)` Gerber** | **`L2 GND (.G1)` Gerber** |
+| ![Gerber L1 Top](../../docs/assets/hardware/gerber-L1-top.png) | ![Gerber L2 GND](../../docs/assets/hardware/gerber-L2-gnd.png) |
+| **`L3 PWR (.G2)` Gerber** | **`L4 Bottom (.GBL)` Gerber** |
+| ![Gerber L3 PWR](../../docs/assets/hardware/gerber-L3-pwr.png) | ![Gerber L4 Bottom](../../docs/assets/hardware/gerber-L4-bottom.png) |
+
+### 双页 A4 模块化原理图设计
+
+#### Sheet 1/2：`1_PWR` — 电源与保护
+![Schematic Sheet 1_PWR](../../docs/assets/hardware/sch-1-pwr.png)
+
+#### Sheet 2/2：`2_MCU` — 主控与接口
+![Schematic Sheet 2_MCU](../../docs/assets/hardware/sch-2-mcu.png)
+
+---
+
 ## 1. 交付文件与入口
 
 | 类别 | 位置 | 说明 |
